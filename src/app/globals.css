@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root,
+[data-mode="dark"] {
+  --bg: #090a0d;
+  --surface: #111318;
+  --surface-2: #171a22;
+  --surface-elevated: #1c202a;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --fg: #f3f4f6;
+  --fg-muted: #9ca3af;
+  --fg-faint: #6b7280;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --glass: rgba(17, 19, 24, 0.78);
+  --wipe-fg: #f3f4f6;
+  --wipe-bg: #090a0d;
+}
+
+[data-mode="light"] {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #eceae3;
+  --surface-elevated: #e4e1d8;
+  --border: rgba(17, 19, 24, 0.1);
+  --border-strong: rgba(17, 19, 24, 0.24);
+  --fg: #111318;
+  --fg-muted: #4b5260;
+  --fg-faint: #7b8394;
+  --grid-line: rgba(17, 19, 24, 0.045);
+  --glass: rgba(255, 255, 255, 0.82);
+  --wipe-fg: #f6f5f1;
+  --wipe-bg: #111318;
+}
+
+:root,
+[data-accent="amber"] {
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-ink: #090a0d;
+}
+[data-mode="light"][data-accent="amber"] {
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.12);
+  --accent-ink: #ffffff;
+}
+
+[data-accent="cyan"] {
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.13);
+  --accent-ink: #090a0d;
+}
+[data-mode="light"][data-accent="cyan"] {
+  --accent: #0891b2;
+  --accent-soft: rgba(8, 145, 178, 0.12);
+  --accent-ink: #ffffff;
+}
+
+[data-accent="clay"] {
+  --accent: #e07a5f;
+  --accent-soft: rgba(224, 122, 95, 0.14);
+  --accent-ink: #090a0d;
+}
+[data-mode="light"][data-accent="clay"] {
+  --accent: #c05638;
+  --accent-soft: rgba(192, 86, 56, 0.12);
+  --accent-ink: #ffffff;
+}
+
+[data-accent="emerald"] {
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.13);
+  --accent-ink: #090a0d;
+}
+[data-mode="light"][data-accent="emerald"] {
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --accent-ink: #ffffff;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 240ms ease, color 240ms ease;
+  overflow-x: hidden;
+}
+
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.clip-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+.clip-chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
