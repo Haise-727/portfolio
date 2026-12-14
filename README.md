@@ -1,6 +1,6 @@
 # Portfolio — Harsha Sakamuri (`Haise-727`)
 
-Personal portfolio built with Next.js, TypeScript, Tailwind CSS, Motion, and Lenis.
+Personal portfolio built with Next.js, TypeScript, Tailwind CSS
 
 ## Features
 
