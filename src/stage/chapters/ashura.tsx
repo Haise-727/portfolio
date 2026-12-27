@@ -37,9 +37,14 @@ export function Ashura() {
     if (!world) return;
     const d = (pen.current = createDrawing(canvas.current!)); if (!d) return;
     let stop = false;
-    const put = (n: string, src: string) => loadImage(src).then((i) => { if (!stop) { d.texture(n, i); last.current = ""; world.director.nudge(); } });
-    // loaded once the first screen is done
-    const wait = setTimeout(() => { put("shape", "/stage/columbina-shape.png"); put("lines", "/stage/columbina-lines.webp"); put("wash", "/stage/columbina-wash.webp"); put("pic", "/stage/columbina.webp"); document.fonts.ready.then(() => d.texture("word", word("wallsong"))); }, 900);
+    // loaded once the first screen is done, one at a time so no frame is late
+    const wait = setTimeout(async () => {
+      for (const [n, file] of [["shape", "columbina-shape.png"], ["lines", "columbina-lines.webp"], ["wash", "columbina-wash.webp"], ["pic", "columbina.webp"]]) {
+        const i = await loadImage(`/stage/${file}`); await new Promise(requestAnimationFrame); if (stop) return;
+        d.texture(n, i); i.close(); last.current = ""; world.director.nudge();
+      }
+      document.fonts.ready.then(() => d.texture("word", word("wallsong")));
+    }, 900);
     const size = () => { d.texture("word", word("wallsong")); last.current = ""; };
     addEventListener("resize", size);
     return () => { stop = true; clearTimeout(wait); removeEventListener("resize", size); };

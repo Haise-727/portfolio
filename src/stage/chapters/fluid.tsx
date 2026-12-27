@@ -53,7 +53,7 @@ export function Fluid() {
       }
       ready = true; last = ""; director.nudge();
       if (film) return;
-      for (const n of ["row1", "list1", "row2", "list2"]) { const i = await loadImage(`/stage/${n}.webp`); if (stop) return; fluid.texture(n, i); last = ""; director.nudge(); }
+      for (const n of ["row1", "list1", "row2", "list2"]) { const i = await loadImage(`/stage/${n}.webp`, true); if (stop) return; fluid.texture(n, i); if (n.startsWith("list")) fluid.test(application(2.9, { ...hand, picked: n === "list2" }), 0.4); last = ""; director.nudge(); } // drawn once unseen, so its first real frame is not late
     })();
 
     const size = () => { painted = ""; last = ""; };

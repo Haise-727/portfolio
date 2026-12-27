@@ -100,4 +100,6 @@ export function createFluid(canvas: HTMLCanvasElement) {
   return { draw, resize, texture, test, has: (n: string) => n in slots, gl, free: () => gl.getExtension("WEBGL_lose_context")?.loseContext() };
 }
 
-export const loadImage = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.decoding = "async"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+/** Unpacked away from the main thread, so the page never waits for it. `upright` pictures are read from the bottom, with their see-through edges mixed in. */
+export const loadImage = async (src: string, upright = false) =>
+  createImageBitmap(await (await fetch(src)).blob(), { imageOrientation: upright ? "flipY" : "from-image", premultiplyAlpha: upright ? "premultiply" : "none", colorSpaceConversion: "none" });
