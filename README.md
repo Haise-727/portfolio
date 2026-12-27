@@ -1,13 +1,12 @@
-# Portfolio — Harsha Sakamuri (`Haise-727`)
+# Harsha Sakamuri
 
-https://github.com/Haise-727
+My portfolio. The visitor sends my application and follows it through a small copy of the Fable Club system: checked, saved, locked, published, deleted and restored.
 
-Personal portfolio built with Next.js, TypeScript, Tailwind CSS
+Everything on the page works. Nothing you type is sent anywhere.
 
-## Features
+```bash
+npm install
+npm run dev
+```
 
-- Dark / Light surface toggle + 4 accent color swatches
-- Interactive hero terminal (`whoami`, `devpit`, `docker ps`, `postgres`)
-- Hover-advancing tabbed project cards (6s cycle, click any tab to pin)
-- Interactive engineering domains stage & `⌘K` command palette
-
+Words and links live in `src/data/facts.ts`.
