@@ -105,7 +105,7 @@ export const PROJECTS: { name: string; line: string; note?: string; links: [stri
     name: "Quizlike",
     line: "A full quiz platform for classrooms, with live games, homework and results.",
     note: "Internship",
-    links: [["Open", "https://quizlike.vercel.app"], ["Code", "https://github.com/Haise-727/quiz-app"]],
+    links: [],
   },
   {
     name: "wallsong",
@@ -160,6 +160,6 @@ export const PROOF: { name: string; text: string; links: [string, string][] }[] 
   {
     name: "Internship",
     text: "Geo Pacific Solutions. Built a full quiz platform, from the pages to the database.",
-    links: [["Open it", "https://quizlike.vercel.app"], ["Code", "https://github.com/Haise-727/quiz-app"]],
+    links: [],
   },
 ];
