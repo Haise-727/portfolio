@@ -21,6 +21,7 @@ export function Frame() {
       el.style.setProperty("--far", `${part(p, 0, T.end)}`);
       if (now === was) return; was = now;
       el.toggleAttribute("data-shown", shown); el.toggleAttribute("data-light", light); el.toggleAttribute("data-tight", tight); el.inert = !shown;
+      el.querySelector(".here")!.textContent = here > 0 && here < CHAPTERS.length - 1 ? CHAPTERS[here].name : ""; el.style.setProperty("--hue", CHAPTERS[here].colour);
       el.querySelectorAll(".rail button").forEach((b, i) => b.setAttribute("aria-current", i === here ? "true" : "false"));
     });
   }, [world]);
@@ -29,6 +30,7 @@ export function Frame() {
     <header ref={root} className="frame">
       <button type="button" className="name" onClick={() => world?.director.go(0)}>
         {NAME}
+        <span className="here" aria-hidden />
       </button>
       <nav aria-label="Contact">
         <a href={MAILTO} aria-label="Email me">

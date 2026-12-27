@@ -21,6 +21,12 @@ vec2 at(vec2 uv){return crop.xy+clamp(uv,0.,1.)*crop.zw;}
 vec3 B(vec2 uv){return texture(pic,at(uv)).rgb;}
 float hash21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
+// the same edge for a still cut-out: smooth, and pulled in a little so no light rim of the old background stays
+float cut(vec2 uv){
+  vec2 e=1.2/vec2(textureSize(shape,0)); vec2 q=at(uv);
+  float d=(texture(shape,q).r*2.+texture(shape,q+e).r+texture(shape,q-e).r+texture(shape,q+vec2(e.x,-e.y)).r+texture(shape,q+vec2(-e.x,e.y)).r)/6.-.5;
+  return 1.-smoothstep(-.012,.012,d+.07);
+}
 float inside(vec2 uv){return step(texture(shape,at(uv)).r,.5);}
 
 // ---- layers
@@ -84,7 +90,7 @@ vec4 gather(vec2 P,bool leave,int what,vec2 dir,float len,float t0,float spread,
       if(kind(cell)!=float(mi)) continue;
       vec2 cuv=(cell+.5)*G/size, huv=home/size;
       if(cuv.x<0.||cuv.x>1.||cuv.y<0.||cuv.y>1.) continue;
-      if(what<3){float ch=inside(huv); if((what==1&&ch<.5)||(what==2&&ch>.5)) continue;}
+      if(what<3){float ch=what==1&&t>=.6?cut(huv):inside(huv); if((what==1&&ch<.5)||(what==2&&ch>.5)) continue;}
       float n=hash21(cell+3.), w=clamp(dot(cuv-.5,dir)*.9+.5,0.,1.);
       float qc=clamp((t-(t0+spread*w+.03*n))/dur,0.,1.);
       if(abs(qc-q)>.5/float(grains-1)+1e-4) continue;
@@ -101,10 +107,10 @@ vec4 dust(vec2 uv){
   vec2 P=uv*size, d=vec2(1.,0.); float L=.1*size.x;
   G=max(1.5,5.*min(size.x,1920.)/1920.);
   float gone=smoothstep(.9,1.,t);
-  vec3 her=mix(B(uv),ground*.35,.82*smoothstep(.5,.86,uv.y)*smoothstep(.08,.4,t));
+  vec3 her=mix(B(uv),ground*.35,.95*smoothstep(.5,.93,uv.y)*smoothstep(.08,.4,t));
   vec4 c=vec4(ground,1.)*(1.-gone);                                       // the plain colour behind it all
   if(t<.45) c=put(c,gather(P,true,2,d,L,0.,.24,.14));                       // the background blows away
-  c=put(c,t<.6?vec4(her,1.)*inside(uv):gather(P,true,1,-d,L*1.4,.62,.2,.14));  // she stays, then goes
+  c=put(c,t<.6?vec4(her,1.)*mix(1.,cut(uv),smoothstep(0.,.3,t))*inside(uv):gather(P,true,1,-d,L*1.4,.62,.2,.14));  // she stays, then goes
   c=put(c,t<.6?gather(P,false,3,-d,L,.14,.2,.14):gather(P,true,3,-d,L*1.4,.62,.2,.14));  // the word builds, then goes
   return c;
 }

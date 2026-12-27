@@ -50,7 +50,6 @@ export function Reels() {
     el.style.background = p < T.bars + 0.5 || p > T.sink + 0.42 ? "none" : `linear-gradient(color-mix(in srgb, #e6e7e8 ${day * 100}%, #2c3a31), color-mix(in srgb, #c9cbce ${day * 100}%, #2c3a31))`;
 
     const said = part(p, T.lead - 0.12, T.lead + 0.2), left = part(p, T.spin - 0.05, T.spin + 0.16);
-    el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.lead - 0.14 + i * 0.05, T.lead + 0.24 + i * 0.05)); e.style.opacity = `${t * (1 - left)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4 - left * 3}rem, 0)`; e.inert = left > 0.5; });
     const bye = part(p, T.sink - 0.05, T.sink + 0.12);
     el.querySelectorAll<HTMLElement>("[data-b]").forEach((e, i) => { const t = outQuart(part(p, T.work - 0.25 + i * 0.05, T.work + 0.1 + i * 0.05)); e.style.opacity = `${t * (1 - bye)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; e.inert = t < 0.5; });
     const other = part(p, T.lever + 0.2, T.lever + 0.36), show = (name: string, seen: number) => el.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach((e) => { e.style.opacity = `${seen}`; e.inert = seen < 0.5; });
@@ -74,7 +73,7 @@ export function Reels() {
         else { const f = inOut(part(p, T.sink + 0.02, T.sink + 0.4)); blue = part(p, T.sink, T.sink + 0.2); x = mix(x, 72 - 29.8, f); y = mix(y, 45 - 15.7, f); w = mix(w, 59.6, f); h = mix(h, 31.4, f); radius = mix(1.8, 15.7, f); }
       }
       r.style.transform = `translate3d(${x}rem, ${y + drop}rem, 0)`; r.style.width = `${w}rem`; r.style.height = `${h}rem`; r.style.borderRadius = `${radius}rem`; r.style.setProperty("--blue", `${blue}`);
-      r.style.visibility = up ? "" : "hidden"; r.style.opacity = i === 3 && p > T.sink + 0.42 ? "0" : "1";
+      r.style.visibility = up && (i < 3 || p > T.spin) ? "" : "hidden"; r.style.opacity = i === 3 && p > T.sink + 0.42 ? "0" : "1";
       // one turn of the lever, on top of the turn that scrolling makes
       const own = r.firstElementChild as HTMLElement, spin = i < 3 ? clamp(s / TURN[i]) : 1, e = 1 - (1 - spin) ** 3.4, over = spin >= 1 ? 0 : Math.sin(Math.PI * clamp((spin - 0.86) / 0.14)) * 0.1;
       const q = outQuart(clamp(turn * 1.12 - i * 0.04)), cells = i < 3 ? FILL : 0;
@@ -101,7 +100,7 @@ export function Reels() {
           ))}
         </div>
 
-        <h2 className="lead-title" data-a>
+        <h2 className="lead-title" data-one>
           I run the software
           <br />
           for a whole club.
@@ -109,8 +108,13 @@ export function Reels() {
         <p className="lead-text" data-one>
           What gets built, who gets access, when it ships, and the written plan for a bad day.
         </p>
+        <h2 className="lead-title" data-two>
+          Six hours.
+          <br />
+          Every team online.
+        </h2>
         <p className="lead-text" data-two>
-          Blind Build was a six hour event with every team online, and it all hung on one lever.
+          Blind Build is the club&apos;s build event. Each team pulls a lever for a surprise brief: what data, for whom, as what.
         </p>
         <div ref={body} className="machine" aria-hidden />
         {[0, 1, 2, 3].map((i) => (
@@ -162,7 +166,7 @@ export function Reels() {
         </div>
         <div className="under" data-two>
           <Links of={BLINDBUILD} />
-          <p>Pull the lever. Every team got a brief that no other team could get.</p>
+          <p>Pull the lever. No two teams could get the same brief.</p>
         </div>
 
         <h2 className="work-title" data-b>

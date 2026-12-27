@@ -66,7 +66,7 @@ html[data-fluid] .start span { opacity: 0; }
 .try { position: absolute; left: 7.2rem; top: 0; height: 5.2rem; padding: 0 2.4rem; border-radius: 2.6rem; background: #faf9f5; color: #111; box-shadow: inset 0 0 0 0.25rem #111; font-size: 2.2rem; font-weight: 700; white-space: nowrap; will-change: transform; transition: background-color 0.2s, color 0.2s; }
 .try[data-done] { background: #111; color: #fff; }
 .try span { opacity: var(--ink, 1); }
-.why { position: absolute; left: 38.6rem; top: 1.2rem; font-size: 2rem; font-weight: 500; white-space: nowrap; opacity: 0; }
+.why { z-index: 0; position: absolute; left: 38.6rem; top: 1.2rem; font-size: 2rem; font-weight: 500; white-space: nowrap; opacity: 0; }
 .wall { position: absolute; left: 85rem; top: 9.4rem; width: 0.6rem; height: 71rem; border-radius: 0.3rem; background: color-mix(in srgb, var(--coral) calc(var(--flash, 0) * 100%), #111); transform-origin: 50% 0; }
 .tally { position: absolute; left: 92rem; top: 56rem; display: flex; gap: 4.4rem; font-size: 2.2rem; font-weight: 600; }
 .tally b { display: block; font-size: 9.6rem; line-height: 0.9; font-weight: 800; font-stretch: 125%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
@@ -106,11 +106,13 @@ html[data-fluid] .start span { opacity: 0; }
 /* Always there */
 .frame { position: fixed; inset: 0; z-index: 9; pointer-events: none; color: #f4f4f2; font-size: 1.7rem; font-weight: 650; opacity: 0; transition: opacity 0.3s, color 0.3s; }
 .frame[data-shown] { opacity: 1; }
-.frame[data-light] { color: #111; }
+.frame { --chip: #3a3a3dee; --chip-over: #55555a; }
+.frame[data-light] { color: #111; --chip: #dededbee; --chip-over: #c9c9c5; }
 .frame[data-shown] :is(a, button) { pointer-events: auto; }
 .frame .name { position: absolute; left: 3.2rem; top: 2.4rem; height: 3.6rem; }
 .frame nav:first-of-type { position: absolute; right: 3.2rem; top: 2.4rem; display: flex; gap: 0.8rem; }
-.frame nav a { display: flex; align-items: center; gap: 0.7rem; height: 3.6rem; padding: 0 1.4rem 0 1.1rem; border-radius: 1.8rem; text-decoration: none; background: color-mix(in srgb, currentColor 12%, transparent); transition: background-color 0.2s; }
+.frame nav a { display: flex; align-items: center; gap: 0.7rem; height: 3.6rem; padding: 0 1.4rem 0 1.1rem; border-radius: 1.8rem; text-decoration: none; background: var(--chip); transition: background-color 0.2s; }
+.here:not(:empty)::before { content: ""; display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 50%; margin: 0 0.8rem 0.1rem 1.2rem; background: var(--hue); }
 /* Ashura's own top bar needs the room */
 .frame .name { transition: opacity 0.25s; }
 .frame[data-tight] .name { opacity: 0; pointer-events: none !important; }
@@ -123,7 +125,7 @@ html[data-fluid] .start span { opacity: 0; }
 .rail span { font-size: 1.6rem; background: #111; color: #fff; padding: 0.4rem 1.2rem; border-radius: 1.6rem; opacity: 0; transform: translate3d(0.8rem, 0, 0); transition: opacity 0.18s, transform 0.18s; pointer-events: none; }
 .rail button:focus-visible span { opacity: 1; transform: none; }
 @media (hover: hover) {
-  .frame nav a:hover { background: color-mix(in srgb, currentColor 24%, transparent); }
+  .frame nav a:hover { background: var(--chip-over); }
   .rail button:hover span { opacity: 1; transform: none; }
   .rail button:hover::after { opacity: 1; background: var(--hue); }
 }
@@ -210,15 +212,16 @@ html[data-fluid] .start span { opacity: 0; }
 .lever .ball { top: 0; width: 7rem; height: 7rem; margin-left: -3.5rem; border-radius: 50%; background: #c4643b; transform: translate3d(0, calc(var(--pull, 0) * 23rem), 0); transition: background-color 0.2s; }
 .under { position: absolute; left: 7.2rem; top: 79.2rem; display: flex; align-items: center; gap: 2.4rem; font-size: 2rem; font-weight: 550; }
 .work-title { position: absolute; left: 7.2rem; top: 9.6rem; font-size: 6.4rem; color: #111; white-space: nowrap; }
-.work-text { position: absolute; left: 7.4rem; top: 17.8rem; font-size: 2rem; font-weight: 550; color: #111; }
-.work { position: relative; padding: 23.4rem 2.2rem 0; font-size: 1.8rem; font-weight: 500; line-height: 1.35; }
+.work-text { position: absolute; left: 7.4rem; top: 17.4rem; font-size: 2.4rem; font-weight: 600; color: #111; }
+.work { position: relative; padding: 26.6rem 2.2rem 0; font-size: 2rem; font-weight: 500; line-height: 1.35; }
 .work h3 { font-size: 3.4rem; line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -0.025em; margin-bottom: 1rem; }
-.work .art { position: absolute; left: 0; right: 0; top: 0; height: 20.6rem; overflow: clip; }
+.work .art { position: absolute; left: 0; right: 0; top: 0; height: 24rem; overflow: clip; }
 .work .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.work .art[data-id="portlogi"] img { transform: scale(2); transform-origin: 12% 96%; }
 .work .art p { padding: 2.2rem; font-size: 2.2rem; font-weight: 650; }
 .work .art b { display: block; font-size: 8.6rem; line-height: 0.95; font-weight: 850; font-stretch: 100%; letter-spacing: -0.045em; }
 .work .art[data-id="gamepit"] b { font-size: 6.9rem; font-stretch: 116%; }
-.work ul { margin: 1.4rem 0 0; font-size: 1.65rem; opacity: 0.92; }
+.work ul { margin: 1.4rem 0 0; font-size: 1.75rem; opacity: 0.92; }
 .work .links { position: absolute; left: 2.2rem; bottom: 2.2rem; gap: 0.8rem; }
 .work .button { height: 4.4rem; padding: 0 1.5rem 0 1.2rem; font-size: 1.6rem; gap: 0.6rem; }
 @media (hover: hover) { .lever:hover .ball { background: #e2b46b; } }

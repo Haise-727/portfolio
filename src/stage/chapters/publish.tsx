@@ -29,7 +29,7 @@ export function Publish() {
     const el = root.current!, r = Math.min(innerWidth / 144, innerHeight / 90), full = [72 - innerWidth / r / 2, 45 - innerHeight / r / 2, innerWidth / r, innerHeight / r, 0];
     const grow = inOut(part(p, T.grow, T.grow + 0.4)), back = inOut(part(p, T.releases - 0.3, T.releases + 0.15)), leave = part(p, T.grow - 0.05, T.grow + 0.12), night = inOut(part(p, T.lights, T.lights + 0.35));
     el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.publish - 0.16 + i * 0.05, T.publish + 0.1 + i * 0.05)); e.style.opacity = `${t * (1 - leave)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; });
-    [...steps.current!.children].forEach((e, i) => { const t = part(p, T.publish + 0.14 + i * 0.1, T.publish + 0.22 + i * 0.1); (e as HTMLElement).style.setProperty("--done", `${t}`); (e as HTMLElement).style.opacity = `${mix(0.28, 1, t) * part(p, T.publish, T.publish + 0.1) * (1 - leave)}`; });
+    [...steps.current!.children].forEach((e, i) => { const t = part(p, T.publish + 0.1 + i * 0.08, T.publish + 0.16 + i * 0.08); (e as HTMLElement).style.setProperty("--done", `${t}`); (e as HTMLElement).style.opacity = `${mix(0.42, 1, t) * part(p, T.publish, T.publish + 0.1) * (1 - leave)}`; });
     const start = outQuart(part(p, T.publish - 0.05, T.publish + 0.03)), box = BUTTON.map((b, i) => mix(mix(b, full[i], grow), SITE[i], back)), s = site.current!;
     // the button is drawn at its final size and only clipped and moved, so nothing is laid out again
     s.style.transform = `translate3d(${box[0]}rem, ${box[1]}rem, 0)`; s.style.width = `${box[2]}rem`; s.style.height = `${box[3]}rem`; s.style.borderRadius = `${box[4]}rem`;

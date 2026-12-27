@@ -20,7 +20,7 @@ const LEVELS: [string, string][] = [
   ["Owner", "Decides who gets which level."],
 ];
 /** The wall, in rem from the left of the stage. */
-const WALL = 85, ROWS = 30, GAP = 7.4, AIM = 38;
+const WALL = 85, ROWS = 30, GAP = 7.4;
 
 export function Safe() {
   const root = useRef<HTMLElement>(null), world = useWorld(), chips = useRef<(HTMLButtonElement | null)[]>([]), wall = useRef<HTMLDivElement>(null), tried = useRef<HTMLElement>(null);
@@ -41,14 +41,14 @@ export function Safe() {
       // it waits at home, runs at the wall, and comes back with its answer: scrolling and a click do the same thing
       const born = outQuart(part(p, T.safe - 0.05 + i * 0.03, T.safe + 0.24 + i * 0.03));
       let x: number, top: number, squash = 0;
-      if (p < hit) { const t = inCubic(part(p, hit - 0.3, hit)); x = mix(0, stop, t); top = mix(y + (1 - born) * 5, AIM, t); }
-      else { const t = outCubic(part(p, hit, hit + 0.26)); x = mix(stop, 0, t); top = mix(AIM, y, inOut(part(p, hit + 0.02, hit + 0.28))); squash = Math.max(0, 1 - part(p, hit, hit + 0.06)); count++; }
-      chip.style.opacity = `${born}`; chip.toggleAttribute("data-done", p > hit - 0.3 || (click.i === i && click.t < 0.9)); chip.style.zIndex = Math.abs(p - hit) < 0.32 ? "2" : "";
+      if (p < hit) { const t = inCubic(part(p, hit - 0.3, hit)); x = mix(0, stop, t); top = y + (1 - born) * 5; }
+      else { const t = outCubic(part(p, hit, hit + 0.26)); x = mix(stop, 0, t); top = y; squash = Math.max(0, 1 - part(p, hit, hit + 0.06)); count++; }
+      chip.style.opacity = `${born}`; chip.toggleAttribute("data-done", p > hit - 0.3 || (click.i === i && click.t < 0.9)); chip.style.zIndex = "1";
       flash = Math.max(flash, p >= hit ? 1 - part(p, hit, hit + 0.2) : 0);
       // a click runs the same try once more
       if (click.i === i && click.t < 0.9 && (p > hit + 0.3 || p < hit - 0.3)) {
         const go = inCubic(Math.min(1, click.t / 0.28)), home = outCubic(Math.min(1, Math.max(0, click.t - 0.28) / 0.45));
-        x = mix(stop * go, 0, home); top = mix(mix(y, AIM, go), y, inOut(home)); squash = click.t > 0.28 ? Math.max(0, 1 - (click.t - 0.28) * 12) : 0;
+        x = mix(stop * go, 0, home); squash = click.t > 0.28 ? Math.max(0, 1 - (click.t - 0.28) * 12) : 0;
         if (click.t >= 0.28 && click.t - dt < 0.28) { world.hand.hit = 0; seen.current.add(i); }
       }
       // at the end they all slide into one black button

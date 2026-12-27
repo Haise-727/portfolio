@@ -95,7 +95,7 @@ export function application(p: number, hand: Hand): Picture {
   const bump = part(p, 3.02, 3.4), bounce = bump > 0 ? Math.exp(-bump * 5) * Math.sin(bump * 16) : 0, sway = Math.sin(Math.PI * part(p, 2.45, 3.4));
   // later the camera dives into the paper of that screen
   const dive = inOut(part(p, T.dive, T.safe + 0.05)), near = part(p, T.dive, T.safe);
-  const S = mix(1.02, 0.8, back) * (1 + 9 * near ** 2.4), G = mix(1.02, 0.8, back) * mix(1, 1.06, back);
+  const S = mix(1.02, 0.765, back) * (1 + 9 * near ** 2.4), G = mix(1.02, 0.765, back) * mix(1, 1.045, back);
   s.back = blend(LIGHT[0], NIGHT[0], night); s.back2 = blend(LIGHT[1], NIGHT[1], night);
   s.scrR = mul(ry((mix(0, -0.13, back) - sway * 0.2) * (1 - dive)), rx((sway * -0.16 + mix(0, -0.02, back)) * (1 - dive)));
   s.scrP = [mix(0, 2.6, back) * (1 - dive), mix(0, -0.15, back) * (1 - dive), mix(0.6, 0, back)];
