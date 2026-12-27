@@ -200,6 +200,8 @@ html[data-fluid] .start span { opacity: 0; }
 .inner .cell { height: 100%; }
 .brief { display: grid; align-content: center; justify-items: center; text-align: center; gap: 1rem; padding: 0 2.6rem; font-size: 3.5rem; line-height: 1.12; font-weight: 750; letter-spacing: -0.015em; text-wrap: balance; background: linear-gradient(#e7dccf, #faf6f1 22%, #fffdfa 50%, #faf6f1 78%, #e3d7c9); }
 .brief small { font-size: 1.9rem; font-weight: 700; color: #c4643b; letter-spacing: 0; }
+.duty h3 { font-size: 4.2rem; line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -0.025em; }
+.duty p { font-size: 2rem; font-weight: 550; line-height: 1.35; letter-spacing: 0; }
 .lever { position: absolute; left: 124rem; top: 41rem; width: 8rem; height: 31rem; touch-action: none; cursor: grab; }
 .lever:active { cursor: grabbing; }
 .lever i { position: absolute; left: 50%; }
@@ -216,7 +218,7 @@ html[data-fluid] .start span { opacity: 0; }
 .work .art p { padding: 2.2rem; font-size: 2.2rem; font-weight: 650; }
 .work .art b { display: block; font-size: 8.6rem; line-height: 0.95; font-weight: 850; font-stretch: 100%; letter-spacing: -0.045em; }
 .work .art[data-id="gamepit"] b { font-size: 6.9rem; font-stretch: 116%; }
-.work ul { margin: 1.4rem 0 0; font-size: 1.65rem; opacity: 0.82; }
+.work ul { margin: 1.4rem 0 0; font-size: 1.65rem; opacity: 0.92; }
 .work .links { position: absolute; left: 2.2rem; bottom: 2.2rem; gap: 0.8rem; }
 .work .button { height: 4.4rem; padding: 0 1.5rem 0 1.2rem; font-size: 1.6rem; gap: 0.6rem; }
 @media (hover: hover) { .lever:hover .ball { background: #e2b46b; } }

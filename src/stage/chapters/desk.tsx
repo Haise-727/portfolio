@@ -11,7 +11,7 @@ import { useScene, useWorld } from "../world";
 type Bars = { set(v: Record<string, number>): void; tick(dt: number, levels: Float32Array): void; track(t: Record<string, unknown>): void; on(name: string, fn: (v: never) => void): void; workspace(i: number): void; values(): { player: number }; destroy(): void };
 
 /** Ashura has ten workspaces, and this page has ten places to be. */
-const PLACES = [0, 3.7, 7.35, 9.9, 12.1, T.desk - 0.1, 19.7, 21.6, 23.9, T.end];
+const PLACES = [0, 3.7, 7.35, 9.9, 12.1, T.desk - 0.1, 19.7, 21.4, 24, T.end];
 const OPEN = T.desk + 0.55, MUSIC = T.desk + 1.35;
 
 /** The two bars of Ashura, over the picture it has just drawn. The lower one stays for wallsong. */

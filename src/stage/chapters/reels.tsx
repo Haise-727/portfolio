@@ -2,14 +2,20 @@
 
 import { useRef, useState } from "react";
 import { BRIEFS } from "@/data/briefs";
-import { BLINDBUILD, INTERNSHIP, MORE } from "@/data/facts";
+import { BLINDBUILD, CLUB, INTERNSHIP, MORE } from "@/data/facts";
 import { Links } from "@/ui/buttons";
 import { T, clamp, inCubic, inOut, mix, outCubic, outQuart, part } from "../timeline";
 import { useScene, useWorld } from "../world";
 
 /** The three reels, and the four columns they become, in rem: left, top, width, height. */
 const REEL = (i: number) => [9.2 + i * 37.2, 41, 35.6, 31], COLUMN = (i: number) => [7.2 + i * 32.6, 24, 31.4, 56];
-const NAMES = ["Data", "For", "As"], STRIPS = 8, FILL = 7;
+const NAMES = ["Data", "For", "As"], STRIPS = 8, FILL = 7, FIRST = 4;
+/** What looking after the club means. The reels show this before they show a brief. */
+const DUTIES = [
+  ["Access", "Who gets in", "Four levels, and every change is written down."],
+  ["Releases", "What goes live", "Over 200 checks run before anything ships."],
+  ["Bad days", "What if it breaks", "Backups, and a written guide to bring it back."],
+];
 const HUES = [["#d9ecee", "#0d4a53"], ["#0f1f3f", "#e9f0ff"], ["#111111", "#f7f7f5"], ["#ff7a1a", "#111111"]];
 const BLUE = "#2b50ff";
 /** How long each reel turns after a pull, in seconds. */
@@ -22,7 +28,12 @@ export function Reels() {
   const root = useRef<HTMLElement>(null), world = useWorld(), strips = useRef<HTMLDivElement>(null), reels = useRef<(HTMLDivElement | null)[]>([]), lever = useRef<HTMLButtonElement>(null), body = useRef<HTMLDivElement>(null);
   const [draw, setDraw] = useState({ from: 11, to: 4, n: 0 }), clock = useRef(9), drag = useRef<number | null>(null), pulled = useRef(0);
 
-  const pull = () => { if (clock.current < TURN[2]) return; clock.current = 0; setDraw((d) => { let to = d.to; while (to === d.to) to = Math.floor(Math.random() * BRIEFS.length); return { from: d.to, to, n: d.n + 1 }; }); world.director.nudge(); };
+  /** Before the first brief is there, a pull does what scrolling does: it turns the reels to it. */
+  const pull = () => {
+    if (world.director.now().p < T.lever + 0.3) { world.director.go(T.lever + 0.7, 1.6); return false; }
+    if (clock.current < TURN[2]) return false;
+    clock.current = 0; setDraw((d) => { let to = d.to; while (to === d.to) to = Math.floor(Math.random() * BRIEFS.length); return { from: d.to, to, n: d.n + 1 }; }); world.director.nudge(); return true;
+  };
 
   useScene(root, T.bars, T.sink + 0.62, ({ p, dt }) => {
     const el = root.current!, up = p > T.lead - 0.25, four = inOut(part(p, T.spin, T.spin + 0.5)), turn = part(p, T.spin + 0.04, T.work + 0.05);
@@ -42,10 +53,13 @@ export function Reels() {
     el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.lead - 0.14 + i * 0.05, T.lead + 0.24 + i * 0.05)); e.style.opacity = `${t * (1 - left)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4 - left * 3}rem, 0)`; e.inert = left > 0.5; });
     const bye = part(p, T.sink - 0.05, T.sink + 0.12);
     el.querySelectorAll<HTMLElement>("[data-b]").forEach((e, i) => { const t = outQuart(part(p, T.work - 0.25 + i * 0.05, T.work + 0.1 + i * 0.05)); e.style.opacity = `${t * (1 - bye)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; e.inert = t < 0.5; });
+    const other = part(p, T.lever + 0.2, T.lever + 0.36), show = (name: string, seen: number) => el.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach((e) => { e.style.opacity = `${seen}`; e.inert = seen < 0.5; });
+    show("one", outQuart(part(p, T.lead, T.lead + 0.3)) * (1 - part(p, T.lever + 0.04, T.lever + 0.18))); show("two", other * (1 - left));
     body.current!.style.opacity = `${outCubic(said) * (1 - part(p, T.spin, T.spin + 0.14))}`; body.current!.style.transform = `scale(${mix(0.96, 1, outCubic(said))})`;
 
     // the lever follows the hand, or springs back
-    const s = clock.current, away = drag.current ?? (s < 0.32 ? inOut(s / 0.32) : Math.exp(-(s - 0.32) * 6) * Math.cos((s - 0.32) * 13));
+    const s = clock.current, swing = part(p, T.lever, T.lever + 0.45), scrolled = swing < 0.4 ? inOut(swing / 0.4) : 1 - inOut((swing - 0.4) / 0.6);
+    const away = drag.current ?? (swing > 0 && swing < 1 ? scrolled : s < 0.32 ? inOut(s / 0.32) : Math.exp(-(s - 0.32) * 6) * Math.cos((s - 0.32) * 13));
     pulled.current = Math.abs(away) < 0.002 ? 0 : away;
     lever.current!.style.setProperty("--pull", `${pulled.current}`);
     lever.current!.style.opacity = `${outCubic(said) * (1 - part(p, T.spin, T.spin + 0.12))}`; lever.current!.style.transform = `translate3d(${part(p, T.spin, T.spin + 0.2) * 12}rem, 0, 0)`;
@@ -64,8 +78,9 @@ export function Reels() {
       // one turn of the lever, on top of the turn that scrolling makes
       const own = r.firstElementChild as HTMLElement, spin = i < 3 ? clamp(s / TURN[i]) : 1, e = 1 - (1 - spin) ** 3.4, over = spin >= 1 ? 0 : Math.sin(Math.PI * clamp((spin - 0.86) / 0.14)) * 0.1;
       const q = outQuart(clamp(turn * 1.12 - i * 0.04)), cells = i < 3 ? FILL : 0;
-      own.style.transform = `translate3d(0, ${i < 3 ? -q * (cells + 1) * h : 0}rem, 0)`;
-      if (i < 3) (own.firstElementChild!.firstElementChild as HTMLElement).style.transform = `translate3d(0, ${-(e * (FILL + 1) + over) * 100}%, 0)`;
+      const first = outQuart(clamp(part(p, T.lever + 0.12, T.lever + 0.62) * 1.15 - i * 0.05));
+      own.style.transform = `translate3d(0, ${i < 3 ? -(first * (FIRST + 1) + q * (cells + 1)) * h : 0}rem, 0)`;
+      if (i < 3) own.querySelector<HTMLElement>(".inner")!.style.transform = `translate3d(0, ${-(e * (FILL + 1) + over) * 100}%, 0)`;
       r.style.setProperty("--h", `${h}rem`);
       (own.lastElementChild as HTMLElement).inert = p < T.work - 0.1 || p > T.sink;
     });
@@ -74,7 +89,7 @@ export function Reels() {
 
   const down = (e: React.PointerEvent) => { e.currentTarget.setPointerCapture(e.pointerId); const y = e.clientY, r = Math.min(innerWidth / 144, innerHeight / 90); drag.current = 0;
     const move = (m: PointerEvent) => { drag.current = clamp((m.clientY - y) / r / 17); world.director.nudge(); };
-    const up = () => { const far = drag.current ?? 0; drag.current = null; removeEventListener("pointermove", move); if (far > 0.6) { pull(); clock.current = 0.32; } else if (far < 0.05) pull(); else { clock.current = 9; world.director.nudge(); } };
+    const up = () => { const far = drag.current ?? 0; drag.current = null; removeEventListener("pointermove", move); if (far > 0.6) { if (pull()) clock.current = 0.32; } else if (far < 0.05) pull(); else { clock.current = 9; world.director.nudge(); } };
     addEventListener("pointermove", move); addEventListener("pointerup", up, { once: true }); };
 
   return (
@@ -91,13 +106,29 @@ export function Reels() {
           <br />
           for a whole club.
         </h2>
-        <p className="lead-text" data-a>
-          What gets built, who gets access, when it ships, and the written plan for a bad day. Blind Build was one of those days: six hours, every team online, one lever.
+        <p className="lead-text" data-one>
+          What gets built, who gets access, when it ships, and the written plan for a bad day.
+        </p>
+        <p className="lead-text" data-two>
+          Blind Build was a six hour event with every team online, and it all hung on one lever.
         </p>
         <div ref={body} className="machine" aria-hidden />
         {[0, 1, 2, 3].map((i) => (
           <div key={i} ref={(e) => { reels.current[i] = e; }} className="reel">
             <div className="track">
+              {i < 3 && (
+                <div className="cell brief duty">
+                  <small>{DUTIES[i][0]}</small>
+                  <h3>{DUTIES[i][1]}</h3>
+                  <p>{DUTIES[i][2]}</p>
+                </div>
+              )}
+              {i < 3 && passing(i, 17).slice(0, FIRST).map((t, k) => (
+                <p key={k} className="cell brief" aria-hidden>
+                  <small>{NAMES[i]}</small>
+                  {t}
+                </p>
+              ))}
               {i < 3 && (
                 <div className="cell window">
                   <div key={draw.n} className="inner">
@@ -125,7 +156,11 @@ export function Reels() {
           <i className="slot" />
           <i className="ball" />
         </button>
-        <div className="under" data-a>
+        <div className="under" data-one>
+          <Links of={CLUB} />
+          <p>The Fable Club, site and staff system.</p>
+        </div>
+        <div className="under" data-two>
           <Links of={BLINDBUILD} />
           <p>Pull the lever. Every team got a brief that no other team could get.</p>
         </div>
