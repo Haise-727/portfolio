@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 export type Row = { id: number; name: string; team: string; status: string; you?: boolean };
 
@@ -22,6 +22,31 @@ export function useStore() {
   const [draft, setDraft] = useState({ name: "Open writing night", date: "Friday at 6" });
   const [live, setLive] = useState({ name: "Open writing night", date: "Friday at 6" });
   const [publishNote, setPublishNote] = useState("");
+
+  /** The last status of each row, so a restore brings back what was there. */
+  const kept = useRef<Record<number, string>>({});
+  const saved = useCallback(
+    () => START_ROWS.map((r) => ({ ...r, status: kept.current[r.id] ?? r.status })),
+    [],
+  );
+  /** One row leaving or coming back while the page shows a delete or a restore. */
+  const drop = useCallback((id: number) => setRows((r) => r.filter((x) => x.id !== id)), []);
+  const back = useCallback(
+    (id: number) =>
+      setRows((now) =>
+        now.some((r) => r.id === id)
+          ? now
+          : [...now, ...saved().filter((s) => s.id === id)].sort((a, b) => a.id - b.id),
+      ),
+    [saved],
+  );
+  const restore = useCallback(
+    () =>
+      setRows((now) =>
+        [...now, ...saved().filter((s) => !now.some((r) => r.id === s.id))].sort((a, b) => a.id - b.id),
+      ),
+    [saved],
+  );
 
   const did = (line: string) => setDeeds((d) => (d.includes(line) ? d : [...d, line]));
 
@@ -54,6 +79,7 @@ export function useStore() {
     setStatus(id: number, status: string) {
       const row = rows.find((r) => r.id === id);
       if (!row || row.status === status) return;
+      kept.current[id] = status;
       setRows(rows.map((r) => (r.id === id ? { ...r, status } : r)));
       setHistory((h) => [`${row.name}: ${row.status} to ${status}, changed by you`, ...h].slice(0, 3));
       did("Changed a status");
@@ -73,14 +99,9 @@ export function useStore() {
       setRows((r) => r.filter((x) => x.id !== id));
       did("Deleted a row");
     },
-    removeAll() {
-      setRows([]);
-    },
-    restore() {
-      setRows((now) =>
-        [...now, ...START_ROWS.filter((s) => !now.some((r) => r.id === s.id))].sort((a, b) => a.id - b.id),
-      );
-    },
+    drop,
+    back,
+    restore,
   };
 }
 

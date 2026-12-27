@@ -29,17 +29,22 @@ function Application() {
   );
 }
 
-function Checked({ s }: { s: Store }) {
+/** Send and Checked share this, so the card stays put while the buttons arrive. */
+function Apply({ s, checked }: { s: Store; checked: boolean }) {
   return (
     <div className="stack">
       <Application />
+      {checked && (
+        <div className="stack extra">
       <div className="row">
         <button className="soft" onClick={() => s.tryAgain(false)}>Send it again</button>
         <button className="soft" onClick={() => s.tryAgain(true)}>Send an empty one</button>
       </div>
       <p className={s.refusal ? "note bad" : "note"} role="status">
-        {s.refusal || "Accepted. Your first try went through."}
+        {s.refusal || "Accepted. The first try went through."}
       </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -81,9 +86,10 @@ function Table({ s, mode }: { s: Store; mode: "edit" | "lock" | "delete" }) {
             )}
           </tr>
         ))}
-        {!s.rows.length && (
-          <tr>
-            <td colSpan={4} className="empty">No applications. The table is empty.</td>
+        {/* Keeps the table the same height while rows leave and return. */}
+        {s.rows.length < START_ROWS.length && (
+          <tr className="gap" style={{ height: (START_ROWS.length - s.rows.length) * 52 }}>
+            <td colSpan={4} className="empty">{!s.rows.length && "No applications. The table is empty."}</td>
           </tr>
         )}
       </tbody>
@@ -164,11 +170,12 @@ const SHOTS: [string, string][] = [
 
 function Computer() {
   const [only, setOnly] = useState(false);
-  const [shot, setShot] = useState("sidebar");
+  const [shot, setShot] = useState("overview");
   const list = REPOS.filter(([, state]) => !only || state);
   return (
     <div className="computer">
       <div>
+        <p className="kicker">devpit on 27 December 2026</p>
         <label className="check">
           <input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} />
           Only what is not backed up
@@ -225,6 +232,7 @@ function Arrived({ s }: { s: Store }) {
   const [copied, setCopied] = useState("");
   return (
     <div className="final">
+      <p className="kicker">One new application</p>
       <header>
         <div>
           <p className="name">Harsha Sakamuri</p>
@@ -260,7 +268,7 @@ function Arrived({ s }: { s: Store }) {
       <div className="row actions">
         <a className="go" href={MAILTO}>Email Harsha</a>
         <a className="soft dark" href={GITHUB} {...out}>GitHub</a>
-        <button className="soft" onClick={() => window.print()}>Print</button>
+        <button className="soft" onClick={() => window.print()}>Print or save as PDF</button>
         <button
           className="soft"
           onClick={() =>
@@ -281,9 +289,8 @@ function Arrived({ s }: { s: Store }) {
 export default function Panel({ id, s }: { id: string; s: Store }) {
   switch (id) {
     case "send":
-      return <Application />;
     case "checked":
-      return <Checked s={s} />;
+      return <Apply s={s} checked={id === "checked"} />;
     case "saved":
       return (
         <div className="stack">

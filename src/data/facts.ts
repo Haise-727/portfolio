@@ -28,15 +28,15 @@ export const STEPS: Step[] = [
     id: "send",
     title: "You get applications all day. I build what happens after Send.",
     text: "I am Harsha, a computer science student. I look after databases, Linux and servers.",
-    hint: "Press Send or scroll. Both do the same thing.",
+    hint: "Press Send or scroll. It is a demo, nothing leaves your screen.",
     next: "Send",
   },
   {
     id: "checked",
-    title: "First, it gets checked.",
+    title: "First, my application gets checked.",
     text: "Once by the website and again by the database. One application per person, and no more than three tries an hour.",
     hint: "Try to get something past it.",
-    next: "Save it",
+    next: "Next: save it",
     club: true,
   },
   {
@@ -44,30 +44,30 @@ export const STEPS: Step[] = [
     title: "Then it gets one safe place.",
     text: "It becomes a row in a PostgreSQL database. Every change is written down, with who made it.",
     hint: "Change a status and look below the table.",
-    next: "Lock it",
+    next: "Next: lock it",
     club: true,
   },
   {
     id: "locked",
     title: "Only the right people can look.",
-    text: "Four levels of access, kept by the database itself. The website cannot get around them.",
+    text: "Visitors can only send. Staff have four levels of access, kept by the database itself.",
     hint: "Pick who you are.",
-    next: "Publish the news",
+    next: "Next: publish news",
     club: true,
   },
   {
     id: "published",
     title: "Some things are for everyone.",
-    text: "Editors write an event and update the site. If something is missing, nothing changes and the old page stays up.",
+    text: "A creator writes an event and an admin publishes it. If something is missing, the old page stays up.",
     hint: "Write your own event, or leave the date out.",
-    next: "Delete everything",
+    next: "Next: delete it all",
     club: true,
   },
   {
     id: "deleted",
     title: "Then someone deletes it all.",
     text: "It happens. That is why there are backups and a written guide for bad days.",
-    next: "Restore",
+    next: "Next: restore it",
     club: true,
   },
   {
@@ -75,20 +75,20 @@ export const STEPS: Step[] = [
     title: "And it all comes back.",
     text: "Restore only adds what is missing. It never writes over newer work.",
     hint: "Delete a row or two and restore them.",
-    next: "Show my computer",
+    next: "Next: my computer",
     club: true,
   },
   {
     id: "computer",
-    title: "I keep my own machine in order too.",
-    text: "devpit checks more than 20 projects in a quarter of a second and says what is not backed up. Ashura is the Linux desktop I use every day.",
-    next: "See other work",
+    title: "I build tools for my own Linux machine.",
+    text: "devpit looks through more than 20 projects in a quarter of a second and lists what still needs backing up. Ashura is the desktop I use every day.",
+    next: "Next: other work",
   },
   {
     id: "work",
     title: "More things I made.",
     text: "The internship project comes first.",
-    next: "Finish the application",
+    next: "Next: one page",
   },
   { id: "arrived", title: "One new application.", text: "" },
 ];
@@ -136,20 +136,20 @@ export const PROJECTS: { name: string; line: string; note?: string; links: [stri
 
 /** devpit's answer for my public projects on 27 December 2026. */
 export const REPOS: [string, string][] = [
-  ["ashura", "9 changes to back up"],
-  ["wallsong", "1 change to back up"],
+  ["ashura", "9 to back up"],
+  ["wallsong", "1 to back up"],
   ["devpit", ""],
-  ["gamepit", "15 files changed"],
-  ["gmat-pred", "2 changes to back up"],
+  ["gamepit", "15 to back up"],
+  ["gmat-pred", "2 to back up"],
   ["luciole", ""],
-  ["rice", "8 changes to back up"],
+  ["rice", "8 to back up"],
   ["portfolio", ""],
 ];
 
 export const PROOF: { name: string; text: string; links: [string, string][] }[] = [
   {
     name: "Databases",
-    text: "The Fable Club system: four levels of access, a record of every change, backups and restore. Built in a team of three.",
+    text: "The Fable Club system: four levels of access, a record of every change, backups and restore. Built in a team of three. I wrote most of the database part.",
     links: [["Visit the site", "https://www.thefableclub.com"], ["Code", "https://github.com/The-Fable-Club/fable-cms"]],
   },
   {
