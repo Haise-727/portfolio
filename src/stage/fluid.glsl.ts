@@ -133,10 +133,10 @@ void main(){
         vec4 T=vec4(0.); 
         if(roll<1.&&all(greaterThan(w1,vec2(0.)))&&all(lessThan(w1,vec2(1.)))) T=textureLod(pillT,w1,lodP);
         if(roll>0.&&all(greaterThan(w2,vec2(0.)))&&all(lessThan(w2,vec2(1.)))) {vec4 V=textureLod(pillT2,w2,lodP); T=V+T*(1.-V.a);}
-        vec3 tc=T.rgb/max(T.a,.001); alb=mix(alb,tc*tc,T.a); matt=1.-.7*T.a;}
+        vec3 tc=T.rgb/max(T.a,.001); alb=mix(alb,tc*tc,T.a); matt=1.-.93*T.a;}
       // words on the page
       if(on>.5&&m.y<.5){vec2 w=g.xy/pageUV+.5; vec4 T=texture(pageT,w)*pageInk;
-        if(all(greaterThan(w,vec2(0.)))&&all(lessThan(w,vec2(1.)))&&(pageR*n).z>.3) {{vec3 tc=T.rgb/max(T.a,.001);alb=mix(alb,tc*tc,T.a);}; matt=1.-.7*T.a;}}
+        if(all(greaterThan(w,vec2(0.)))&&all(lessThan(w,vec2(1.)))&&(pageR*n).z>.3) {{vec3 tc=T.rgb/max(T.a,.001);alb=mix(alb,tc*tc,T.a);}; matt=1.-.93*T.a;}}
     } else {
       vec3 g=scrR*(p-scrP); vec2 w=g.xy*scrUV.zw+scrUV.xy;
       alb=texture(scrT,w).rgb; alb*=alb; rough=.35;

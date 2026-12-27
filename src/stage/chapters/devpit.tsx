@@ -73,7 +73,7 @@ export function Devpit() {
             devpit opens a project with its own editor, terminal and browser. Then it puts the whole lot away again.
           </p>
           <div data-a>
-            <Links links={DEVPIT.links} />
+            <Links of={DEVPIT} />
           </div>
         </div>
 

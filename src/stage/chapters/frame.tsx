@@ -17,10 +17,10 @@ export function Frame() {
     let was = "";
     return world.director.watch((p) => {
       const el = root.current!; let here = 0; CHAPTERS.forEach((c, i) => { if (p > c.at - 0.9) here = i; });
-      const shown = p > 1.5 && p < T.end - 0.5, light = LIGHT.some(([a, b]) => p >= a && p < b), now = `${here}${shown}${light}`;
+      const shown = p > 1.5 && p < T.end - 0.5, light = LIGHT.some(([a, b]) => p >= a && p < b), tight = p > T.desk + 0.1 && p < T.dust + 0.3, now = `${here}${shown}${light}${tight}`;
       el.style.setProperty("--far", `${part(p, 0, T.end)}`);
       if (now === was) return; was = now;
-      el.toggleAttribute("data-shown", shown); el.toggleAttribute("data-light", light); el.inert = !shown;
+      el.toggleAttribute("data-shown", shown); el.toggleAttribute("data-light", light); el.toggleAttribute("data-tight", tight); el.inert = !shown;
       el.querySelectorAll(".rail button").forEach((b, i) => b.setAttribute("aria-current", i === here ? "true" : "false"));
     });
   }, [world]);
@@ -31,13 +31,13 @@ export function Frame() {
         {NAME}
       </button>
       <nav aria-label="Contact">
-        <a href={MAILTO}>
+        <a href={MAILTO} aria-label="Email me">
           <Icon name="mail" />
-          Email me
+          <span>Email me</span>
         </a>
-        <a href={GITHUB} target="_blank" rel="noreferrer">
+        <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
           <Icon name="github" />
-          GitHub
+          <span>GitHub</span>
         </a>
       </nav>
       <nav className="rail" aria-label="Chapters">

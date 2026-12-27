@@ -31,7 +31,7 @@ export function Reels() {
     strips.current!.style.visibility = p < T.lead - 0.02 ? "" : "hidden";
     if (p < T.lead) [...strips.current!.children].forEach((s, i) => {
       const c = Math.floor(i / STRIPS), j = i % STRIPS, [rx, ry, rw, rh] = REEL(c), t = inOut(part(p, T.bars + 0.02 + (i % 5) * 0.022, T.lead - 0.12 + (i % 5) * 0.02)), low = 1.2 + 6 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6));
-      const w = mix(1.5, rw / STRIPS + 0.06, t), h = mix(low, rh, t) + Math.sin(Math.PI * t) * 12, x = mix(7.2 + i * 5.45, rx + (j * rw) / STRIPS, t), foot = mix(90, ry + rh, t);
+      const w = mix(1.5, rw / STRIPS + 0.06, t), h = mix(low * part(p, T.bars, T.bars + 0.12), rh, t) + Math.sin(Math.PI * t) * 12, x = mix(7.2 + i * 5.45, rx + (j * rw) / STRIPS, t), foot = mix(90, ry + rh, t);
       (s as HTMLElement).style.transform = `translate3d(${x}rem, ${foot - h}rem, 0) scale(${w}, ${h})`;
     });
     el.toggleAttribute("data-live", up);
@@ -67,6 +67,7 @@ export function Reels() {
       own.style.transform = `translate3d(0, ${i < 3 ? -q * (cells + 1) * h : 0}rem, 0)`;
       if (i < 3) (own.firstElementChild!.firstElementChild as HTMLElement).style.transform = `translate3d(0, ${-(e * (FILL + 1) + over) * 100}%, 0)`;
       r.style.setProperty("--h", `${h}rem`);
+      (own.lastElementChild as HTMLElement).inert = p < T.work - 0.1 || p > T.sink;
     });
     if (s < TURN[2] + 0.4 || drag.current !== null) world.director.nudge();
   });
@@ -125,7 +126,7 @@ export function Reels() {
           <i className="ball" />
         </button>
         <div className="under" data-a>
-          <Links links={BLINDBUILD.links} />
+          <Links of={BLINDBUILD} />
           <p>Pull the lever. Every team got a brief that no other team could get.</p>
         </div>
 
@@ -155,7 +156,7 @@ function Work({ i }: { i: number }) {
           <li key={x}>{x}</li>
         ))}
       </ul>
-      <Links links={w.links} />
+      <Links of={w} />
     </article>
   );
 }

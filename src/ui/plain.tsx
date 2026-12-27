@@ -19,7 +19,7 @@ const Item = ({ it }: { it: Project }) => (
 /** The whole page as one sheet: for printing, for screen readers, and for browsers that cannot draw the rest. */
 export function Plain() {
   return (
-    <main className="plain" id="plain">
+    <main className="plain" id="plain" tabIndex={-1}>
       <header>
         <div>
           <h1>{NAME}</h1>

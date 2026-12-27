@@ -35,7 +35,21 @@ ul, ol { list-style: none; }
 @media (prefers-reduced-motion: reduce) { .stage-root { display: none; } }
 html[data-plain] .stage-root { display: none; }
 
+/* Seen only when the keyboard reaches it. */
+.skip, .unskip { position: fixed; left: 50%; top: 12px; z-index: 20; padding: 10px 20px; border-radius: 24px; font-size: 16px; font-weight: 700; background: #111; color: #fff; transform: translate(-50%, -80px); }
+.skip:focus-visible { transform: translate(-50%, 0); }
+.unskip { display: none; }
+html[data-plain] .skip { display: none; }
+html[data-plain] .unskip { display: block; transform: translate(-50%, 0); }
+.plain:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { .skip, .unskip { display: none !important; } }
+
+.watch { margin: auto; padding: 0; border: 0; background: none; width: min(92vw, 150vh); }
+.watch::backdrop { background: #000c; }
+.watch video { display: block; width: 100%; border-radius: 12px; margin-bottom: 14px; background: #000; }
+
 @media print {
+  .skip, .unskip { display: none !important; }
   @page { size: A4; margin: 12mm; }
   html { font-size: 10px; background: #fff; }
   .stage-root { display: none; }

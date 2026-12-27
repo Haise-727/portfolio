@@ -49,8 +49,9 @@ export function Ashura() {
     const t = part(p, T.draw, T.desk), drawing = p < T.dust;
     const d = drawing ? t : p < T.bars ? 0.52 * part(p, T.dust, T.dust + 0.95) : mix(0.52, 1, part(p, T.bars, T.bars + 0.6));
     const away = part(p, T.desk + 0.15, T.desk + 0.4), turn = part(p, T.bars, T.bars + 0.45), ground = PINK.map((v, i) => mix(v, GREEN[i], turn));
-    const now = `${drawing}${d.toFixed(4)}${away}${quality}${innerWidth}x${innerHeight}`;
-    if (now !== last.current) { last.current = now; pen.current?.draw(drawing ? 0 : 1, d, quality, ground, 1 - away); }
+    const foot = part(p, T.desk + 0.4, T.desk + 0.6) * (1 - part(p, T.dust - 0.1, T.dust));
+    const now = `${drawing}${d.toFixed(4)}${away}${foot}${quality}${innerWidth}x${innerHeight}`;
+    if (now !== last.current) { last.current = now; pen.current?.draw(drawing ? 0 : 1, d, quality, ground, [1 - away, foot]); }
     // each sheet of words shows between the edge of its own layer and the edge of the next
     sheets.current.forEach((s, i) => {
       if (!s) return;
@@ -72,7 +73,7 @@ export function Ashura() {
             {LINES.slice(0, k).map((l) => (
               <p key={l}>{l}</p>
             ))}
-            {k === 3 && <Links links={ASHURA.links} />}
+            {k === 3 && <Links of={ASHURA} />}
           </div>
         </div>
       ))}

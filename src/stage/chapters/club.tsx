@@ -22,7 +22,7 @@ export function Club() {
 function Received() {
   const root = useRef<HTMLElement>(null), world = useWorld(), [picked, setPicked] = useState(false);
   useScene(root, 2.95, T.safe, ({ p }) => {
-    const out = part(p, T.dive, T.dive + 0.3);
+    const out = part(p, T.dive - 0.18, T.dive + 0.04);
     root.current!.querySelectorAll<HTMLElement>("[data-in]").forEach((e, i) => {
       const t = outQuart(part(p, 3 + i * 0.07, 3.4 + i * 0.07));
       e.style.opacity = `${t * (1 - out)}`; e.style.transform = `translate3d(${-out * 8}rem, ${(1 - t) * 5}rem, 0)`;
@@ -41,10 +41,10 @@ function Received() {
           </h2>
           <p data-in>The staff system of a student club at VIT Chennai. Every application becomes a row that people can sort, answer and never lose.</p>
           <div data-in>
-            <Links links={CLUB.links} />
+            <Links of={CLUB} />
           </div>
-          <p className="small" data-in>
-            The real screen, with made up people. Click the yellow row to move it on.
+          <p className="small" data-in aria-live="polite">
+            {picked ? "Reviewed. The database wrote down who did it, and when." : "The real screen, with made up people. Click the yellow row to move it on."}
           </p>
         </div>
         <button
@@ -53,9 +53,6 @@ function Received() {
           aria-label="Move my application to its next step"
           onClick={() => { world.pick(); setPicked(!picked); world.director.nudge(); }}
         />
-        <p className="said" aria-live="polite" data-show={picked || undefined}>
-          Reviewed. The database wrote down who did it.
-        </p>
       </div>
     </section>
   );

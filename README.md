@@ -1,12 +1,15 @@
 # Harsha Sakamuri
 
-My portfolio. The visitor sends my application and follows it through a small copy of the Fable Club system: checked, saved, locked, published, deleted and restored.
-
-Everything on the page works. Nothing you type is sent anywhere.
+My portfolio. The whole page is one scene that scrolling moves through: a button is pulled off the page, becomes an application, and travels through the things I built.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Words and links live in `src/data/facts.ts`.
+* Words, links and recordings: `src/data/facts.ts`
+* When each chapter happens: `src/stage/timeline.ts`
+* The chapters: `src/stage/chapters`
+* The fluid: `src/stage/fluid.glsl.ts`. Slow computers get saved pictures of it from `public/film`.
+
+It draws only what the computer can keep up with, and shows one plain sheet when printed or when the system asks for less motion.

@@ -48,7 +48,7 @@ export function createDirector(room: HTMLElement) {
   let p = 0, last = 0, raf = 0, nudged = true, start = 0;
   let glide: { from: number; to: number; t: number; time: number } | null = null;
   let level = LEVELS.length - 1, slow = 0, fast = 0, best = 1000, settle = 0, ceiling = LEVELS.length - 1;
-  let fixed: number | null = null, idle = 0, skip = 0;
+  let fixed: number | null = null, idle = 0, skip = 0, weak = false;
 
   const per = () => innerHeight * STEP;
   const fit = () => { room.style.height = `${T.end * per() + innerHeight}px`; nudged = true; };
@@ -86,7 +86,7 @@ export function createDirector(room: HTMLElement) {
     // a page at rest is drawn once at full sharpness, however slow the computer is
     idle = moving ? 0 : idle + dt;
     const still = idle > 0.22; if (still) skip = 2;
-    const f: Frame = { p, dt, time: (now - start) / 1000, mouse, quality: still ? 1 : LEVELS[level], moving };
+    const f: Frame = { p, dt, time: (now - start) / 1000, mouse, quality: still && !weak ? 1 : LEVELS[level], moving };
     for (const s of scenes) {
       const on = p >= s.from && p <= s.to;
       if (on !== s.on) { s.on = on; s.show?.(on); }
@@ -128,11 +128,15 @@ export function createDirector(room: HTMLElement) {
     /** For filming: hold p at a value. */
     hold(at: number | null) { fixed = at; nudged = true; },
     now: () => ({ p, level, best }),
-    /** Start at the sharpness this computer can keep up with. `time` draws one frame and says how many ms it took. */
+    /** Start at the sharpness this computer can keep up with. `time` draws one frame and says how many ms it took. Gives back the time at the lowest. */
     pace(time: (quality: number) => number) {
-      level = 0; while (level < LEVELS.length - 1 && time(LEVELS[level + 1]) < 11) level++;
-      settle = 10; return level;
+      level = 0; const lowest = time(LEVELS[0]);
+      if (lowest < 11) while (level < LEVELS.length - 1 && time(LEVELS[level + 1]) < 11) level++;
+      ceiling = level;
+      settle = 10; return lowest;
     },
+    /** This computer draws everything itself: never ask it for a sharp still. */
+    weak() { weak = true; },
     end() {
       cancelAnimationFrame(raf);
       removeEventListener("resize", fit); removeEventListener("pointermove", move);

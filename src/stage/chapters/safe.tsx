@@ -24,7 +24,7 @@ const WALL = 85, ROWS = 30, GAP = 7.4, AIM = 38;
 
 export function Safe() {
   const root = useRef<HTMLElement>(null), world = useWorld(), chips = useRef<(HTMLButtonElement | null)[]>([]), wall = useRef<HTMLDivElement>(null), tried = useRef<HTMLElement>(null);
-  const [level, setLevel] = useState(0), again = useRef({ i: -1, t: 9 }), clicks = useRef(0);
+  const [level, setLevel] = useState(0), again = useRef({ i: -1, t: 9 }), seen = useRef(new Set<number>()), clicks = useRef(0);
 
   useScene(root, T.dive + 0.35, T.publish, ({ p, dt }) => {
     const el = root.current!, gone = part(p, T.gather, T.gather + 0.2), click = again.current;
@@ -37,16 +37,19 @@ export function Safe() {
     chips.current.forEach((chip, i) => {
       if (!chip) return;
       const hit = hitAt(i), w = chip.offsetWidth / rem(), stop = WALL - w - 7.2, y = ROWS + i * GAP;
-      const told = part(p, hit + 0.12, hit + 0.3);
+      const told = Math.max(part(p, hit + 0.12, hit + 0.3), seen.current.has(i) ? 1 : 0);
+      // it waits at home, runs at the wall, and comes back with its answer: scrolling and a click do the same thing
+      const born = outQuart(part(p, T.safe - 0.05 + i * 0.03, T.safe + 0.24 + i * 0.03));
       let x: number, top: number, squash = 0;
-      if (p < hit) { const t = inCubic(part(p, hit - 0.32, hit)); x = mix(-w - 90, stop, t); top = AIM; }
+      if (p < hit) { const t = inCubic(part(p, hit - 0.3, hit)); x = mix(0, stop, t); top = mix(y + (1 - born) * 5, AIM, t); }
       else { const t = outCubic(part(p, hit, hit + 0.26)); x = mix(stop, 0, t); top = mix(AIM, y, inOut(part(p, hit + 0.02, hit + 0.28))); squash = Math.max(0, 1 - part(p, hit, hit + 0.06)); count++; }
+      chip.style.opacity = `${born}`; chip.toggleAttribute("data-done", p > hit - 0.3 || (click.i === i && click.t < 0.9)); chip.style.zIndex = Math.abs(p - hit) < 0.32 ? "2" : "";
       flash = Math.max(flash, p >= hit ? 1 - part(p, hit, hit + 0.2) : 0);
       // a click runs the same try once more
-      if (click.i === i && click.t < 0.9 && p > hit + 0.3) {
+      if (click.i === i && click.t < 0.9 && (p > hit + 0.3 || p < hit - 0.3)) {
         const go = inCubic(Math.min(1, click.t / 0.28)), home = outCubic(Math.min(1, Math.max(0, click.t - 0.28) / 0.45));
         x = mix(stop * go, 0, home); top = mix(mix(y, AIM, go), y, inOut(home)); squash = click.t > 0.28 ? Math.max(0, 1 - (click.t - 0.28) * 12) : 0;
-        if (click.t >= 0.28 && click.t - dt < 0.28) world.hand.hit = 0;
+        if (click.t >= 0.28 && click.t - dt < 0.28) { world.hand.hit = 0; seen.current.add(i); }
       }
       // at the end they all slide into one black button
       const g = inOut(part(p, T.gather + 0.04 + i * 0.012, T.publish - 0.03));

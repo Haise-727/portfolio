@@ -92,7 +92,8 @@ export function createFluid(canvas: HTMLCanvasElement) {
   /** Time of one frame at a quality, in ms, measured by waiting for it. */
   const test = (s: Picture, quality: number) => {
     const pixel = new Uint8Array(4), once = () => { const t = performance.now(); draw(s, quality); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); return performance.now() - t; };
-    resize(quality); once();
+    resize(quality);
+    const first = once(); if (first > 250) return first;
     return Math.min(once(), once());
   };
 

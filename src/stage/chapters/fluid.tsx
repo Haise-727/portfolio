@@ -3,10 +3,14 @@
 import { useEffect, useRef } from "react";
 import type { Frame } from "../director";
 import { createFluid, loadImage } from "../fluid";
+import { createFilm } from "../film";
 import { paint } from "../paint";
 import { BUTTON, GUARDED, application, ending, hitAt, ATTEMPTS } from "../pull";
 import { T, clamp } from "../timeline";
 import { useWorld } from "../world";
+
+/** Milliseconds for the smallest picture, above which this computer cannot draw the fluid. */
+const SLOW = 40;
 
 /** The words on the pill, set as large as they fit. */
 function label(lines: string[], colour: string) {
@@ -21,13 +25,14 @@ function label(lines: string[], colour: string) {
 
 /** The one drawn canvas behind the page: the white fluid, the pill, and the staff screen it lands on. */
 export function Fluid() {
-  const canvas = useRef<HTMLCanvasElement>(null), world = useWorld();
+  const canvas = useRef<HTMLCanvasElement>(null), screen = useRef<HTMLCanvasElement>(null), world = useWorld();
 
   useEffect(() => {
     if (!world) return;
-    const { director, hand } = world, el = canvas.current!, fluid = createFluid(el);
+    const { director, hand } = world, fluid = createFluid(canvas.current!);
     if (!fluid) return;
-    let ready = false, last = "", painted = "", stop = false, on = false;
+    let el = canvas.current!;
+    let film: ReturnType<typeof createFilm> | null = null, ready = false, last = "", painted = "", stop = false, on = false;
     const page = (name: string) => document.querySelector<HTMLElement>(`[data-page="${name}"]`);
     const pages = () => {
       const size = `${innerWidth}x${innerHeight}`; if (painted === size) return; painted = size;
@@ -40,8 +45,14 @@ export function Fluid() {
       fluid.texture("studio", studio); fluid.texture("irr", irr);
       fluid.texture("start", label(["Scroll ↓", "to start"], "#111111")); fluid.texture("mine", label(["My", "application"], "#111111")); fluid.texture("email", label(["Email me"], "#ffffff"));
       pages();
-      director.pace((q) => fluid.test(application(0.7, hand), q));
+      // too slow even at its smallest: play saved pictures of it instead
+      if (director.pace((q) => fluid.test(application(0.7, hand), q)) > SLOW || location.hash === "#film") {
+        film = createFilm(screen.current!, () => { last = ""; director.nudge(); });
+        canvas.current!.removeAttribute("data-on"); director.weak();
+        el = screen.current!; document.documentElement.dataset.slow = "on";
+      }
       ready = true; last = ""; director.nudge();
+      if (film) return;
       for (const n of ["row1", "list1", "row2", "list2"]) { const i = await loadImage(`/stage/${n}.webp`); if (stop) return; fluid.texture(n, i); last = ""; director.nudge(); }
     })();
 
@@ -50,7 +61,7 @@ export function Fluid() {
 
     const frame = (f: Frame) => {
       const { p, dt, mouse } = f, needed = p < T.publish - 0.02 || p > T.sink + 0.42;
-      if (needed !== on) { on = needed; el.toggleAttribute("data-on", on); last = ""; }
+      if (needed !== on || (on && !el.hasAttribute("data-on"))) { on = needed; el.toggleAttribute("data-on", on); last = ""; }
       if (!ready || !on) return;
       const ease = (r: number) => 1 - Math.exp(-dt * r);
       // the pill leans to the mouse wherever it rests
@@ -64,6 +75,7 @@ export function Fluid() {
       const now = [p.toFixed(4), f.quality, innerWidth, innerHeight, devicePixelRatio, hand.picked, (hand.x * hand.near).toFixed(3), (hand.y * hand.near).toFixed(3), hand.near.toFixed(3), hand.near ? `${x.toFixed(2)},${y.toFixed(2)}` : 0, shaking ? f.time : 0].join();
       if (now === last) return; // nothing changed, so nothing is drawn
       last = now;
+      if (film) { film.draw(p); document.documentElement.dataset.fluid = "on"; return; }
       pages(); fluid.resize(f.quality);
       fluid.draw(p < T.publish ? application(p, hand) : ending(p, hand), f.quality);
       if (!document.documentElement.dataset.fluid) document.documentElement.dataset.fluid = "on";
@@ -72,7 +84,12 @@ export function Fluid() {
     return () => { stop = true; off(); removeEventListener("resize", size); };
   }, [world]);
 
-  return <canvas ref={canvas} className="fluid" aria-hidden />;
+  return (
+    <>
+      <canvas ref={canvas} className="fluid" aria-hidden />
+      <canvas ref={screen} className="fluid" aria-hidden />
+    </>
+  );
 }
 
 export { hitAt, ATTEMPTS };

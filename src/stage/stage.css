@@ -1,4 +1,4 @@
-.stage { position: fixed; inset: 0; overflow: hidden; font-size: 1.8rem; line-height: 1.4; font-weight: 450; }
+.stage { position: fixed; inset: 0; overflow: clip; font-size: 1.8rem; line-height: 1.4; font-weight: 450; }
 .box { position: absolute; left: 50%; top: 50%; width: 144rem; height: 90rem; margin: -45rem 0 0 -72rem; }
 .fluid { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
 html[data-fluid] .fluid[data-on] { visibility: visible; }
@@ -58,14 +58,13 @@ html[data-fluid] .start span { opacity: 0; }
 .received .small { font-size: 1.7rem; color: #b9b9b6; }
 .received a, .step { pointer-events: auto; }
 .step { position: absolute; left: 56rem; top: 41rem; width: 80rem; height: 16.4rem; border-radius: 2.4rem; }
-.said { position: absolute; left: 60rem; top: 60.5rem; font-weight: 700; color: #ffb300; opacity: 0; transition: opacity 0.25s; }
-.said[data-show] { opacity: 1; }
 
 /* 2. Kept safe */
 .safe { --coral: #d2512b; }
 .safe h2 { position: absolute; left: 7.2rem; top: 9.4rem; font-size: 7.6rem; }
 .safe .lead { position: absolute; left: 7.4rem; top: 20.4rem; font-size: 2.2rem; font-weight: 500; }
-.try { position: absolute; left: 7.2rem; top: 0; height: 5.2rem; padding: 0 2.4rem; border-radius: 2.6rem; background: #111; color: #fff; font-size: 2.2rem; font-weight: 700; white-space: nowrap; will-change: transform; transition: background-color 0.2s; }
+.try { position: absolute; left: 7.2rem; top: 0; height: 5.2rem; padding: 0 2.4rem; border-radius: 2.6rem; background: #faf9f5; color: #111; box-shadow: inset 0 0 0 0.25rem #111; font-size: 2.2rem; font-weight: 700; white-space: nowrap; will-change: transform; transition: background-color 0.2s, color 0.2s; }
+.try[data-done] { background: #111; color: #fff; }
 .try span { opacity: var(--ink, 1); }
 .why { position: absolute; left: 38.6rem; top: 1.2rem; font-size: 2rem; font-weight: 500; white-space: nowrap; opacity: 0; }
 .wall { position: absolute; left: 85rem; top: 9.4rem; width: 0.6rem; height: 71rem; border-radius: 0.3rem; background: color-mix(in srgb, var(--coral) calc(var(--flash, 0) * 100%), #111); transform-origin: 50% 0; }
@@ -78,7 +77,7 @@ html[data-fluid] .start span { opacity: 0; }
 .levels button[aria-pressed="true"] { background: #ffb300; }
 .tests { position: absolute; left: 7.4rem; top: 76.4rem; font-size: 1.9rem; }
 .tests b { font-weight: 800; }
-@media (hover: hover) { .try:hover { background: var(--coral); } .levels button:hover:not([aria-pressed="true"]) { background: #dbd6c8; } }
+@media (hover: hover) { .try:hover { background: var(--coral); color: #fff; } .levels button:hover:not([aria-pressed="true"]) { background: #dbd6c8; } }
 
 /* 3. The Fable Club, out */
 .publish::before { content: ""; position: absolute; inset: 0; background: #faf9f5; opacity: var(--paper, 1); z-index: -1; }
@@ -87,7 +86,7 @@ html[data-fluid] .start span { opacity: 0; }
 .steps { position: absolute; left: 65rem; top: 33rem; display: grid; gap: 1.2rem; }
 .steps li { display: grid; gap: 0.4rem; font-size: 2.1rem; font-weight: 500; }
 .steps b { font-size: 6.2rem; line-height: 1; font-weight: 800; font-stretch: 116%; letter-spacing: -0.02em; }
-.site { position: absolute; left: 0; top: 0; overflow: hidden; background: #111; color: #fff; text-decoration: none; will-change: transform; }
+.site { position: absolute; left: 0; top: 0; overflow: clip; background: #111; color: #fff; text-decoration: none; will-change: transform; }
 .site::after { content: ""; position: absolute; inset: 0; background: #121214; opacity: var(--night, 0); }
 .press { position: absolute; inset: 0; margin: auto; display: flex; align-items: center; justify-content: center; gap: 2rem; font-size: 7.4rem; font-weight: 800; font-stretch: 120%; letter-spacing: -0.02em; opacity: var(--word, 1); }
 .pic { position: absolute; left: 50%; top: 50%; width: 144rem; height: 90rem; opacity: 0; }
@@ -112,6 +111,11 @@ html[data-fluid] .start span { opacity: 0; }
 .frame .name { position: absolute; left: 3.2rem; top: 2.4rem; height: 3.6rem; }
 .frame nav:first-of-type { position: absolute; right: 3.2rem; top: 2.4rem; display: flex; gap: 0.8rem; }
 .frame nav a { display: flex; align-items: center; gap: 0.7rem; height: 3.6rem; padding: 0 1.4rem 0 1.1rem; border-radius: 1.8rem; text-decoration: none; background: color-mix(in srgb, currentColor 12%, transparent); transition: background-color 0.2s; }
+/* Ashura's own top bar needs the room */
+.frame .name { transition: opacity 0.25s; }
+.frame[data-tight] .name { opacity: 0; pointer-events: none !important; }
+.frame[data-tight] nav a { background: #1b1440; padding: 0 1rem; }
+.frame[data-tight] nav a span { display: none; }
 .rail { position: absolute; right: 1.4rem; top: 50%; transform: translateY(-50%); display: grid; justify-items: end; }
 .rail button { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; height: 3.2rem; padding: 0 0.8rem; }
 .rail button::after { content: ""; width: 1.6rem; height: 0.4rem; border-radius: 0.2rem; background: currentColor; opacity: 0.35; transform-origin: 100% 50%; transition: transform 0.25s, opacity 0.2s, background-color 0.2s; }
@@ -141,7 +145,7 @@ html[data-fluid] .start span { opacity: 0; }
 .devpit .intro { position: absolute; left: 7.2rem; top: 13rem; width: 46rem; display: grid; gap: 2.6rem; }
 .devpit .lead { font-size: 2.2rem; font-weight: 450; max-width: 42rem; color: #c7c5d0; }
 .windows { position: absolute; inset: 0; pointer-events: none; }
-.win { position: absolute; left: 0; top: 0; border-radius: 1.4rem; overflow: hidden; background: #1a1a1e; transform-origin: 50% 100%; will-change: transform; box-shadow: 0 0 0 0.15rem #46464f; }
+.win { position: absolute; left: 0; top: 0; border-radius: 1.4rem; overflow: clip; background: #1a1a1e; transform-origin: 50% 100%; will-change: transform; box-shadow: 0 0 0 0.15rem #46464f; }
 .win header { height: 3.8rem; line-height: 3.8rem; padding: 0 1.6rem; font-size: 1.5rem; font-weight: 600; color: #c7c5d0; background: #29292f; }
 .win pre { font: 500 1.55rem/1.62 ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace; padding: 1.4rem 1.6rem; }
 .win pre span { display: block; white-space: pre; }
@@ -187,12 +191,12 @@ html[data-fluid] .start span { opacity: 0; }
 .lead-title { position: absolute; left: 7.2rem; top: 9.6rem; font-size: 8.4rem !important; }
 .lead-text { position: absolute; left: 92rem; top: 10.6rem; width: 42rem; font-size: 2rem; }
 .machine { position: absolute; left: 7.2rem; top: 39rem; width: 114rem; height: 36.4rem; border-radius: 3.2rem; background: #5b6b5c; border-bottom: 1.4rem solid #46554a; }
-.reel { position: absolute; left: 0; top: 0; overflow: hidden; background: #fffdfa; color: #1e2621; will-change: transform; contain: strict; }
+.reel { position: absolute; left: 0; top: 0; overflow: clip; background: #fffdfa; color: #1e2621; will-change: transform; contain: strict; }
 .reel::before, .reel::after { content: ""; position: absolute; left: 0; right: 0; height: 24%; z-index: 2; pointer-events: none; opacity: calc(1 - var(--blue, 0)); }
 .reel::after { content: ""; inset: 0; height: auto; background: #2b50ff; opacity: var(--blue, 0); }
 .track, .inner { position: absolute; inset: 0; will-change: transform; }
 .cell { height: var(--h, 31rem); width: 100%; }
-.window { overflow: hidden; position: relative; }
+.window { overflow: clip; position: relative; }
 .inner .cell { height: 100%; }
 .brief { display: grid; align-content: center; justify-items: center; text-align: center; gap: 1rem; padding: 0 2.6rem; font-size: 3.5rem; line-height: 1.12; font-weight: 750; letter-spacing: -0.015em; text-wrap: balance; background: linear-gradient(#e7dccf, #faf6f1 22%, #fffdfa 50%, #faf6f1 78%, #e3d7c9); }
 .brief small { font-size: 1.9rem; font-weight: 700; color: #c4643b; letter-spacing: 0; }
@@ -207,7 +211,7 @@ html[data-fluid] .start span { opacity: 0; }
 .work-text { position: absolute; left: 7.4rem; top: 17.8rem; font-size: 2rem; font-weight: 550; color: #111; }
 .work { position: relative; padding: 23.4rem 2.2rem 0; font-size: 1.8rem; font-weight: 500; line-height: 1.35; }
 .work h3 { font-size: 3.4rem; line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -0.025em; margin-bottom: 1rem; }
-.work .art { position: absolute; left: 0; right: 0; top: 0; height: 20.6rem; overflow: hidden; }
+.work .art { position: absolute; left: 0; right: 0; top: 0; height: 20.6rem; overflow: clip; }
 .work .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .work .art p { padding: 2.2rem; font-size: 2.2rem; font-weight: 650; }
 .work .art b { display: block; font-size: 8.6rem; line-height: 0.95; font-weight: 850; font-stretch: 100%; letter-spacing: -0.045em; }
@@ -229,3 +233,15 @@ html[data-fluid] .start span { opacity: 0; }
 .last .address { left: 81rem; width: 54.4rem; top: 67rem; text-align: center; font-size: 2.2rem; font-weight: 700; }
 .last .over { pointer-events: none; }
 .last .mail { position: absolute; left: 81rem; top: 35rem; width: 54.4rem; height: 28.4rem; border-radius: 14.2rem; pointer-events: auto; }
+
+/* 5 and 6. The two bars, and wallsong */
+.desk { color: #fff; --accent: #fff; --on-accent: #1b1440; }
+.desk .bars { position: absolute; inset: 0; }
+.say { position: absolute; left: 7rem; top: 62rem; width: 70rem; pointer-events: none; }
+.say h2 { font-size: 7.2rem; white-space: nowrap; }
+.say p { margin-top: 1.4rem; font-size: 2.3rem; font-weight: 600; width: 46rem; }
+.song { position: absolute; left: 7rem; top: 11rem; width: 50rem; --on-accent: #8d0b38; }
+.song p { font-size: 4.6rem; line-height: 1.04; font-weight: 800; font-stretch: 112%; letter-spacing: -0.025em; }
+.song ul { margin: 2rem 0 2.6rem; font-size: 2rem; font-weight: 600; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); }
+.desk .bars { --u: calc(min(100vw / 1440, 100vh / 900) * 0.9); }

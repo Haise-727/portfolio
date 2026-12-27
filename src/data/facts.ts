@@ -26,7 +26,7 @@ export type Project = {
   /** What is in it, a few words each. */
   parts: string[];
   links: Link[];
-  /** Put a recording in public/video and name it here. The chapter then plays it. */
+  /** Put a recording in public/video and write its address here, like "/video/devpit.mp4". The project then gets a button that plays it. */
   video?: string;
 };
 

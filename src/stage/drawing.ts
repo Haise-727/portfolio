@@ -46,14 +46,14 @@ export function createDrawing(canvas: HTMLCanvasElement) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, exact ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   };
-  const draw = (mode: 0 | 1, t: number, quality: number, ground: number[], calm: number) => {
+  const draw = (mode: 0 | 1, t: number, quality: number, ground: number[], calm: [number, number]) => {
     const k = quality * Math.min(Math.min(devicePixelRatio, 2), Math.sqrt(4.2e6 / (innerWidth * innerHeight))), w = Math.round(innerWidth * k), h = Math.round(innerHeight * k);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const c = cropOf(w, h), on = (b: number[]) => [(b[0] - c[0]) / c[2], (b[1] - c[1]) / c[3]];
     gl.viewport(0, 0, w, h); gl.uniform2f(u.size, w, h); gl.uniform1f(u.t, t); gl.uniform1f(u.mode, mode); gl.uniform4fv(u.crop, c);
     gl.uniform4f(u.box, ...(on(PICTURE.box) as [number, number]), ...(on(PICTURE.box.slice(2)) as [number, number]));
     PICTURE.heads.forEach((d, i) => gl.uniform4f(u[["head", "head2", "head3"][i]], ...(on(d) as [number, number]), d[2] / c[2], d[3] / c[3]));
-    gl.uniform3fv(u.ground, ground); gl.uniform1f(u.calm, calm); gl.uniform1i(u.grains, quality < 0.6 ? 8 : 14);
+    gl.uniform3fv(u.ground, ground); gl.uniform2f(u.calm, calm[0], calm[1]); gl.uniform1i(u.grains, document.documentElement.dataset.slow ? 4 : quality < 0.6 ? 8 : 14);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   return { draw, texture };

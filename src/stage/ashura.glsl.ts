@@ -14,7 +14,7 @@ uniform vec4 box, head, head2, head3;              // screen uv
 uniform vec3 tint, ground;
 uniform vec4 pace;          // when the first layer starts, one layer's lead, the background's time, how far the last word is gone
 uniform int grains;
-uniform float calm;         // 1: quieter behind the words on the left
+uniform vec2 calm;         // 1: quieter behind the words on the left
 const float PI=3.14159265;
 
 vec2 at(vec2 uv){return crop.xy+clamp(uv,0.,1.)*crop.zw;}
@@ -47,7 +47,8 @@ float outline(vec2 uv,float grow){
   float sd=(texture(shape,at(uv+e)).r+texture(shape,at(uv-e)).r+texture(shape,at(uv+vec2(e.x,-e.y))).r+texture(shape,at(uv+vec2(-e.x,e.y))).r)*.25-.5;
   return inkAt(abs(sd)*32.*mapPx*.6);
 }
-float quiet(vec2 uv){vec2 q=vec2(uv.x*size.x/size.y,uv.y); return calm*(1.-smoothstep(.62,.86,q.x))*smoothstep(.12,.26,q.y)*(1.-smoothstep(.84,.98,q.y));}
+float quiet(vec2 uv){vec2 q=vec2(uv.x*size.x/size.y,uv.y); float side=max(0.,(size.x/size.y-1.6)*.5); q.x-=side;
+  return max(calm.x*(1.-smoothstep(.62,.86,q.x))*smoothstep(.12,.26,q.y)*(1.-smoothstep(.84,.98,q.y)),calm.y*(1.-smoothstep(.75,1.15,q.x))*smoothstep(.55,.72,q.y));}
 vec4 over(vec4 a,vec3 c,float m){return vec4(mix(a.rgb,c,m),mix(a.a,1.,m));}   // premultiplied
 vec4 layers(vec2 uv){
   if(t<=0.) return vec4(0.);
