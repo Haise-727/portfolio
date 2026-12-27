@@ -1,5 +1,11 @@
-import Site from "@/site/site";
+import { Plain } from "@/ui/plain";
+import { Stage } from "@/stage/stage";
 
 export default function Home() {
-  return <Site />;
+  return (
+    <>
+      <Stage />
+      <Plain />
+    </>
+  );
 }

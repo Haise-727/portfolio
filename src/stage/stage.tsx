@@ -1,0 +1,49 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createDirector } from "./director";
+import { WorldContext, type World } from "./world";
+import { Fluid } from "./chapters/fluid";
+import { Landing } from "./chapters/landing";
+import { Club } from "./chapters/club";
+import { Devpit } from "./chapters/devpit";
+import { Ashura } from "./chapters/ashura";
+import { Reels } from "./chapters/reels";
+import { Last } from "./chapters/last";
+import { Frame } from "./chapters/frame";
+import "./stage.css";
+
+/** The page as one scene that scrolling moves through. */
+export function Stage() {
+  const room = useRef<HTMLDivElement>(null);
+  const [world, setWorld] = useState<World | null>(null);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.createElement("canvas").getContext("webgl2")) return;
+    const director = createDirector(room.current!);
+    const hand: World["hand"] = { x: 0, y: 0, near: 0, px: 0, py: 0, dent: 0, picked: false, press: 0, hit: 9 };
+    const w: World = { director, hand, pick: () => { hand.picked = !hand.picked; hand.press = 1; } };
+    setWorld(w);
+    document.documentElement.dataset.stage = "on";
+    Object.assign(window, { stage: director });
+    return () => { director.end(); delete document.documentElement.dataset.stage; };
+  }, []);
+
+  return (
+    <div className="stage-root">
+      <div ref={room} className="room" />
+      <WorldContext value={world}>
+        <div className="stage">
+          <Fluid />
+          <Landing />
+          <Club />
+          <Devpit />
+          <Ashura />
+          <Reels />
+          <Last />
+        </div>
+        <Frame />
+      </WorldContext>
+    </div>
+  );
+}
