@@ -46,14 +46,13 @@ float sdSlab(vec3 p){
   float z=0.;
   if(rip.w>.0005){float r=length(p.xy-rip.xy);z+=rip.w*sin(r*2.6-rip.z*7.)*exp(-abs(r-rip.z*2.6)*.8);}
   if(abs(dent.z)>.0005){vec2 e=p.xy-dent.xy;z+=dent.z*exp(-dot(e,e)/dent.w);}
-  if(wave.x>.0005){                      // the blocks of the world press up from under the sheet, but not under the words or the button
-    vec2 e=p.xy,g=e/.74,c=floor(g),f=abs(fract(g)-.5); float t=wave.y;
-    float words=smoothstep(1.7,.0,e.x)*smoothstep(4.9,3.9,abs(e.y+.1)), pill=smoothstep(1.9,.35,length(max(abs(e-vec2(3.62,-.42))-vec2(1.3,.2),0.))-1.2);
-    vec2 b=inkPill.x>.5?abs(e-vec2(3.6,-2.42))-vec2(2.1,.1):abs(e-vec2(5.05,3.83))-vec2(1.75,.1), v=abs(e-vec2(.6,-2.9))-vec2(1.6,.1);   // links and the address stay flat too
-    float flat1=smoothstep(.75,.3,length(max(b,0.))); if(inkPill.x>.5) flat1=max(flat1,smoothstep(.75,.3,length(max(v,0.))));
-    float free=(1.-words)*(1.-pill)*(1.-flat1), s=.5+.5*sin(c.x*.55+t*.5+1.6*sin(c.y*.37-t*.23)), k=.5+.5*sin(c.y*.6-t*.37+c.x*.21);
-    vec2 h=c*.74+.37-dent.xy; float near=exp(-dot(h,h)/1.6)*abs(dent.z)*8.;
-    z+=wave.x*(s*k*1.5+.15+near)*free*smoothstep(.5,.12,pow(dot(f*f,f*f),.25)); }
+  if(wave.x>.0005){                      // slow folds over the whole sheet: gentle under the words, none under the button, the links and the address
+    vec2 e=p.xy; float t=wave.y*.22;
+    float words=smoothstep(2.6,-.8,e.x), pill=smoothstep(2.1,.2,length(max(abs(e-vec2(3.62,-.42))-vec2(1.3,.2),0.))-1.2);
+    vec2 b=inkPill.x>.5?abs(e-vec2(3.6,-2.42))-vec2(2.1,.1):abs(e-vec2(5.05,3.83))-vec2(1.75,.1); float flat1=smoothstep(1.,.1,length(max(b,0.)));
+    vec2 q=e*.62+.55*vec2(sin(e.y*.9+t*2.),cos(e.x*.7-t*1.6)); q+=.28*vec2(sin(q.y*2.3-t*2.2),cos(q.x*1.9+t));
+    float f=sin(q.x*1.5+q.y*2.2)*.6+.3*sin(q.x*3.1-q.y*1.4+t*3.);
+    z+=wave.x*(f-.2)*(1.-.62*words)*(1.-pill)*(1.-.9*flat1); }
   p.z+=pageB.z-z;
   vec3 q=abs(p)-pageB.xyz+pageB.w;
   return (length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-pageB.w)*mix(1.,.72,step(.0005,wave.x));
@@ -123,7 +122,7 @@ void main(){
   float t=max(0.,D-6.5), hit=0., near=1e3; vec3 m;
   if(scrOn<.5){                          // jump over the empty space in front
     vec3 oc=ro-bound.xyz; float b=dot(oc,rd), R=bound.w+.2, q=b*b-dot(oc,oc)+R*R, first=q>0.?-b-sqrt(q):1e3;
-    if(on>.5){vec3 lo=pageR*(ro-pageP), ld=pageR*rd; float s=(.2-lo.z)/ld.z; first=min(first,ld.z<-.001&&s>0.?s:0.);}
+    if(on>.5){vec3 lo=pageR*(ro-pageP), ld=pageR*rd; float s=(.2+wave.x*1.1-lo.z)/ld.z; first=min(first,ld.z<-.001&&s>0.?s:0.);}
     t=max(t,first);
   }
   for(int i=0;i<steps;i++){
@@ -164,7 +163,8 @@ void main(){
       // thick fluid lets a little light through at its thin edges
       float thin=clamp(map(p-n*.32).x+.32,0.,.32)/.32;
       dif+=alb*alb*thin*.35;
-      vec3 sp=sky(r,rough*6.)*F*matt*mix(.35,1.,sh)*mix(.4,1.,ao);
+      float sheet=wave.x*2.*step(m.y,.5); dif*=mix(vec3(1.),mix(vec3(.60,.68,.86),vec3(1.05,1.02,.97),smoothstep(-.42,.30,dot(n.xy,vec2(-.55,.83)))),min(sheet,1.));   // the folds have a cool side and a warm one
+      vec3 sp=sky(r,mix(rough*6.,4.5,min(sheet,1.)))*F*matt*mix(.35,1.,sh)*mix(.4,1.,ao);
       c=dif+sp;
     } else {
       c=alb*mix(.55,1.05,sh)*mix(.6,1.,ao)+sky(r,3.)*F*.22;

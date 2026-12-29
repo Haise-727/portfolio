@@ -15,8 +15,8 @@ export function Last() {
       <div className="box" data-page="last">
         <p className="top">Harsha Sakamuri</p>
         <h2>
-          <span>Your turn</span>
-          <span>to write.</span>
+          <span>Your Turn</span>
+          <span>to Write.</span>
         </h2>
         <p className="line">A database, a server, a Linux box. I would like to look after yours.</p>
         <dl className="fields">
@@ -34,17 +34,17 @@ export function Last() {
           </a>
           <button type="button" className="chip big" onClick={() => print()}>
             <Icon name="print" />
-            Print one page
+            Print One Page
           </button>
           <button type="button" className="chip big" onClick={() => world.director.go(0)}>
             <Icon name="arrowUpward" />
-            Back to the top
+            Back to the Top
           </button>
         </nav>
         <p className="address">{EMAIL}</p>
       </div>
       <div className="box over">
-        <a className="mail" href={MAILTO} aria-label="Email me" />
+        <a className="mail" href={MAILTO} aria-label="Email Me" />
       </div>
     </section>
   );

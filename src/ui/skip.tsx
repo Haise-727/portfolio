@@ -6,10 +6,10 @@ export function Skip() {
   return (
     <>
       <button id="skip" type="button" className="skip" onClick={() => plain(true)}>
-        Read it as one plain page
+        Read It as One Plain Page
       </button>
       <button type="button" className="unskip" onClick={() => plain(false)}>
-        Back to the moving page
+        Back to the Moving Page
       </button>
     </>
   );

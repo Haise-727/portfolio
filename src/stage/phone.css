@@ -15,6 +15,7 @@
 .phone .hello dl div { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; }
 .phone ul { margin-top: 16px; display: grid; gap: 10px; font-weight: 650; }
 .phone img { display: block; width: calc(100% + 24px); margin: 0 -12px 18px; border-radius: 18px; aspect-ratio: 1.45; object-fit: cover; object-position: 62% 50%; }
+.phone video { display: block; width: calc(100% + 24px); margin: 0 -12px 18px; border-radius: 18px; aspect-ratio: 1.6; object-fit: cover; background: #0b0d10; }
 .phone article { margin-top: 22px; padding-top: 20px; border-top: 2px solid #1112; }
 .phone article p { margin-top: 6px; }
 .phone .proof { font-size: inherit; max-width: none; }

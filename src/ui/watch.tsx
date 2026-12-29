@@ -10,7 +10,7 @@ export function Watch({ video, name }: { video: string; name: string }) {
     <>
       <button type="button" className="button" onClick={() => { box.current!.showModal(); film.current!.play().catch(() => {}); }}>
         <Icon name="playArrow" />
-        Watch it
+        Watch It
       </button>
       <dialog ref={box} className="watch" aria-label={`${name}, recorded`} onClose={() => film.current!.pause()} onClick={(e) => { if (e.target === e.currentTarget) box.current!.close(); }}>
         <video ref={film} src={video} controls playsInline preload="none" />

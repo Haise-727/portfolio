@@ -1,5 +1,6 @@
 import type { Mat, Picture, Vec } from "./fluid";
 import { linear } from "./fluid";
+import { hub } from "./field";
 import { T, clamp, inCubic, inOut, mix, outCubic, part, soft } from "./timeline";
 
 /** The mouse and clicks, on top of what scrolling does. */
@@ -10,7 +11,7 @@ export type Hand = {
   px: number; py: number; dent: number;
   /** My row was moved to its next step. */
   picked: boolean; press: number;
-  /** Seconds since an attempt hit the wall. */
+  /** Seconds since an attempt hit the door. */
   hit: number;
   /** Seconds, for the folds of the page. */
   time: number;
@@ -27,11 +28,9 @@ const blend = (a: Vec, b: Vec, t: number) => a.map((x, i) => mix(x, b[i], t));
 
 /** The button on the page: where it sits and half its size, in units. */
 export const BUTTON = { pos: [3.62, -0.42], half: [2.72, 1.42] };
-/** Where the pill rests while the wall is tested, and half its size. */
-export const GUARDED = { pos: [4.05, 0.7], half: [2.05, 1.1] };
 /** The staff screen: its size, and where my row is on it, in its own pixels. */
 export const SCREEN = { w: 1048, h: 1956, row: 988, rw: 976, rh: 192 };
-/** When each attempt reaches the wall. */
+/** When each attempt hits the door. */
 export const ATTEMPTS = 6;
 export const hitAt = (i: number) => T.safe + 0.62 + i * 0.34;
 
@@ -81,12 +80,12 @@ function pulled(p: number, hand: Hand): Picture {
     dent: [hand.px, hand.py, hand.dent * (1 - part(p, 0.1, 0.4)), 0.5], lab: [...size, ...size],
     k1: mix(0.1, 1.05, part(p, 0.15, 0.7)) * (1 - part(p, 1.42, 1.7) * 0.7), k2: mix(0.42, 0.78, part(p, 0.2, 0.7)) * (1 - part(p, 1.4, 1.7) * 0.8),
     roll: soft(part(p, 1.62, 1.94)), envRot: -0.45 + p * 0.05, shade: mix(0.55, 0.8, pull), pillFlat: 0, dome: mix(0.1, 0.26, lift), focus: 0, scrFade: 0, flatBack: 0,
-    pageInk: p > 0.1 ? 1 : 0, clear: p > 0.11 ? 1 : 0, scrClear: 0, wave: [0.5 * (1 - part(p, 0.5, 1.5)), hand.time], page: "#F7F7F5", pill: YELLOW, ink: "#111111", inkPill: "#111111", back: LIGHT[0], back2: LIGHT[1], paper: PAPER,
+    pageInk: p > 0.1 ? 1 : 0, clear: p > 0.11 ? 1 : 0, scrClear: 0, wave: [0.78 * (1 - part(p, 0.5, 1.5)), hand.time], page: "#F7F7F5", pill: YELLOW, ink: "#111111", inkPill: "#111111", back: LIGHT[0], back2: LIGHT[1], paper: PAPER,
     labels: ["start", "mine"], pageTex: "landing", scrTex: "list1",
   };
 }
 
-/** From the landing page to the moment the pill leaves the guarded wall. */
+/** From the landing page to the moment the pill sits in the vault door. */
 export function application(p: number, hand: Hand): Picture {
   const s = pulled(Math.min(p, 2), hand), { row, w, h, rw, rh } = SCREEN;
   s.envRot = -0.45 + p * 0.05;
@@ -121,16 +120,12 @@ export function application(p: number, hand: Hand): Picture {
   s.envRot += flat * 0.06;
   if (p <= T.dive) return s;
 
-  // out of the screen, back to a pill, behind the wall
-  const round = inOut(part(p, T.dive + 0.05, T.safe)), away = inCubic(part(p, T.gather - 0.05, T.publish - 0.05));
-  let shove = hand.hit < 1.2 ? Math.exp(-hand.hit * 6) * Math.sin(hand.hit * 22) : 0;
-  for (let i = 0; i < ATTEMPTS; i++) { const t = (p - hitAt(i)) * 3.2; if (t > 0 && t < 1.6) shove += Math.exp(-t * 5) * Math.sin(t * 14); }
-  const [gx, gy] = GUARDED.pos, [gw, gh] = GUARDED.half, size2 = [gw * 2, (gw * 2 * hh) / hw];
-  s.pillP = add(blend(s.pillP, [gx, gy, 0.9], round), [shove * 0.12 + away * 8, 0, 0]);
-  s.pillR = mul(ry(shove * 0.16 + hand.x * 0.2 * hand.near * round), rx(hand.y * 0.2 * hand.near * round - Math.sin(Math.PI * round) * 0.5));
-  s.pillB = blend(s.pillB, [gw * (1 - shove * 0.03), gh * (1 + shove * 0.03), 0.42, 0.36], round);
-  s.pillFlat = 0.9 * (1 - round); s.dome = mix(0.05, 0.24, round);
-  s.labels = [s.labels[1], "mine"]; s.roll = soft(part(p, T.dive + 0.12, T.safe - 0.12)); s.lab = [s.lab[2], s.lab[3], ...size2];
+  // out of the screen, small and round, into the middle of the vault door that then locks around it
+  const round = inOut(part(p, T.dive + 0.05, T.safe)), aspect = innerWidth / innerHeight, high = Math.max(9, 14.4 / aspect) / 2, [x, y] = hub(aspect), r = high * 0.1;
+  s.pillP = add(blend(s.pillP, [x * high, y * high, 0.3], round), [0, Math.sin(Math.PI * round) * 0.7, 0]);
+  s.pillR = mul(rx(-Math.sin(Math.PI * round) * 0.6), s.pillR);
+  s.pillB = blend(s.pillB, [r, r, 0.3, 0.26], round); s.pillFlat = 0.9 * (1 - round); s.dome = mix(0.05, 0.2, round);
+  s.labels = [s.labels[1], "none"]; s.roll = soft(part(p, T.dive + 0.12, T.safe - 0.2)); s.lab = [s.lab[2], s.lab[3], 1, 1];
   return s;
 }
 

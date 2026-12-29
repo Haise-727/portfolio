@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ASHURA, BLINDBUILD, CLUB, DEVPIT, EMAIL, FIELDS, GITHUB, INTERNSHIP, LINE, MAILTO, MORE, SKILLS, WALLSONG, type Project } from "@/data/facts";
+import { ASHURA, BLINDBUILD, CLUB, DEVPIT, EMAIL, FIELDS, GITHUB, INTERNSHIP, LINE, MAILTO, MORE, QUIZ, SKILLS, WALLSONG, type Project } from "@/data/facts";
 import { Icon } from "@/ui/icon";
 import { Links } from "@/ui/buttons";
 import { Proof } from "@/ui/proof";
 import { createField } from "./field";
 import { loadImage } from "./fluid";
+import { roll } from "./clips";
 import { clamp, mix, soft } from "./timeline";
 import "./phone.css";
 
@@ -14,16 +15,20 @@ import "./phone.css";
 export const TALL = "(max-aspect-ratio: 4/5)";
 
 /** at: the moment of the long page whose world stands behind this card. */
-type Card = { at: number; title: string; of?: Project; text: string; more?: string[]; picture?: string; dark?: boolean };
+type Card = { at: number; title: string; of?: Project; text: string; more?: string[]; picture?: string; clip?: string; dark?: boolean };
 const CARDS: Card[] = [
-  { at: 3.1, title: "I manage databases.", of: CLUB, dark: true, text: "The website and staff system of a student club at VIT Chennai. Every application lands in PostgreSQL as one row that people can sort, answer and never lose." },
-  { at: 6.2, title: "I keep them locked.", text: "At The Fable Club every rule lives in the database, so no page can skip one.", more: ["Send it twice? The database turns the copy away.", "Read the whole list? The public key cannot.", "Make yourself an admin? Nobody can change their own level."] },
-  { at: 8.3, title: "I run CI/CD.", text: "At The Fable Club one press checks, saves, builds and ships the site. Every version is kept, so a bad day is one press away from yesterday.", picture: "/stage/club.webp" },
-  { at: 12.4, title: "I run the machines.", of: DEVPIT, dark: true, text: "My own tool for running every repo on one machine, and the AI agents working in them." },
-  { at: 18.1, title: "I live in Linux.", of: ASHURA, dark: true, text: "The desktop I built on Arch Linux and use every day. It takes its colours from the wallpaper.", picture: "/stage/columbina.webp" },
-  { at: 19.8, title: "I ship packages.", of: WALLSONG, dark: true, text: "Gives every wallpaper its own song.", more: WALLSONG.parts.slice(0, 2) },
-  { at: 22.2, title: "I run the software for a whole club.", of: BLINDBUILD, dark: true, text: "The portal for the club's six hour build event. It was load tested first, with a written plan for when things go wrong." },
+  { at: 3.1, title: "I Keep Data in Order.", of: CLUB, dark: true, text: "The website and staff system of a student club at VIT Chennai. Every application lands in PostgreSQL as one row that people can sort, answer and never lose." },
+  { at: 6.4, title: "I Close Every Door.", text: "The Fable Club's rules live inside the database, so no page can skip one.", more: ["Send it twice? The database turns the copy away.", "Read the whole list? The public key cannot.", "Make yourself an admin? Nobody can change their own level."] },
+  { at: 9.4, title: "I Ship on Every Push.", of: QUIZ, text: "Its AWS pipeline is written as code: lint, tests, a cost check, then deploy. If a gate says no, nothing goes out." },
+  { at: 10.8, title: "I Can Always Roll Back.", text: "Every version of The Fable Club's site is kept. A bad day is one press away from yesterday.", clip: "club" },
+  { at: 14.4, title: "I Keep Machines Under Control.", of: DEVPIT, dark: true, text: "My own app for everything that runs on my computer: repos, containers, AI models, coding agents and disks.", picture: "/stage/devpit-2.webp" },
+  { at: 21.95, title: "I Live in Linux.", of: ASHURA, dark: true, text: "The desktop I built on Arch Linux and use every day. It takes its colours from the wallpaper.", picture: "/stage/columbina.webp" },
+  { at: 23, title: "I Publish Tools People Install.", of: WALLSONG, dark: true, text: "Gives every wallpaper its own song.", more: WALLSONG.parts.slice(0, 2) },
+  { at: 25.4, title: "I Build for Everyone at Once.", of: QUIZ, text: `${QUIZ.line} ${INTERNSHIP}`, more: QUIZ.parts, clip: "quiz-host" },
+  { at: 27.6, title: "I Handle the Rush.", of: BLINDBUILD, dark: true, text: "A six hour build event. Every team pulls for its brief in the same moment, and no two can get the same one.", more: BLINDBUILD.parts, clip: "blindbuild" },
 ];
+/** A recording, that plays while it can be seen. */
+const Clip = ({ name }: { name: string }) => <video src={`/video/${name}.mp4`} muted loop playsInline preload="none" aria-label={`${name}, recorded`} />;
 
 export function Phone() {
   const canvas = useRef<HTMLCanvasElement>(null), root = useRef<HTMLDivElement>(null);
@@ -31,6 +36,7 @@ export function Phone() {
     const tall = matchMedia(TALL), turned = () => location.reload();
     tall.addEventListener("change", turned);
     if (!tall.matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return () => tall.removeEventListener("change", turned);
+    const watch = new IntersectionObserver((l) => l.forEach((e) => roll([e.target as HTMLVideoElement], e.isIntersecting, 4)), { threshold: 0.25 }); root.current!.querySelectorAll("video").forEach((v) => watch.observe(v));
     const field = createField(canvas.current!), stops = [...root.current!.querySelectorAll<HTMLElement>("[data-at]")], levels = new Float32Array(48), finger = { x: 0, y: 0, on: 0 };
     let raf = 0, p = 0.9, last = 0, quality = 0.75, slow = 0, stop = false;
     let places: [number, number][] = []; const measure = () => { places = stops.map((e) => { const r = e.getBoundingClientRect(); return [r.top + scrollY + Math.min(r.height, innerHeight) / 2, +e.dataset.at!]; }); };
@@ -43,14 +49,14 @@ export function Phone() {
     };
     (async () => {
       if (!field) return; const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready]); if (stop) return;
-      field.picture(2, studio); field.picture(3, irr); measure();
+      field.picture(2, studio); field.picture(3, irr); field.prepare(); measure();
       if (field.test({ p: 3, time: 0, quality: 0.4, mouse: finger, hit: 9, levels, seen: 1, tall: true }) > 60) return;
       canvas.current!.dataset.on = ""; raf = requestAnimationFrame(tick);
     })();
     const touch = (e: PointerEvent) => { finger.x = (e.clientX / innerWidth) * 2 - 1; finger.y = (e.clientY / innerHeight) * 2 - 1; finger.on = 1; }, up = () => { finger.on = 0; };
     const seen = new ResizeObserver(measure); seen.observe(root.current!);
     addEventListener("pointerdown", touch); addEventListener("pointermove", touch); addEventListener("pointerup", up); addEventListener("pointercancel", up);
-    return () => { stop = true; cancelAnimationFrame(raf); seen.disconnect(); tall.removeEventListener("change", turned); removeEventListener("pointerdown", touch); removeEventListener("pointermove", touch); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+    return () => { stop = true; cancelAnimationFrame(raf); seen.disconnect(); watch.disconnect(); tall.removeEventListener("change", turned); removeEventListener("pointerdown", touch); removeEventListener("pointermove", touch); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
   }, []);
 
   return (
@@ -74,7 +80,7 @@ export function Phone() {
         <div className="links">
           <a className="button yellow" href={MAILTO}>
             <Icon name="mail" />
-            Email me
+            Email Me
           </a>
           <a className="button" href={GITHUB} target="_blank" rel="noreferrer">
             <Icon name="github" />
@@ -87,6 +93,7 @@ export function Phone() {
           <h2>{c.title}</h2>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {c.picture && <img src={c.picture} alt="" loading="lazy" />}
+          {c.clip && <Clip name={c.clip} />}
           {c.of ? <Proof of={c.of}>{c.text}</Proof> : <p>{c.text}</p>}
           {c.more && (
             <ul>
@@ -98,19 +105,20 @@ export function Phone() {
           {c.of && <Links of={c.of} />}
         </section>
       ))}
-      <section data-at="24">
-        <h2>I build whole products.</h2>
-        <p>{INTERNSHIP}</p>
-        {MORE.map((m) => (
+      <section data-at="29.3">
+        <h2>I Build Whole Products.</h2>
+        <p>From the first screen to the server behind it.</p>
+        {MORE.map((m, i) => (
           <article key={m.id}>
+            {i < 2 && <Clip name={m.id} />}
             <h3>{m.name}</h3>
             <p>{m.line}</p>
             <Links of={m} />
           </article>
         ))}
       </section>
-      <section data-at="25.6">
-        <h2>Your turn to write.</h2>
+      <section data-at="32.9">
+        <h2>Your Turn to Write.</h2>
         <dl>
           {SKILLS.map(([a, b]) => (
             <div key={a}>
@@ -122,7 +130,7 @@ export function Phone() {
         <div className="links">
           <a className="button yellow" href={MAILTO}>
             <Icon name="mail" />
-            Email me
+            Email Me
           </a>
           <a className="button" href={GITHUB} target="_blank" rel="noreferrer">
             <Icon name="github" />

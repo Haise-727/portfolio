@@ -6,7 +6,7 @@ import { Icon } from "@/ui/icon";
 import { CHAPTERS } from "../timeline";
 import { useScene, useWorld } from "../world";
 
-const DO = CHAPTERS.filter((c) => ["club", "ship", "devpit", "ashura"].includes(c.id));
+const DO = CHAPTERS.filter((c) => ["club", "ship", "live", "ashura"].includes(c.id));
 const HUES = ["#ffb300", "#d97757", "#ff3d81", "#7d6bff", "#2b50ff", "#18a874"];
 
 const Letters = ({ word, from }: { word: string; from: number }) => (
@@ -25,13 +25,13 @@ export function Landing() {
   useScene(root, 0, 0.1, () => {});
 
   return (
-    <section ref={root} className="landing chapter" data-on="" aria-label="My application">
+    <section ref={root} className="landing chapter" data-on="" aria-label="My Application">
       <div className="box" data-page="landing">
-        <p className="top">My application</p>
+        <p className="top">My Application</p>
         <nav className="contacts" aria-label="Contact">
           <a className="chip" href={MAILTO}>
             <Icon name="mail" />
-            Email me
+            Email Me
           </a>
           <a className="chip full" href={GITHUB} target="_blank" rel="noreferrer">
             <Icon name="github" />
@@ -51,7 +51,7 @@ export function Landing() {
             </div>
           ))}
           <div className="built">
-            <dt>See me do</dt>
+            <dt>Jump To</dt>
             <dd>
               {DO.map((c) => (
                 <button key={c.id} type="button" style={{ "--hue": c.colour } as React.CSSProperties} onClick={() => world?.director.go(c.at)}>
@@ -67,7 +67,7 @@ export function Landing() {
         <button type="button" className="start" onClick={() => world?.director.go(1.98, 3.2)}>
           <span>
             Scroll ↓<br />
-            to start
+            to Start
           </span>
         </button>
       </div>

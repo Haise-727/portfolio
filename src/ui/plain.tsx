@@ -1,4 +1,4 @@
-import { ASHURA, BLINDBUILD, CLUB, DEVPIT, DOES, EMAIL, FIELDS, GITHUB, INTERNSHIP, LINE, MAILTO, MORE, NAME, QR, SKILLS, WALLSONG, type Project } from "@/data/facts";
+import { ASHURA, BLINDBUILD, CLUB, DEVPIT, DOES, EMAIL, FIELDS, GITHUB, INTERNSHIP, LINE, MAILTO, MORE, NAME, QR, QUIZ, SKILLS, WALLSONG, type Project } from "@/data/facts";
 
 const Item = ({ it }: { it: Project }) => (
   <li>
@@ -41,7 +41,7 @@ export function Plain() {
           </div>
         ))}
       </dl>
-      <h2>What I do</h2>
+      <h2>What I Do</h2>
       <dl className="does">
         {DOES.map(([a, b]) => (
           <div key={a}>
@@ -52,7 +52,7 @@ export function Plain() {
       </dl>
       <h2>Projects</h2>
       <ul>
-        {[CLUB, BLINDBUILD, DEVPIT, ASHURA, WALLSONG, ...MORE].map((it) => (
+        {[CLUB, QUIZ, BLINDBUILD, DEVPIT, ASHURA, WALLSONG, ...MORE].map((it) => (
           <Item key={it.id} it={it} />
         ))}
       </ul>

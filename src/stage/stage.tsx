@@ -10,7 +10,9 @@ import { Club } from "./chapters/club";
 import { Devpit } from "./chapters/devpit";
 import { Ashura } from "./chapters/ashura";
 import { Desk } from "./chapters/desk";
-import { Reels } from "./chapters/reels";
+import { Live } from "./chapters/live";
+import { Rush } from "./chapters/rush";
+import { Work } from "./chapters/work";
 import { Last } from "./chapters/last";
 import { Frame } from "./chapters/frame";
 import { TALL } from "./phone";
@@ -27,7 +29,7 @@ export function Stage() {
     const director = createDirector(room.current!);
     const hand: World["hand"] = { x: 0, y: 0, near: 0, px: 0, py: 0, dent: 0, picked: false, press: 0, hit: 9, time: 0 };
     let say: (yes: boolean) => void = () => {}; const said = new Promise<boolean>((r) => { say = r; });
-    const w: World = { able: { said, say }, director, hand, levels: new Float32Array(48), pick: () => { hand.picked = !hand.picked; hand.press = 1; } };
+    const w: World = { able: { said, say }, director, hand, levels: new Float32Array(48), pick: () => { hand.picked = !hand.picked; hand.press = 1; }, knock: () => { hand.hit = 0; } };
     setWorld(w);
     document.documentElement.dataset.stage = "on";
     Object.assign(window, { stage: director });
@@ -46,7 +48,9 @@ export function Stage() {
           <Devpit />
           <Ashura />
           <Desk />
-          <Reels />
+          <Live />
+          <Rush />
+          <Work />
           <Last />
         </div>
         <Frame />

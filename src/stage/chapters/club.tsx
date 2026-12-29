@@ -34,9 +34,9 @@ function Received() {
       <div className="box">
         <div className="copy">
           <h2 data-in>
-            I manage
+            I Keep Data
             <br />
-            databases.
+            in Order.
           </h2>
           <div data-in>
             <Proof of={CLUB}>The website and staff system of a student club at VIT Chennai. Every application lands in PostgreSQL as one row that people can sort, answer and never lose.</Proof>

@@ -7,7 +7,7 @@ import { CHAPTERS, T, part } from "../timeline";
 import { useWorld } from "../world";
 
 /** Which stretches have a light background, so the frame can turn dark. */
-const LIGHT: [number, number][] = [[0, 2.35], [T.dive + 0.4, T.grow + 0.25], [T.releases - 0.2, T.lights + 0.15], [T.draw + 0.55, T.draw + 1.5], [T.spin + 0.3, T.end + 1]];
+const LIGHT: [number, number][] = [[0, 0.7], [T.gather + 0.35, T.grow + 0.22], [T.releases - 0.2, T.lights + 0.3], [T.draw + 0.55, T.draw + 1.5], [T.bars + 0.45, T.lever + 0.2], [T.spin + 0.45, T.work + 0.98]];
 
 /** Always there after the first screen: my name, how to reach me, and where in the page you are. */
 export function Frame() {
@@ -33,9 +33,9 @@ export function Frame() {
         <span className="here" aria-hidden />
       </button>
       <nav aria-label="Contact">
-        <a href={MAILTO} aria-label="Email me">
+        <a href={MAILTO} aria-label="Email Me">
           <Icon name="mail" />
-          <span>Email me</span>
+          <span>Email Me</span>
         </a>
         <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
           <Icon name="github" />

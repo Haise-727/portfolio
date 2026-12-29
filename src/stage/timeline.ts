@@ -11,34 +11,35 @@ export const T = {
   safe: 4.7,
   gather: 7.5,
   publish: 7.9,
-  grow: 8.5,
-  releases: 9.3,
-  lights: 10.6,
-  devpit: 11.3,
-  draw: 13.8,
-  desk: 16.1,
-  dust: 18.3,
-  song: 19.2,
-  bars: 20.2,
-  lead: 20.9,
-  lever: 21.7,
-  spin: 22.85,
-  work: 23.45,
-  sink: 24.55,
-  end: 26.05,
+  grow: 11,
+  releases: 11.8,
+  lights: 13.1,
+  devpit: 13.8,
+  draw: 17.4,
+  desk: 19.7,
+  dust: 21.9,
+  song: 22.8,
+  bars: 23.8,
+  lead: 24.5,
+  lever: 26.3,
+  spin: 28.3,
+  work: 28.9,
+  sink: 32.2,
+  end: 33.7,
 } as const;
 
-/** The chapters a visitor can jump to. `at` is a moment where the chapter is at rest. */
+/** The chapters a visitor can jump to. `at` is a moment where the chapter is at rest. There are ten, like Ashura's workspaces. */
 export const CHAPTERS = [
   { id: "start", name: "Application", at: 0, colour: "#ffb300" },
   { id: "club", name: "Databases", at: 3.7, colour: "#ffb300" },
-  { id: "ship", name: "CI/CD", at: 8.25, colour: "#d97757" },
-  { id: "devpit", name: "Servers", at: 12.1, colour: "#3ecf8e" },
-  { id: "ashura", name: "Linux", at: 16.0, colour: "#7d6bff" },
-  { id: "wallsong", name: "Packages", at: 19.7, colour: "#ff3d81" },
-  { id: "leading", name: "Leading", at: 21.4, colour: "#e2b46b" },
-  { id: "work", name: "Building", at: 24, colour: "#39a9b8" },
-  { id: "end", name: "Email me", at: T.end, colour: "#2b50ff" },
+  { id: "safe", name: "Security", at: 7.2, colour: "#ff5a36" },
+  { id: "ship", name: "CI/CD", at: 9.2, colour: "#3a5bdc" },
+  { id: "devpit", name: "Machines", at: 14.5, colour: "#22c97f" },
+  { id: "ashura", name: "Linux", at: 19.6, colour: "#7d6bff" },
+  { id: "wallsong", name: "Packages", at: 23.3, colour: "#ff3d81" },
+  { id: "live", name: "Realtime", at: 25.4, colour: "#1fa86a" },
+  { id: "work", name: "Products", at: 29.1, colour: "#39a9b8" },
+  { id: "end", name: "Email Me", at: T.end, colour: "#2b50ff" },
 ] as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
@@ -53,3 +54,6 @@ export const soft = (t: number) => t * t * (3 - 2 * t);
 export const outCubic = (t: number) => 1 - (1 - t) ** 3;
 export const outQuart = (t: number) => 1 - (1 - t) ** 4;
 export const inCubic = (t: number) => t * t * t;
+
+/** The work passes sideways, and rests at each piece: 0 is the first, 1 the last. */
+export const along = (p: number) => (inOut(part(p, T.work + 0.6, T.work + 1.3)) + inOut(part(p, T.work + 1.9, T.work + 2.6))) / 2;

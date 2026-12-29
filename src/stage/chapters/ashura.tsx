@@ -9,7 +9,7 @@ import { T, clamp, mix, part } from "../timeline";
 import { useScene, useWorld } from "../world";
 
 /** Deep pink, and the green of the chapter after it. */
-const PINK = rgb("#c3124f"), GREEN = rgb("#2c3a31");
+const PINK = rgb("#c3124f"), GREEN = rgb("#e9f3ee");
 /** The big word that the dust leaves behind, drawn at the size of the screen. */
 function word(text: string) {
   const u = Math.min(innerWidth / 1440, innerHeight / 900), k = Math.min(devicePixelRatio, 1.5), c = document.createElement("canvas"), w = innerWidth, h = innerHeight;
@@ -75,7 +75,7 @@ export function Ashura() {
         <div key={k} ref={(e) => { sheets.current[k] = e; }} className={`sheet s${k + 1}`} aria-hidden={k < 3 || undefined}>
           <div className="box">
             <h2>
-              I live
+              I Live
               <br />
               in Linux.
             </h2>

@@ -5,7 +5,7 @@ import type { Frame } from "../director";
 import { createFluid, loadImage } from "../fluid";
 import { createFilm } from "../film";
 import { paint } from "../paint";
-import { BUTTON, GUARDED, application, ending, hitAt, ATTEMPTS } from "../pull";
+import { BUTTON, application, ending } from "../pull";
 import { T, clamp } from "../timeline";
 import { useWorld } from "../world";
 
@@ -43,7 +43,7 @@ export function Fluid() {
       const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready]);
       if (stop) return;
       fluid.texture("studio", studio); fluid.texture("irr", irr);
-      fluid.texture("start", label(["Scroll ↓", "to start"], "#111111")); fluid.texture("mine", label(["My", "application"], "#111111")); fluid.texture("email", label(["Email me"], "#ffffff"));
+      fluid.texture("start", label(["Scroll ↓", "to Start"], "#111111")); fluid.texture("mine", label(["My", "Application"], "#111111")); fluid.texture("email", label(["Email Me"], "#ffffff"));
       pages();
       // too slow even at its smallest: play saved pictures of it instead
       const able = await world.able.said; if (stop) return;
@@ -61,19 +61,19 @@ export function Fluid() {
     addEventListener("resize", size);
 
     const frame = (f: Frame) => {
-      const { p, dt, mouse } = f, needed = film ? p < T.desk || p > T.dust : p < T.publish - 0.02 || p > T.sink + 0.42;
+      const { p, dt, mouse } = f, needed = film ? p < T.desk || p > T.dust : p < T.safe + 0.03 || p > T.sink + 0.42;
       if (needed !== on || (on && !el.hasAttribute("data-on"))) { on = needed; el.toggleAttribute("data-on", on); last = ""; }
       if (!ready || !on) return;
       const ease = (r: number) => 1 - Math.exp(-dt * r);
       // the pill leans to the mouse wherever it rests
-      const at = p < 1 ? BUTTON : p < T.end - 1.4 && p > T.safe - 0.2 ? GUARDED : p > T.sink ? BUTTON : null;
+      const at = p < 1 ? BUTTON : p > T.sink ? BUTTON : null;
       const x = mouse.x / 100, y = -mouse.y / 100, tx = at ? (x - at.pos[0]) / at.half[0] : 0, ty = at ? (y - at.pos[1]) / at.half[1] : 0;
       const near = at && mouse.inside && Math.abs(tx) < 1.4 && Math.abs(ty) < 1.6 ? 1 : 0;
       hand.x += (clamp(tx, -1, 1) - hand.x) * ease(8); hand.y += (clamp(-ty, -1, 1) - hand.y) * ease(8); hand.near += (near - hand.near) * ease(6);
       hand.px = x; hand.py = y; const over = mouse.inside && (p < 1 || p > T.end - 0.3) ? 1 : 0; hand.dent += (over * 0.1 - hand.dent) * ease(5); hand.hit += dt; if (hand.press > 0) hand.press = Math.max(0, hand.press - dt * 3.5);
       if (hand.near < 0.002) hand.near = 0;
       const folds = !film && (p < 1.5 || p > T.end - 1.3); if (folds) hand.time = f.time;
-      const shaking = hand.hit < 1.2 || hand.press > 0;
+      const shaking = hand.press > 0;
       const now = [p.toFixed(4), f.quality, innerWidth, innerHeight, devicePixelRatio, hand.picked, (hand.x * hand.near).toFixed(3), (hand.y * hand.near).toFixed(3), hand.near.toFixed(3), hand.near ? `${x.toFixed(2)},${y.toFixed(2)}` : 0, shaking || folds ? f.time : 0].join();
       if (now === last) return; // nothing changed, so nothing is drawn
       last = now;
@@ -93,5 +93,3 @@ export function Fluid() {
     </>
   );
 }
-
-export { hitAt, ATTEMPTS };

@@ -1,0 +1,85 @@
+"use client";
+
+import { useRef } from "react";
+import { MORE } from "@/data/facts";
+import { Links } from "@/ui/buttons";
+import { roll } from "../clips";
+import { T, along, inOut, mix, outQuart, part } from "../timeline";
+import { useScene } from "../world";
+
+const [PORT, ENGINE, ORBIT, GAMES] = MORE;
+/** The last card, and the blue button it folds into, in rem: left, top, width, height, corner. */
+const CARD = [75.6, 24.6, 61.2, 54, 2], PILL = [42.2, 29.3, 59.6, 31.4, 15.7];
+
+/** More work, one big picture after another. The drawing behind each one passes at the same pace. */
+export function Work() {
+  const root = useRef<HTMLElement>(null), panels = useRef<(HTMLElement | null)[]>([]), clips = useRef<HTMLVideoElement[]>([]), fold = useRef<HTMLDivElement>(null), last = useRef<HTMLElement>(null);
+
+  useScene(root, T.spin, T.sink + 0.62, ({ p }) => {
+    const at = along(p) * 2, bye = part(p, T.sink - 0.06, T.sink + 0.12), come = outQuart(part(p, T.spin + 0.2, T.work + 0.05));
+    panels.current.forEach((e, i) => { if (!e) return; const x = i - at, on = Math.abs(x) < 1.02; e.style.visibility = on ? "" : "hidden"; e.inert = Math.abs(x) > 0.4; e.style.transform = `translate3d(${x * 100}vw, ${i ? 0 : (1 - come) * 70}rem, 0)`; if (i === 2) e.style.setProperty("--bye", `${1 - bye}`); });
+    clips.current.forEach((c, i) => roll([c], p > T.spin + 0.2 && Math.abs(i - at) < 0.9));
+    // the last card folds into the blue button of the next page
+    const f = inOut(part(p, T.sink + 0.02, T.sink + 0.42)), s = fold.current!.style, [x, y, w, h, r] = CARD.map((v, i) => mix(v, PILL[i], f)), on = p > T.sink - 0.02 && p < T.sink + 0.44;
+    s.visibility = on ? "" : "hidden"; last.current!.style.visibility = p > T.sink - 0.02 ? "hidden" : "";
+    s.transform = `translate3d(${x}rem, ${y}rem, 0)`; s.width = `${w}rem`; s.height = `${h}rem`; s.borderRadius = `${r}rem`; s.setProperty("--blue", `${part(p, T.sink, T.sink + 0.2)}`); s.color = `rgb(255 255 255 / ${part(p, T.sink + 0.24, T.sink + 0.4)})`;
+  });
+
+  const clip = (name: string, i: number) => <video ref={(e) => { if (e) clips.current[i] = e; }} src={`/video/${name}.mp4`} poster={`/video/${name}.webp`} muted loop playsInline preload="none" aria-label={`${name}, recorded`} />;
+  const words = (w: (typeof MORE)[number]) => (
+    <>
+      <h3>{w.name}</h3>
+      <p>{w.line}</p>
+      <ul>
+        {w.parts.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      <Links of={w} />
+    </>
+  );
+  return (
+    <section ref={root} className="works chapter" aria-label="More work">
+      <article ref={(e) => { panels.current[0] = e; }} className="panel port">
+        <div className="box">
+          <h2>I Build Whole Products.</h2>
+          <p className="sub">From the first screen to the server behind it.</p>
+          <div className="screen">{clip("portlogi", 0)}</div>
+          <div className="words">{words(PORT)}</div>
+        </div>
+      </article>
+      <article ref={(e) => { panels.current[1] = e; }} className="panel engine">
+        <div className="box">
+          <h2>I Put Models Online.</h2>
+          <p className="sub">From the training data to a page anyone can open.</p>
+          <div className="screen">{clip("enginecare", 1)}</div>
+          <div className="words">{words(ENGINE)}</div>
+        </div>
+      </article>
+      <div ref={(e) => { panels.current[2] = e; }} className="panel pair">
+        <div className="box">
+          <h2>I Cut Wasted Work.</h2>
+          <article className="orbit">
+            <p className="huge">64.5%</p>
+            <p className="less">Less Computing</p>
+            {words({ ...ORBIT, parts: ORBIT.parts.slice(1) })}
+          </article>
+          <article ref={last} className="games">
+            <p className="huge">
+              All Your
+              <br />
+              Games.
+            </p>
+            {words({ ...GAMES, parts: [] })}
+            <pre>{"gamepit folder add ~/Games\ngamepit found\ngamepit run ID --hud"}</pre>
+          </article>
+        </div>
+      </div>
+      <div className="box top">
+        <div ref={fold} className="fold" aria-hidden>
+          Email Me
+        </div>
+      </div>
+    </section>
+  );
+}

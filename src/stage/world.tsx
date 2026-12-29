@@ -14,6 +14,8 @@ export type World = {
   able: { said: Promise<boolean>; say(yes: boolean): void };
   /** Move my row to its next step. */
   pick(): void;
+  /** Someone tried the vault door. */
+  knock(): void;
 };
 
 export const WorldContext = createContext<World | null>(null);

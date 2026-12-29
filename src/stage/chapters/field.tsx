@@ -23,7 +23,7 @@ export function Field() {
       field.picture(2, studio); field.picture(3, irr);
       const ms = field.test({ p: 3, time: 0, quality: 0.4, mouse: { x: 0, y: 0, on: 0 }, hit: 9, levels: world.levels, seen: 1 });
       world.able.say(ms < SLOW); if (ms >= SLOW) return; // saved pictures are shown instead
-      ready = true;
+      ready = true; field.prepare();
     })();
     const off = world.director.add({ from: 0, to: T.end, frame: ({ p, time, mouse, level }) => {
       const need = ready && !document.documentElement.dataset.slow && p > 0.11 && p < T.end - 0.12 && !COVERED.some(([a, b]) => p > a && p < b);

@@ -5,14 +5,14 @@ import { WALLSONG } from "@/data/facts";
 import { Links } from "@/ui/buttons";
 import { Proof } from "@/ui/proof";
 import "../bars/bars.css";
-import { T, inOut, outQuart, part } from "../timeline";
+import { CHAPTERS, T, inOut, outQuart, part } from "../timeline";
 import { playTunes } from "../tunes";
 import { useScene, useWorld } from "../world";
 
 type Bars = { set(v: Record<string, number>): void; tick(dt: number, levels: Float32Array): void; track(t: Record<string, unknown>): void; on(name: string, fn: (v: never) => void): void; workspace(i: number): void; values(): { player: number }; destroy(): void };
 
 /** Ashura has ten workspaces, and this page has ten places to be. */
-const PLACES = [0, 3.7, 7.35, 9.9, 12.1, T.desk - 0.1, 19.7, 21.4, 24, T.end];
+const PLACES = CHAPTERS.map((c) => c.at);
 const OPEN = T.desk + 0.55, MUSIC = T.desk + 1.35;
 
 /** The two bars of Ashura, over the picture it has just drawn. The lower one stays for wallsong. */
@@ -60,17 +60,19 @@ export function Desk() {
     <section ref={root} className="desk chapter" aria-label="Ashura's two bars, and wallsong">
       <div className="box">
         <div ref={(e) => { words.current[0] = e; }} className="say">
-          <h2 data-a>I build my own tools.</h2>
+          <h2 data-a>I Build My Own Tools.</h2>
           <p data-a>Ashura&apos;s top bar holds the clock, calendar, music and system. Its tabs work here too.</p>
         </div>
         <div ref={(e) => { words.current[1] = e; }} className="say">
-          <h2 data-b>Down to the last button.</h2>
+          <h2 data-b>Down to the Last Button.</h2>
           <p data-b>Ashura&apos;s music bar: the title is also the seek bar. Press play and this page makes the music.</p>
         </div>
         <div ref={(e) => { words.current[2] = e; }} className="song">
           <h2 className="hidden">wallsong</h2>
           <p data-c>
-            I ship packages.
+            I Publish Tools
+            <br />
+            People Install.
           </p>
           <div data-c>
             <Proof of={WALLSONG} />
