@@ -27,7 +27,6 @@ html[data-fluid] :is(.landing h1, .last h2) span { opacity: 0; }
 .landing .over, .last .over { pointer-events: none; }
 .landing :is(.top, .line, h1, nav, .does) { position: absolute; }
 .landing .top, .last .top { left: 7.2rem; top: 5.6rem; font-size: 1.9rem; font-weight: 650; }
-.landing .loud { left: 60.6rem; display: flex; align-items: center; gap: 0.8rem; }
 .contacts { right: 7.2rem; top: 4.4rem; display: flex; gap: 1.2rem; }
 .chip { display: flex; align-items: center; gap: 0.8rem; height: 4.8rem; padding: 0 2.1rem 0 1.7rem; border-radius: 2.4rem; border: 0.2rem solid #111; font-size: 1.8rem; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .chip.full { background: #111; color: #f7f7f5; }

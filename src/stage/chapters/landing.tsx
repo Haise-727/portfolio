@@ -22,10 +22,6 @@ export function Landing() {
     <section ref={root} className="landing chapter" data-on="" aria-label="My Application">
       <div className="box" data-page="landing">
         <p className="top">My Application</p>
-        <p className="top loud">
-          <Icon name="volumeUp" />
-          <span>Turn Up the Volume</span>
-        </p>
         <nav className="contacts" aria-label="Contact">
           <a className="chip" href={MAILTO}>
             <Icon name="mail" />
