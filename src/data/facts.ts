@@ -17,6 +17,16 @@ export const FIELDS: [string, string][] = [
   ["Experience", "Internship at Geo Pacific Solutions"],
 ];
 
+/** The same, short, for the first screen. */
+export const FACTS: [string, string][] = [
+  ["VIT Chennai", "Computer science, 2028"],
+  ["Geo Pacific Solutions", "Internship"],
+  ["Remote, or Happy to Move", "Databases, Linux, DevOps"],
+];
+
+/** The artist of the wallpaper that Ashura draws. */
+export const ART = { by: "MoeHikaru", href: "https://twitter.com/MoeHikaru1/status/2011294860251451687" };
+
 /** What I do, and the project that shows it. */
 export const DOES: [string, string][] = [
   ["Keep data in order, and safe", "The Fable Club"],
@@ -71,7 +81,7 @@ export const WALLSONG: Project = {
   id: "wallsong",
   name: "wallsong",
   line: "Gives every wallpaper its own song.",
-  parts: ["GitHub Actions tests every push", "A version tag puts it on PyPI by itself", "Knows a wallpaper by its content"],
+  parts: ["GitHub Actions tests every push", "A version tag puts it on PyPI by itself", "Knows a wallpaper by its content, not its name"],
   links: [
     { label: "Install It", href: "https://pypi.org/project/wallsong/", icon: "download" },
     { label: "See the Code", href: "https://github.com/Haise-727/wallsong", icon: "github" },
@@ -112,7 +122,6 @@ export const MORE: Project[] = [
     line: "Estimates how many flights a jet engine has left.",
     parts: ["FastAPI and Docker", "Trained on public engine data"],
     links: [
-      { label: "Open It", href: "https://engine-care.vercel.app", icon: "openInNew" },
       { label: "See the Code", href: "https://github.com/Haise-727/engine-care", icon: "github" },
     ],
   },

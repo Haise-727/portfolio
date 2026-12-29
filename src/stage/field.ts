@@ -10,7 +10,7 @@ const TABLE = { size: [3.6, 1], fog: linear("#17151a"), sky: linear("#0e0e12"), 
 type Entry = { name: SceneName; at: number; how: 0 | 1 | 2; long: number; from?: "hub" | [number, number] };
 const ORDER: Entry[] = [
   { name: "vault", at: T.dive + 0.3, how: 0, long: 0.001 }, { name: "pipe", at: T.gather + 0.04, how: 1, long: 0.5, from: "hub" }, { name: "aisle", at: T.lights + 0.02, how: 2, long: 0.6 },
-  { name: "ridges", at: T.dust - 0.4, how: 0, long: 0.001 }, { name: "crowd", at: T.bars + 0.02, how: 2, long: 0.6 }, { name: "night", at: T.lever - 0.05, how: 1, long: 0.55, from: [0.35, 0.05] },
+  { name: "ridges", at: T.dust - 0.4, how: 0, long: 0.001 }, { name: "crowd", at: T.bars - 0.62, how: 2, long: 0.6 }, { name: "night", at: T.lever - 0.05, how: 1, long: 0.55, from: [0.35, 0.05] },
   { name: "work", at: T.spin, how: 2, long: 0.55 }, { name: "silk", at: T.sink + 0.02, how: 1, long: 0.5, from: [0, 0] },
 ];
 /** The middle of the vault door, 1 is half the height of the window. */

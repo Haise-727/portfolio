@@ -15,6 +15,8 @@ const ICONS = {
   "deployed_code.16": "M444 771V501L216 369V639Q216 639 216 639Q216 639 216 639ZM516 771 744 640Q744 640 744 640Q744 640 744 640V370L516 501ZM480 438 715 303 479 168Q479 168 479 168Q479 168 479 168L245 303ZM180 702Q162.9 692.1 153.4 675.9Q144 659.8 144 640V320Q144 300.2 153.4 284.1Q162.9 267.9 180 258L443 106Q460 96 480 96Q500 96 517 106L780 258Q797.1 267.9 806.5 284.1Q816 300.2 816 320V640Q816 659.8 806.5 675.9Q797.1 692.1 780 702L516 855Q498.9 865 479.9 865Q461 865 444 855ZM480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Z",
   "energy_savings_leaf.19": "M480 696Q570 696 633 633Q696 570 696 480V264Q696 264 696 264Q696 264 696 264H480Q390 264 327 327Q264 390 264 480Q264 570 327 633Q390 696 480 696ZM438 640 597 492Q608 482 603 469Q598 456 584 455L463 448L546 342Q550 337 549.5 331Q549 325 544 321Q539 316 533 315.5Q527 315 522 320L363 468Q352 478 357.5 491Q363 504 377 505L497 512L414 618Q410 623 410.5 628.5Q411 634 416 639Q421 644 427 644.5Q433 645 438 640ZM480 768Q429.4 768 384.7 752.3Q340 736.7 303 708L253 757Q248 762 241.4 765Q234.9 768 227.9 768Q213 768 202.5 757.6Q192 747.2 192 731.8Q192 724.6 195 717.8Q198 711 203.3 705.7L252 657Q223.3 620 207.7 575.3Q192 530.6 192 480Q192 360 276 276Q360 192 480.4 192H696.1Q725.8 192 746.9 213.1Q768 234.2 768 263.9V479.6Q768 600 684 684Q600 768 480 768ZM480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Q480 480 480 480Z",
   "event_upcoming.16": "M744 864H612Q596.7 864 586.4 853.7Q576 843.4 576 828.2Q576 813 586.4 802.5Q596.7 792 612 792H744Q744 792 744 792Q744 792 744 792V432H216V612Q216 627.3 205.7 637.6Q195.4 648 180.2 648Q165 648 154.5 637.6Q144 627.3 144 612V264Q144 235 165.2 213.5Q186.3 192 216 192H288V132Q288 116.7 298.3 106.4Q308.6 96 323.8 96Q339 96 349.5 106.4Q360 116.7 360 132V192H600V132Q600 116.7 610.3 106.4Q620.6 96 635.8 96Q651 96 661.5 106.4Q672 116.7 672 132V192H744Q773 192 794.5 213.5Q816 235 816 264V792Q816 821 794.5 842.5Q773 864 744 864ZM368 804H132Q116.7 804 106.3 793.7Q96 783.4 96 768.2Q96 753 106.3 742.5Q116.7 732 132 732H368L337 700Q326 689 326 675Q326 661 337 650Q348 639 362.5 639Q377 639 388 650L479 743Q490 753.6 490 767.8Q490 782 479 793L388 886Q377 897 362.5 897Q348 897 337 886Q326 875 326 861Q326 847 337 836ZM216 360H744V264Q744 264 744 264Q744 264 744 264H216Q216 264 216 264Q216 264 216 264ZM216 360V264Q216 264 216 264Q216 264 216 264Q216 264 216 264Q216 264 216 264V360Z",
+  "lyrics.20": "M160-320v-480 480Zm440 80H240l-92 92q-19 19-43.5 8.5T80-177v-623q0-33 23.5-56.5T160-880h440q33 0 56.5 23.5T680-800v40q0 17-11.5 28.5T640-720q-17 0-28.5-11.5T600-760v-40H160v480h440v-120q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440v120q0 33-23.5 56.5T600-240ZM280-400h80q17 0 28.5-11.5T400-440q0-17-11.5-28.5T360-480h-80q-17 0-28.5 11.5T240-440q0 17 11.5 28.5T280-400Zm480-80q-50 0-85-35t-35-85q0-50 35-85t85-35q11 0 21 2t19 5v-167q0-17 11.5-28.5T840-920h80q17 0 28.5 11.5T960-880q0 17-11.5 28.5T920-840h-40v240q0 50-35 85t-85 35Zm-480-40h200q17 0 28.5-11.5T520-560q0-17-11.5-28.5T480-600H280q-17 0-28.5 11.5T240-560q0 17 11.5 28.5T280-520Zm0-120h200q17 0 28.5-11.5T520-680q0-17-11.5-28.5T480-720H280q-17 0-28.5 11.5T240-680q0 17 11.5 28.5T280-640Z",
+  "lyrics.f.20": "M280-400h80q17 0 28.5-11.5T400-440q0-17-11.5-28.5T360-480h-80q-17 0-28.5 11.5T240-440q0 17 11.5 28.5T280-400Zm480-80q-50 0-85-35t-35-85q0-50 35-85t85-35q11 0 21 2t19 5v-167q0-17 11.5-28.5T840-920h80q17 0 28.5 11.5T960-880q0 17-11.5 28.5T920-840h-40v240q0 50-35 85t-85 35Zm-480-40h200q17 0 28.5-11.5T520-560q0-17-11.5-28.5T480-600H280q-17 0-28.5 11.5T240-560q0 17 11.5 28.5T280-520Zm0-120h200q17 0 28.5-11.5T520-680q0-17-11.5-28.5T480-720H280q-17 0-28.5 11.5T240-680q0 17 11.5 28.5T280-640Zm-40 400-92 92q-19 19-43.5 8.5T80-177v-623q0-33 23.5-56.5T160-880h440q31 0 54.5 19t23.5 49q0 14-6.5 25T654-769q-44 27-69 72t-25 97q0 54 26.5 100t73.5 73q22 13 35 34.5t13 47.5q0 45-31.5 75T600-240H240Z",
   "favorite.20": "M431 771 372 717Q263 620 179.5 527.5Q96 435 96 326Q96 238 155.8 179Q215.7 120 305 120Q356.2 120 401.6 141.5Q447 163 480 203Q515 163 559.7 141.5Q604.3 120 654.7 120Q744 120 804 179Q864 238 864 326Q864 435 780.5 527.5Q697 620 588 717L529 771Q518 781 505.5 785.5Q493 790 480 790Q467 790 454.5 785.5Q442 781 431 771ZM446 278Q422 237 386 214.5Q350 192 305 192Q246.3 192 207.1 230Q168 268 168 326.4Q168 377 204 433Q240 489 290 542.5Q340 596 393 642Q446 688 480 718Q480 718 480 718Q480 718 480 718Q514 688 567 642Q620 596 670 542.5Q720 489 756 433Q792 377 792 326.4Q792 268 752.9 230Q713.7 192 655 192Q610 192 573.5 214.5Q537 237 513 278Q508 288 499 292.5Q489.9 297 480 297Q470 297 460.5 292.5Q451 288 446 278ZM480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Q480 455 480 455Z",
   "favorite.22": "M428.5 781.5 364.5 723Q257 626 172.5 532Q88 438 88 326Q88 235 149.4 174Q210.8 113 302.5 113Q354.6 113 400.8 135Q447 157 480 196.5Q514 157 559.8 135Q605.7 113 657.3 113Q749 113 810.5 174Q872 235 872 326Q872 438 787.8 532.2Q703.5 626.5 595 723.5L531.5 781.5Q520.5 792 507 796.8Q493.5 801.5 480 801.5Q466.5 801.5 453 796.8Q439.5 792 428.5 781.5ZM444 274Q417.5 233 383 211Q348.5 189 302.5 189Q243.1 189 203.6 228Q164 267 164 326.2Q164 377.5 200.5 434.8Q237 492 287.8 546.2Q338.5 600.5 392.2 647.5Q446 694.5 480 725Q480 725 480 725Q480 725 480 725Q514 694.5 567.8 647.5Q621.5 600.5 672.2 546.2Q723 492 759.5 434.8Q796 377.5 796 326.2Q796 267 756.4 228Q716.9 189 657.5 189Q611.5 189 576.8 211Q542 233 515.5 274Q509.5 284 500 288.8Q490.5 293.5 480 293.5Q469.5 293.5 459.8 288.8Q450 284 444 274ZM480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Q480 457 480 457Z",
   "favorite.25": "M426.5 792.5 358.2 730.1Q251.5 632.3 165.7 536.5Q80 440.6 80 325.6Q80 231.8 142.9 168.9Q205.8 106 299.6 106Q352.5 106 399.6 128.6Q446.7 151.2 480 190.9Q513.5 151.2 560.5 128.6Q607.5 106 660.4 106Q754.2 106 817.1 168.9Q880 231.8 880 325.6Q880 440.6 794.7 536.9Q709.5 633.3 600.8 731L533.5 792.5Q522.6 803.4 508.2 808.3Q493.9 813.3 480 813.3Q466.1 813.3 451.8 808.3Q437.4 803.4 426.5 792.5ZM442.5 270.3Q413.6 229 380.1 207.1Q346.7 185.2 299.6 185.2Q239.3 185.2 199.2 225.3Q159.2 265.4 159.2 325.6Q159.2 377.9 196.2 436.6Q233.3 495.3 284.9 550.5Q336.5 605.7 391.2 653.9Q445.8 702 480 733.2Q480 733.2 480 733.2Q480 733.2 480 733.2Q514.2 702 568.8 653.9Q623.5 605.7 675.1 550.5Q726.7 495.3 763.8 436.5Q800.8 377.8 800.8 325.6Q800.8 265.4 760.7 225.3Q720.6 185.2 660.4 185.2Q613.3 185.2 579.9 207Q546.4 228.9 517.4 270.3Q510.5 280.2 500.7 285.1Q490.8 290.1 480 290.1Q469.1 290.1 459.2 285.1Q449.4 280.2 442.5 270.3ZM480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Q480 459.2 480 459.2Z",
@@ -147,7 +149,7 @@ function derive(p) {
 
 // ------------------------------------------------------------------ icons
 const ic = (key, size, cls = "") =>
-  `<svg class="ab-i ${cls}" style="--s:${size}" viewBox="0 0 960 960" aria-hidden="true"><path d="${ICONS[key] ?? ""}"/></svg>`;
+  `<svg class="ab-i ${cls}" style="--s:${size}" viewBox="0 ${key.startsWith("lyrics") ? -960 : 0} 960 960" aria-hidden="true"><path d="${ICONS[key] ?? ""}"/></svg>`;
 // play and pause are drawn by the shell as two pieces that move between the shapes
 const PP = [[[[7.5, 5], [13, 8.5], [13, 15.5], [7.5, 19]], [[13, 8.5], [18.5, 12], [18.5, 12], [13, 15.5]]],
   [[[6.5, 5.5], [9.5, 5.5], [9.5, 18.5], [6.5, 18.5]], [[14.5, 5.5], [17.5, 5.5], [17.5, 18.5], [14.5, 18.5]]]];
@@ -264,7 +266,7 @@ const SMALL = { rest: 340, wide: 396, panel: 396, panelH: 668, bar: 396, barH: 1
 const PROJECTS = [
   ["Ashura", "ashura", "This desktop: the bar, the dashboard, music and wallpapers"],
   ["wallsong", "wallsong", "Gives each wallpaper its own song"],
-  ["devpit", "devpit", "The state of every repo, from the command line"],
+  ["devpit", "devpit", "Everything that runs on my computer, in one window"],
   ["gamepit", "gamepit", "A library for Steam and Windows games on Arch Linux"],
   ["luciole", "luciole", "A smooth file manager for Wayland, my fork"],
 ];
@@ -316,7 +318,7 @@ function html(o) {
         <circle class="t" cx="107" cy="107" r="88"/><path class="p"/></svg><div><b></b><strong></strong><small></small></div></div>
         <div class="ab-next">${ic("event_upcoming.16", 16, "ab-ac")}<span>New year</span><em></em></div></div>
         ${o.art?.dance ? `<div class="ab-dance ab-sprite"><i style="background-image:url('${esc(o.art.dance)}')"></i></div>` : ""}</div>
-      <div class="ab-card ab-you"><div class="ab-av">${ic("person.52", 52)}</div><div><h3></h3><p>${ic("deployed_code.16", 16, "ab-ac")}Ashura, in your browser</p><p>${ic("timer.16", 16, "ab-ac")}<span class="ab-here"></span></p></div></div>
+      <div class="ab-card ab-you"><div class="ab-av">${o.art?.me ? `<img alt="" src="${esc(o.art.me)}">` : ic("person.52", 52)}</div><div><h3></h3><p>${ic("deployed_code.16", 16, "ab-ac")}Ashura, in your browser</p><p>${ic("timer.16", 16, "ab-ac")}<span class="ab-here"></span></p></div></div>
       <div class="ab-card ab-cal"><div class="ab-calh"><button class="ab-b ab-month" data-act="today" aria-label="Back to this month" aria-live="polite"></button><s></s>
         <button class="ab-b ab-arrow" data-act="mprev" aria-label="Month before">${ic("chevron_left.19", 19)}</button><button class="ab-b ab-arrow" data-act="mnext" aria-label="Month after">${ic("chevron_right.19", 19)}</button></div>
         <div class="ab-wd">${["M", "T", "W", "T", "F", "S", "S"].map(d => `<span>${d}</span>`).join("")}</div><div class="ab-weeks"></div></div>
@@ -340,14 +342,14 @@ function html(o) {
   </div></div></div></div>
 <div class="ab-mu"><i class="ab-fl l"></i><i class="ab-fl r"></i><div class="ab-edge"></div><div class="ab-fill" role="region" aria-label="Music">
   <div class="ab-bar">${sliderHtml("ab-ts1", 26)}
-    <div class="ab-row"><span class="ab-skips">${small("prev", ic("skip_previous.f.22", 25), "Song before")}${small("next", ic("skip_next.f.22", 25), "Next song")}</span><span class="ab-src">${ic("public.18", 18)}<span>${esc(o.source ?? "This page")}</span></span>
+    <div class="ab-row"><span class="ab-skips">${small("prev", ic("skip_previous.f.22", 25), "Song before")}${small("next", ic("skip_next.f.22", 25), "Next song")}</span><a class="ab-src" target="_blank" rel="noopener">${ic("public.18", 18)}<span></span></a>
       ${small("like", ic("favorite.25", 25, "o") + ic("favorite.f.25", 25, "f"), "Like")}
       ${small("shuffle", ic("shuffle.25", 25), "Shuffle", 'data-need="shuffle"')}
       ${small("repeat", ic("repeat.25", 25, "o") + ic("repeat_one.25", 25, "one"), "Repeat", 'data-need="repeat"')}
       ${small("full", ic("open_in_full.25", 25), "Open the full player")}</div></div>
   <div class="ab-full"><div>
-    <div class="ab-rail"><button class="ab-b" data-list="playing" aria-pressed="true" data-tip="Playing now" aria-label="Playing now">${ic("graphic_eq.20", 20, "o")}${ic("graphic_eq.f.20", 20, "f")}</button><button class="ab-b" data-list="liked" aria-pressed="false" data-tip="Liked" aria-label="Liked songs">${ic("favorite.20", 20, "o")}${ic("favorite.f.20", 20, "f")}</button></div>
-    <div class="ab-list"><h3></h3><div class="ab-rows"></div></div></div><div>
+    <div class="ab-rail"><button class="ab-b" data-list="lyrics" aria-pressed="false" data-tip="Lyrics" aria-label="Lyrics">${ic("lyrics.20", 20, "o")}${ic("lyrics.f.20", 20, "f")}</button><button class="ab-b" data-list="playing" aria-pressed="true" data-tip="Playing now" aria-label="Playing now">${ic("graphic_eq.20", 20, "o")}${ic("graphic_eq.f.20", 20, "f")}</button><button class="ab-b" data-list="liked" aria-pressed="false" data-tip="Liked" aria-label="Liked songs">${ic("favorite.20", 20, "o")}${ic("favorite.f.20", 20, "f")}</button></div>
+    <div class="ab-list"><h3></h3><div class="ab-rows"></div><div class="ab-words" hidden><div></div></div></div></div><div>
     <canvas class="ab-stage" aria-hidden="true"></canvas>${sliderHtml("ab-ts2", 26)}
     <div class="ab-ctl"><button class="ab-b" data-act="shuffle" data-need="shuffle" aria-label="Shuffle">${ic("shuffle.22", 22)}</button><button class="ab-b" data-act="prev" aria-label="Song before">${ic("skip_previous.22", 22)}</button><s></s><button class="ab-b" data-act="next" aria-label="Next song">${ic("skip_next.22", 22)}</button><button class="ab-b" data-act="repeat" data-need="repeat" aria-label="Repeat">${ic("repeat.22", 22, "o")}${ic("repeat_one.22", 22, "one")}</button></div>
     <div class="ab-vrow"><button class="ab-b" data-act="like" aria-label="Like">${ic("favorite.22", 22, "o")}${ic("favorite.f.22", 22, "f")}</button><span class="ab-v" data-need="volume">${vol(20)}<span class="ab-vs" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><i class="a"></i><i class="b"></i><i class="h"></i></span></span><button class="ab-b" data-act="close" aria-label="Back to the small bar">${ic("close_fullscreen.22", 22)}</button></div>
@@ -374,7 +376,7 @@ export function createBars(root, options = {}) {
   const page = { island: 0, wave: null };
   const open = new Held(), player = new Held(20), music = new Held();
   const hover = new Spring(0, 26), playing = new Spring(0, 20), tabA = new Spring(0, 30), tabB = new Spring(0, 18);
-  const song = { title: "", artist: "", length: 0, position: 0, cover: "", playing: false, volume: 1, muted: false, shuffle: false, repeat: "none", prev: null, next: null, queue: [] };
+  const song = { title: "", artist: "", length: 0, position: 0, cover: "", playing: false, volume: 1, muted: false, shuffle: false, repeat: "none", prev: null, next: null, queue: [], lyrics: null, href: "", source: "" };
   const fns = {};
   let liked = []; try { liked = JSON.parse(localStorage.getItem("ashura-bars-liked")) || []; } catch {}
   let G = WIDE, u = 1, tw = 43, dw = 62, tab = 0, list = "playing", month = 0, active = 0, rate = "performance";
@@ -525,6 +527,7 @@ export function createBars(root, options = {}) {
   function songNames() {
     for (const s of sliders) { s.names(); s.draw(); }
     text($(".ab-slott span"), song.title || "Nothing playing"); text($(".ab-slott em"), song.artist || "");
+    { const a = $(".ab-src"); text(a.lastElementChild, song.source ?? ""); if (song.href) a.href = song.href; }
     text($(".ab-mt"), song.title || "Nothing playing"); text($(".ab-ma"), song.artist || "");
     image($(".ab-disc img"), song.cover); image(fly.now.querySelector("img"), song.cover);
     for (const k of ["prev", "next"]) { image(fly[k].querySelector("img"), song[k]?.cover); fly[k].dataset.tip = (k === "prev" ? "Previous" : "Next") + (song[k]?.title ? `: ${song[k].title}` : ""); }
@@ -532,11 +535,21 @@ export function createBars(root, options = {}) {
     lists(); labels(); dirty = true;
   }
   const thumb = (s, icon) => `<span class="ab-th2">${s.cover ? `<img alt="" src="${esc(s.cover)}">` : ic(icon, 22)}</span>`;
+  // --- the words of the song: the line being sung fills from the left, and stays in the same place
+  const wordsEl = $(".ab-words"), sheet = wordsEl.firstElementChild, lines = { of: null, now: -2, u: 0 };
+  function words() {
+    const l = song.lyrics; if (lines.of !== l) { lines.of = l; lines.now = -2; sheet.innerHTML = (l ?? []).map(([, , t], i) => `<button class="ab-line" data-line="${i}">${esc(t)}</button>`).join(""); }
+    if (!l) return; const at = song.position; let i = l.findIndex(x => at < x[1]); if (i < 0) i = l.length - 1;
+    const e = sheet.children[i]; put(e, "--sung", r2(clamp((at - l[i][0]) / (l[i][1] - l[i][0])) * 100) + "%");
+    if (lines.now !== i || lines.u !== u) { lines.now = i; lines.u = u; [...sheet.children].forEach((x, n) => { x.classList.toggle("on", n === i); x.classList.toggle("past", n < i); x.inert = n < i - 2 || n > i + 5; }); put(sheet, "transform", `translateY(${r2(-(e.offsetTop - sheet.children[0].offsetTop))}px)`); }
+  }
   function lists() {
-    const now = list === "playing"; text($(".ab-list h3"), now ? song.songs?.length ? "Songs" : "Playing now" : "Liked songs");
+    const sing = list === "lyrics"; wordsEl.hidden = !sing; $(".ab-rows").hidden = sing; for (const x of $$("[data-list]")) { x.setAttribute("aria-pressed", x.dataset.list === list); if (x.dataset.list === "lyrics") x.hidden = !song.lyrics; }
+    if (sing) { text($(".ab-list h3"), "Lyrics"); lines.now = -2; words(); }
+    const now = list === "playing"; if (!sing) text($(".ab-list h3"), now ? song.songs?.length ? "Songs" : "Playing now" : "Liked songs");
     const pick = can("pick"), row = (s, i, on) => `<div class="ab-song${on ? " on" : ""}">${thumb(s, "music_note.22")}${pick && !on ? `<button class="ab-pick" data-pick="${i}">` : "<span>"}<b>${esc(s.title)}</b><small>${esc(s.artist)}${on ? song.playing ? " · playing" : " · paused" : ""}</small>${pick && !on ? "</button>" : "</span>"}${on ? ic("graphic_eq.f.22", 22, "ab-ac") : s.length ? `<small>${mmss(s.length)}</small>` : ""}</div>`;
     $(".ab-rows").innerHTML = now && song.songs?.length ? song.songs.map((s, i) => row(s, i, s.title === song.title && s.artist === song.artist)).join("") : now
-      ? (song.title ? `<div class="ab-song on">${thumb(song, "music_note.22")}<span><b>${esc(song.title)}</b><small>${ic("public.12", 12)}${esc(options.source ?? "This page")} · ${song.playing ? "playing" : "paused"}</small></span>${ic("graphic_eq.f.22", 22, "ab-ac")}</div>` : `<p>Nothing is playing.</p>`)
+      ? (song.title ? `<div class="ab-song on">${thumb(song, "music_note.22")}<span><b>${esc(song.title)}</b><small>${ic("public.12", 12)}${esc(song.source ?? "This page")} · ${song.playing ? "playing" : "paused"}</small></span>${ic("graphic_eq.f.22", 22, "ab-ac")}</div>` : `<p>Nothing is playing.</p>`)
       : liked.length ? liked.slice().reverse().map((l, i) => `<div class="ab-song">${thumb({ ...song.songs?.find(s => s.title === l.title && s.artist === l.artist), ...(l.cover ? l : {}) }, "music_note.22")}<span><b>${esc(l.title)}</b><small>${esc(l.artist)}</small></span><button class="ab-b" data-unlike="${liked.length - 1 - i}" aria-label="Take ${esc(l.title)} off the list">${ic("favorite.f.20", 20, "ab-ac")}</button></div>`).join("")
         : `<p>${ic("favorite.40", 40)}Songs you like in the music bar show up here.</p>`;
     const q = song.queue ?? [], jump = can("jump");
@@ -682,10 +695,10 @@ export function createBars(root, options = {}) {
   listen(root, "click", e => {
     const b = e.target.closest("button,a"); if (b) {
       const d = b.dataset;
-      if (d.act) acts[d.act](b); else if (d.tab) setTab(+d.tab); else if (d.rate) setRate(d.rate);
+      if (d.act) acts[d.act](b); else if (d.tab) { if (can("tab")) say("tab", +d.tab); else setTab(+d.tab); } else if (d.rate) setRate(d.rate);
       else if (d.ws) { workspace(+d.ws); say("workspace", +d.ws); }
-      else if (d.list) { list = d.list; for (const x of $$("[data-list]")) x.setAttribute("aria-pressed", x === b); lists(); }
-      else if (d.unlike) { liked.splice(+d.unlike, 1); keep(); } else if (d.jump) say("jump", +d.jump); else if (d.pick) say("pick", +d.pick);
+      else if (d.list) { list = d.list; lists(); }
+      else if (d.line) seek(song.lyrics[+d.line][0]); else if (d.unlike) { liked.splice(+d.unlike, 1); keep(); } else if (d.jump) say("jump", +d.jump); else if (d.pick) say("pick", +d.pick);
       return;
     }
     // the bar's empty space opens the full player, as on the desktop
@@ -693,7 +706,7 @@ export function createBars(root, options = {}) {
   });
   listen(root, "keydown", e => {
     const t = e.target, step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
-    if (t.dataset?.tab) { setTab(tab + step, true); e.preventDefault(); }
+    if (t.dataset?.tab) { const n = (tab + step + 3) % 3; if (can("tab")) { say("tab", n); tabs[n].focus(); } else setTab(n, true); e.preventDefault(); }
     if (t.dataset?.rate) { const k = Object.keys(RATES); setRate(k[(k.indexOf(rate) + step + 3) % 3]); $(`[data-rate="${rate}"]`).focus(); e.preventDefault(); }
   });
   // Escape closes what a click opened, wherever the focus is, and what has the focus
@@ -744,6 +757,7 @@ export function createBars(root, options = {}) {
     if (moved) render();
     const p = player.value, mv = Math.max(music.value, p);
     if (mv > 0 || page.island > 0) draws();
+    if (p > 0.1 && list === "lyrics") words();
     // the wave: fades with the music, drawn as often as the Performance tab says
     const want = (page.wave ?? mv) * (song.playing ? 1 : 0); waveOn += (want - waveOn) * (1 - Math.exp(-dt / 0.2)); if (Math.abs(want - waveOn) < 0.003) waveOn = want;
     put(wave.c, "opacity", r2(waveOn)); wave.feed(dt, song.playing ? levels : null); waveDue += dt;
@@ -777,9 +791,9 @@ export function createBars(root, options = {}) {
     tick,
     on(name, fn) { (fns[name] ??= []).push(fn); labels(); lists(); dirty = true; return () => { fns[name] = fns[name].filter(f => f !== fn); labels(); lists(); dirty = true; }; },
     track(t) {
-      const old = { ...song }; Object.assign(song, t);
+      const old = { ...song }; Object.assign(song, t); if (song.lyrics !== old.lyrics) list = song.lyrics ? "lyrics" : "playing";
       if (song.playing !== old.playing) { playing.to = song.playing ? 1 : 0; wake(); }
-      if (["title", "artist", "length", "cover", "playing", "prev", "next", "queue", "songs", "shuffle", "repeat", "volume", "muted"].some(k => song[k] !== old[k])) songNames(); else draws();
+      if (["title", "artist", "lyrics", "length", "cover", "playing", "prev", "next", "queue", "songs", "shuffle", "repeat", "volume", "muted"].some(k => song[k] !== old[k])) songNames(); else draws();
     },
     palette, workspace, tab: setTab,
     values: () => ({ island: page.island, open: open.value, music: music.value, player: player.value }),

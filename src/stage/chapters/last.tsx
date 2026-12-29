@@ -19,7 +19,7 @@ export function Last() {
           <span>to Write.</span>
         </h2>
         <p className="line">A database, a server, a Linux box. I would like to look after yours.</p>
-        <dl className="fields">
+        <dl className="facts two">
           {SKILLS.map(([a, b]) => (
             <div key={a}>
               <dt>{a}</dt>

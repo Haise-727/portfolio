@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ASHURA, BLINDBUILD, CLUB, DEVPIT, EMAIL, FIELDS, GITHUB, INTERNSHIP, LINE, MAILTO, MORE, QUIZ, SKILLS, WALLSONG, type Project } from "@/data/facts";
+import { ART, ASHURA, BLINDBUILD, CLUB, DEVPIT, EMAIL, FIELDS, GITHUB, INTERNSHIP, LINE, MAILTO, MORE, QUIZ, SKILLS, WALLSONG, type Project } from "@/data/facts";
 import { Icon } from "@/ui/icon";
 import { Links } from "@/ui/buttons";
 import { Proof } from "@/ui/proof";
@@ -22,10 +22,10 @@ const CARDS: Card[] = [
   { at: 9.4, title: "I Ship on Every Push.", of: QUIZ, text: "Its AWS pipeline is written as code: lint, tests, a cost check, then deploy. If a gate says no, nothing goes out." },
   { at: 10.8, title: "I Can Always Roll Back.", text: "Every version of The Fable Club's site is kept. A bad day is one press away from yesterday.", clip: "club" },
   { at: 14.4, title: "I Keep Machines Under Control.", of: DEVPIT, dark: true, text: "My own app for everything that runs on my computer: repos, containers, AI models, coding agents and disks.", picture: "/stage/devpit-2.webp" },
-  { at: 21.95, title: "I Live in Linux.", of: ASHURA, dark: true, text: "The desktop I built on Arch Linux and use every day. It takes its colours from the wallpaper.", picture: "/stage/columbina.webp" },
-  { at: 23, title: "I Publish Tools People Install.", of: WALLSONG, dark: true, text: "Gives every wallpaper its own song.", more: WALLSONG.parts.slice(0, 2) },
-  { at: 25.4, title: "I Build for Everyone at Once.", of: QUIZ, text: `${QUIZ.line} ${INTERNSHIP}`, more: QUIZ.parts, clip: "quiz-host" },
-  { at: 27.6, title: "I Handle the Rush.", of: BLINDBUILD, dark: true, text: "A six hour build event. Every team pulls for its brief in the same moment, and no two can get the same one.", more: BLINDBUILD.parts, clip: "blindbuild" },
+  { at: 23.4, title: "I Live in Linux.", of: ASHURA, dark: true, text: "The desktop I built on Arch Linux and use every day. It takes its colours from the wallpaper.", picture: "/stage/columbina.webp" },
+  { at: 25, title: "I Publish Tools People Install.", of: WALLSONG, dark: true, text: "Gives every wallpaper its own song. Change the wallpaper and the music follows. Rename the picture and the song stays with it.", more: WALLSONG.parts.slice(0, 2), picture: "/walls/fuji-small.webp" },
+  { at: 28.7, title: "I Build for Everyone at Once.", of: QUIZ, text: `${QUIZ.line} ${INTERNSHIP}`, more: QUIZ.parts, clip: "quiz-host" },
+  { at: 30.9, title: "I Handle the Rush.", of: BLINDBUILD, dark: true, text: "A six hour build event. Every team pulls for its brief in the same moment, and no two can get the same one.", more: BLINDBUILD.parts, clip: "blindbuild" },
 ];
 /** A recording, that plays while it can be seen. */
 const Clip = ({ name }: { name: string }) => <video src={`/video/${name}.mp4`} muted loop playsInline preload="none" aria-label={`${name}, recorded`} />;
@@ -103,21 +103,24 @@ export function Phone() {
             </ul>
           )}
           {c.of && <Links of={c.of} />}
+          {c.of === ASHURA && <a className="credit" href={ART.href} target="_blank" rel="noreferrer">Artwork by {ART.by}</a>}
         </section>
       ))}
-      <section data-at="29.3">
+      <section data-at="32.6">
         <h2>I Build Whole Products.</h2>
         <p>From the first screen to the server behind it.</p>
         {MORE.map((m, i) => (
           <article key={m.id}>
-            {i < 2 && <Clip name={m.id} />}
+            {i === 0 && <Clip name={m.id} />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {i === 1 && <img className="whole" src="/stage/enginecare.webp" alt="The model says 49 flights left, and really there were 44" loading="lazy" />}
             <h3>{m.name}</h3>
             <p>{m.line}</p>
             <Links of={m} />
           </article>
         ))}
       </section>
-      <section data-at="32.9">
+      <section data-at="36.2">
         <h2>Your Turn to Write.</h2>
         <dl>
           {SKILLS.map(([a, b]) => (

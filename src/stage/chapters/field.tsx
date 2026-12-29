@@ -9,7 +9,7 @@ import { useWorld } from "../world";
 /** Milliseconds a frame may take at the lowest sharpness. Above that the page shows still pictures of the world. */
 const SLOW = 30;
 /** Where nothing of the world can be seen, so it is not drawn. */
-const COVERED: [number, number][] = [[T.desk - 0.02, T.dust]];
+const COVERED: [number, number][] = [[T.desk - 0.02, T.bars]];
 
 /** The world behind everything. It is always a little in motion. */
 export function Field() {

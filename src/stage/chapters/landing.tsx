@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { FIELDS, GITHUB, LINE, MAILTO } from "@/data/facts";
+import { FACTS, GITHUB, LINE, MAILTO } from "@/data/facts";
 import { Icon } from "@/ui/icon";
 import { CHAPTERS } from "../timeline";
 import { useScene, useWorld } from "../world";
 
-const DO = CHAPTERS.filter((c) => ["club", "ship", "live", "ashura"].includes(c.id));
+/** Five of the chapters, each with a piece of its own scene. */
+const SEE = [["club", "I keep data in order"], ["safe", "I close every door"], ["ship", "I ship on every push"], ["ashura", "I live in Linux"], ["live", "I build for everyone at once"]];
 const HUES = ["#ffb300", "#d97757", "#ff3d81", "#7d6bff", "#2b50ff", "#18a874"];
 
 const Letters = ({ word, from }: { word: string; from: number }) => (
@@ -43,25 +44,27 @@ export function Landing() {
           <Letters word="Sakamuri" from={2} />
         </h1>
         <p className="line">{LINE}</p>
-        <dl className="fields">
-          {FIELDS.map(([a, b]) => (
+        <dl className="facts">
+          {FACTS.map(([a, b]) => (
             <div key={a}>
               <dt>{a}</dt>
               <dd>{b}</dd>
             </div>
           ))}
-          <div className="built">
-            <dt>Jump To</dt>
-            <dd>
-              {DO.map((c) => (
-                <button key={c.id} type="button" style={{ "--hue": c.colour } as React.CSSProperties} onClick={() => world?.director.go(c.at)}>
-                  <i style={{ backgroundColor: c.colour }} />
-                  {c.name}
-                </button>
-              ))}
-            </dd>
-          </div>
         </dl>
+        <nav className="see" aria-label="What I do">
+          {SEE.map(([id, does]) => {
+            const c = CHAPTERS.find((x) => x.id === id)!;
+            return (
+              <button key={id} type="button" onClick={() => world?.director.go(c.at)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/stage/see-${id}.webp`} alt="" />
+                <b>{c.name}</b>
+                <span>{does}</span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
       <div className="box over">
         <button type="button" className="start" onClick={() => world?.director.go(1.98, 3.2)}>

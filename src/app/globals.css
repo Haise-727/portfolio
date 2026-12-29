@@ -56,15 +56,19 @@ html[data-plain] .unskip { display: block; transform: translate(-50%, 0); }
 
 @media print {
   .skip, .unskip { display: none !important; }
-  @page { size: A4; margin: 12mm; }
+  @page { size: A4; margin: 10mm 12mm; }
   html { font-size: 10px; background: #fff; }
   .stage-root, .phone { display: none; }
   .plain { display: block; padding: 0; font-size: 9.6pt; line-height: 1.35; background: none; }
   .plain h1 { font-size: 30pt; }
   .plain h2 { font-size: 13pt; margin: 4mm 0 2mm; }
   .plain h3 { font-size: 10.5pt; }
-  .plain dl { margin-top: 4mm; gap: 1px; }
-  .plain ul { gap: 2.2mm; }
+  .plain dl { margin-top: 4mm; gap: 1px 8mm; grid-template-columns: 1fr 1fr; }
+  .plain dl div { grid-template-columns: 24mm 1fr; }
+  .plain .does div { grid-template-columns: 1.7fr 1fr; }
+  .plain ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 8mm; }
+  .plain-links { display: grid; gap: 0; }
+  .plain > p:last-child { margin-top: 3mm; }
   .plain a[href^="http"]::after { content: " " attr(href); font-weight: 400; }
   .plain header a::after { content: none !important; }
 }

@@ -27,3 +27,5 @@
 .phone .button.yellow { background: #ffb300; color: #111; }
 .phone .icon { width: 21px; height: 21px; }
 .phone .address { margin-top: 16px; font-weight: 700; }
+.phone img.whole { aspect-ratio: auto; }
+.phone .credit { position: static; display: inline-block; height: auto; padding: 0; background: none; margin-top: 16px; font-size: 14px; }

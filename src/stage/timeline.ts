@@ -17,16 +17,24 @@ export const T = {
   devpit: 13.8,
   draw: 17.4,
   desk: 19.7,
-  dust: 21.9,
-  song: 22.8,
-  bars: 23.8,
-  lead: 24.5,
-  lever: 26.3,
-  spin: 28.3,
-  work: 28.9,
-  sink: 32.2,
-  end: 33.7,
+  music: 22,
+  player: 22.55,
+  dust: 23.7,
+  song: 25.1,
+  bars: 27.1,
+  lead: 27.8,
+  lever: 29.6,
+  spin: 31.6,
+  work: 32.2,
+  sink: 35.5,
+  end: 37,
 } as const;
+
+/** The dashboard's three tabs, and wallsong's three wallpapers: scrolling goes through them, and a click scrolls to one. */
+export const TABS = [T.desk + 0.5, T.desk + 1.1, T.desk + 1.65];
+export const WALLS_AT = [T.dust + 0.3, T.song + 0.7, T.song + 1.3];
+/** Where a click on a wallpaper goes: it is up, and the words are there. */
+export const WALLS_REST = [T.song + 0.38, T.song + 1, T.song + 1.68];
 
 /** The chapters a visitor can jump to. `at` is a moment where the chapter is at rest. There are ten, like Ashura's workspaces. */
 export const CHAPTERS = [
@@ -36,9 +44,9 @@ export const CHAPTERS = [
   { id: "ship", name: "CI/CD", at: 9.2, colour: "#3a5bdc" },
   { id: "devpit", name: "Machines", at: 14.5, colour: "#22c97f" },
   { id: "ashura", name: "Linux", at: 19.6, colour: "#7d6bff" },
-  { id: "wallsong", name: "Packages", at: 23.3, colour: "#ff3d81" },
-  { id: "live", name: "Realtime", at: 25.4, colour: "#1fa86a" },
-  { id: "work", name: "Products", at: 29.1, colour: "#39a9b8" },
+  { id: "wallsong", name: "Packages", at: 25.5, colour: "#ff3d81" },
+  { id: "live", name: "Realtime", at: 28.7, colour: "#1fa86a" },
+  { id: "work", name: "Products", at: 32.4, colour: "#39a9b8" },
   { id: "end", name: "Email Me", at: T.end, colour: "#2b50ff" },
 ] as const;
 

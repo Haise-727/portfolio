@@ -31,8 +31,8 @@ export function createDrawing(canvas: HTMLCanvasElement) {
   const fs = add(gl.FRAGMENT_SHADER, ASHURA); gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.error(gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(program)); return null; }
   gl.useProgram(program); gl.bindVertexArray(gl.createVertexArray());
-  const at = (n: string) => gl.getUniformLocation(program, n), units = ["pic", "lines", "shape", "wash", "word"], textures: Record<string, WebGLTexture> = {};
-  const u = Object.fromEntries(["size", "t", "mode", "crop", "box", "head", "head2", "head3", "tint", "ground", "pace", "grains", "calm"].map((n) => [n, at(n)]));
+  const at = (n: string) => gl.getUniformLocation(program, n), units = ["pic", "lines", "shape", "wash", "word", "live"], textures: Record<string, WebGLTexture> = {};
+  const u = Object.fromEntries(["size", "t", "mode", "crop", "box", "head", "head2", "head3", "tint", "ground", "pace", "grains", "calm", "alive", "gone"].map((n) => [n, at(n)]));
   units.forEach((n, i) => gl.uniform1i(at(n), i));
   gl.uniform3fv(u.tint, rgb(PICTURE.tint)); gl.uniform4f(u.pace, PACE[0], PACE[1], PACE[2], 0);
 
@@ -42,18 +42,18 @@ export function createDrawing(canvas: HTMLCanvasElement) {
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, name === "word"); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, name === "word");
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src);
-    const exact = name === "shape"; if (!exact) gl.generateMipmap(gl.TEXTURE_2D);
+    const exact = name === "shape" || name === "live"; if (!exact) gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, exact ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   };
-  const draw = (mode: 0 | 1, t: number, quality: number, ground: number[], calm: [number, number]) => {
+  const draw = (mode: 0 | 1, t: number, quality: number, ground: number[], calm: [number, number], alive = 0, gone: [number, number] = [0, 0]) => {
     const k = quality * Math.min(Math.min(devicePixelRatio, 2), Math.sqrt(4.2e6 / (innerWidth * innerHeight))), w = Math.round(innerWidth * k), h = Math.round(innerHeight * k);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const c = cropOf(w, h), on = (b: number[]) => [(b[0] - c[0]) / c[2], (b[1] - c[1]) / c[3]];
     gl.viewport(0, 0, w, h); gl.uniform2f(u.size, w, h); gl.uniform1f(u.t, t); gl.uniform1f(u.mode, mode); gl.uniform4fv(u.crop, c);
     gl.uniform4f(u.box, ...(on(PICTURE.box) as [number, number]), ...(on(PICTURE.box.slice(2)) as [number, number]));
     PICTURE.heads.forEach((d, i) => gl.uniform4f(u[["head", "head2", "head3"][i]], ...(on(d) as [number, number]), d[2] / c[2], d[3] / c[3]));
-    gl.uniform3fv(u.ground, ground); gl.uniform2f(u.calm, calm[0], calm[1]); gl.uniform1i(u.grains, document.documentElement.dataset.slow ? 4 : quality < 0.6 ? 8 : 14);
+    gl.uniform3fv(u.ground, ground); gl.uniform2f(u.calm, calm[0], calm[1]); gl.uniform1f(u.alive, alive); gl.uniform2f(u.gone, gone[0], gone[1]); gl.uniform1i(u.grains, document.documentElement.dataset.slow ? 4 : quality < 0.6 ? 8 : 14);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   return { draw, texture };

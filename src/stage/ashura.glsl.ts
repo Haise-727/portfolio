@@ -9,16 +9,18 @@ out vec4 o;
 uniform vec2 size;          // the canvas, px
 uniform float t, mode;      // mode 0 layers, 1 dust
 uniform vec4 crop;          // picture uv = xy + screen uv * zw
-uniform sampler2D pic, lines, shape, wash, word;   // shape: R the character's edge (below half is inside), G the pen's order
+uniform sampler2D pic, lines, shape, wash, word, live;   // shape: R the character's edge (below half is inside), G the pen's order
 uniform vec4 box, head, head2, head3;              // screen uv
 uniform vec3 tint, ground;
 uniform vec4 pace;          // when the first layer starts, one layer's lead, the background's time, how far the last word is gone
 uniform int grains;
+uniform float alive;       // how much of the moving picture shows over the still one
+uniform vec2 gone;         // in the dust: how far she, and then the word, have left
 uniform vec2 calm;         // 1: quieter behind the words on the left
 const float PI=3.14159265;
 
 vec2 at(vec2 uv){return crop.xy+clamp(uv,0.,1.)*crop.zw;}
-vec3 B(vec2 uv){return texture(pic,at(uv)).rgb;}
+vec3 B(vec2 uv){vec3 c=texture(pic,at(uv)).rgb; return alive>0.?mix(c,texture(live,at(uv)).rgb,alive):c;}
 float hash21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 // the same edge for a still cut-out: smooth, and pulled in a little so no light rim of the old background stays
@@ -82,7 +84,7 @@ float G; const int NM=3;
 float kind(vec2 cell){return floor(hash21(cell+7.)*float(NM));}
 vec2 drift(float q,float m,vec2 dir,float len){float k=.75+.25*m;vec2 side=vec2(-dir.y,dir.x);return dir*len*q*q*k+side*len*.18*sin(q*5.+m*2.1)*q;}
 // what: 1 the character, 2 the background, 3 the word
-vec4 gather(vec2 P,bool leave,int what,vec2 dir,float len,float t0,float spread,float dur){
+vec4 gather(vec2 P,bool leave,int what,vec2 dir,float len,float now,float t0,float spread,float dur){
   for(int k=leave?0:1;k<grains;k++){
     float q=float(k)/float(grains-1);
     for(int mi=0;mi<NM;mi++){
@@ -90,9 +92,9 @@ vec4 gather(vec2 P,bool leave,int what,vec2 dir,float len,float t0,float spread,
       if(kind(cell)!=float(mi)) continue;
       vec2 cuv=(cell+.5)*G/size, huv=home/size;
       if(cuv.x<0.||cuv.x>1.||cuv.y<0.||cuv.y>1.) continue;
-      if(what<3){float ch=what==1&&t>=.6?cut(huv):inside(huv); if((what==1&&ch<.5)||(what==2&&ch>.5)) continue;}
+      if(what<3){float ch=what==1?cut(huv):inside(huv); if((what==1&&ch<.5)||(what==2&&ch>.5)) continue;}
       float n=hash21(cell+3.), w=clamp(dot(cuv-.5,dir)*.9+.5,0.,1.);
-      float qc=clamp((t-(t0+spread*w+.03*n))/dur,0.,1.);
+      float qc=clamp((now-(t0+spread*w+.03*n))/dur,0.,1.);
       if(abs(qc-q)>.5/float(grains-1)+1e-4) continue;
       if(!leave&&qc<=0.) continue;
       float a=leave?1.-smoothstep(.5,1.,qc):smoothstep(0.,.14,qc);
@@ -108,9 +110,9 @@ vec4 dust(vec2 uv){
   G=max(1.5,5.*min(size.x,1920.)/1920.);
   vec3 her=mix(B(uv),ground*.35,.95*smoothstep(.5,.93,uv.y)*smoothstep(.08,.4,t));
   vec4 c=vec4(0.);                                       // the plain colour behind it all
-  if(t<.45) c=put(c,gather(P,true,2,d,L,0.,.24,.14));                       // the background blows away
-  c=put(c,t<.6?vec4(her,1.)*mix(1.,cut(uv),smoothstep(0.,.3,t))*inside(uv):gather(P,true,1,-d,L*1.4,.62,.2,.14));  // she stays, then goes
-  c=put(c,t<.6?gather(P,false,3,-d,L,.14,.2,.14):gather(P,true,3,-d,L*1.4,.62,.2,.14));  // the word builds, then goes
+  if(t<.45) c=put(c,gather(P,true,2,d,L,t,0.,.24,.14));                       // the background blows away
+  if(gone.x<=0.) c=put(c,vec4(her,1.)*mix(1.,cut(uv),smoothstep(0.,.3,t))*inside(uv)); else if(gone.x<1.) c=put(c,gather(P,true,1,-d,L*1.4,gone.x,0.,.55,.4));   // she stays, then goes
+  if(gone.y<=0.) c=put(c,gather(P,false,3,-d,L,t,.14,.2,.14)); else if(gone.y<1.) c=put(c,gather(P,true,3,d,L*1.4,gone.y,0.,.55,.4));   // the word builds, then goes
   return c;
 }
 void main(){

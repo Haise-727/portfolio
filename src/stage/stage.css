@@ -29,27 +29,27 @@ html[data-fluid] .landing { background: none; }
 .contacts { right: 4.8rem; top: 4.4rem; display: flex; gap: 1.2rem; }
 .chip { display: flex; align-items: center; gap: 0.8rem; height: 4.8rem; padding: 0 2.1rem 0 1.7rem; border-radius: 2.4rem; border: 0.2rem solid #111; font-size: 1.8rem; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .chip.full { background: #111; color: #f7f7f5; }
-.landing h1 { left: 6.6rem; top: 11.6rem; font-size: 12.4rem; line-height: 11.4rem; font-weight: 800; font-stretch: 125%; letter-spacing: -0.4rem; }
+.landing h1 { left: 6.4rem; top: 9.4rem; font-size: 14.2rem; line-height: 12.9rem; font-weight: 800; font-stretch: 125%; letter-spacing: -0.5rem; }
 .word { display: block; white-space: nowrap; }
 .letter { display: inline-block; transition: color 0.7s, transform 0.7s cubic-bezier(0.2, 1.4, 0.3, 1); }
-.landing .line { left: 7.2rem; top: 37rem; font-size: 2.7rem; font-weight: 600; letter-spacing: -0.03rem; white-space: nowrap; }
-.fields { left: 7.2rem; top: 44rem; width: 66rem; }
-.fields > div { display: grid; grid-template-columns: 14rem 1fr; align-items: center; height: 5.4rem; border-radius: 1.2rem; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.fields dt { font-size: 2rem; font-weight: 500; color: #66666a; }
-.fields dd { font-size: 2rem; font-weight: 700; white-space: nowrap; }
-.built dd { display: flex; gap: 0.8rem; }
-.built button { display: flex; align-items: center; gap: 0.8rem; height: 4.2rem; padding: 0 1.6rem 0 1.3rem; border-radius: 2.1rem; background: #e6e6e3; font-size: 1.8rem; font-weight: 700; transition: background-color 0.2s, color 0.2s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.built i { width: 1.2rem; height: 1.2rem; border-radius: 0.6rem; transition: background-color 0.2s; }
-.start { position: absolute; left: 81rem; top: 35rem; width: 54.4rem; height: 28.4rem; border-radius: 14.2rem; background: #ffb300; font-size: 8.4rem; line-height: 0.98; font-weight: 800; font-stretch: 125%; letter-spacing: -0.3rem; pointer-events: auto; }
+.landing .line { left: 7.2rem; top: 38.4rem; font-size: 3.2rem; font-weight: 600; letter-spacing: -0.03rem; white-space: nowrap; }
+.facts { left: 7.2rem; top: 48.6rem; display: flex; gap: 3.2rem; }
+.facts dt { font-size: 1.9rem; line-height: 2.8rem; font-weight: 750; white-space: nowrap; }
+.facts dd { font-size: 1.7rem; line-height: 2.6rem; font-weight: 500; color: #5c5c60; white-space: nowrap; }
+.see { left: 7.2rem; top: 67rem; width: 129.6rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; }
+.see button { display: grid; text-align: left; }
+.see img { width: 100%; height: 13.6rem; object-fit: cover; border-radius: 1.4rem; display: block; margin-bottom: 1rem; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.see b { font-size: 2rem; line-height: 2.5rem; font-weight: 750; }
+.see span { font-size: 1.7rem; line-height: 2.3rem; font-weight: 500; color: #5c5c60; }
+.start { position: absolute; left: 81rem; top: 31.6rem; width: 54.4rem; height: 28.4rem; border-radius: 14.2rem; background: #ffb300; font-size: 8.4rem; line-height: 0.98; font-weight: 800; font-stretch: 125%; letter-spacing: -0.3rem; pointer-events: auto; }
 html[data-fluid] .start { background: none; }
 html[data-fluid] .start span { opacity: 0; }
 @media (hover: hover) {
   .letter:hover { color: var(--hue); transform: translate3d(0, -0.8rem, 0) scale(1.04); transition-duration: 0.08s, 0.16s; }
   .chip:hover { background: #ffb300; border-color: #ffb300; color: #111; transform: translate3d(0, -0.2rem, 0); }
   .chip.full:hover { background: #2b50ff; border-color: #2b50ff; color: #fff; }
-  .fields > div:not(.built):hover { transform: translate3d(1rem, 0, 0); }
-  .built button:hover { background: var(--hue); transform: translate3d(0, -0.2rem, 0); }
-  .built button:hover i { background: #111 !important; }
+  .see button:hover img { transform: translate3d(0, -0.6rem, 0); }
+  .see button:hover b { text-decoration: underline; text-decoration-thickness: 0.25rem; text-underline-offset: 0.3rem; }
 }
 
 /* 1. The Fable Club, in */
@@ -124,10 +124,11 @@ html[data-fluid] .start span { opacity: 0; }
 .frame[data-tight] nav a { background: #1b1440; padding: 0 1rem; }
 .frame[data-tight] nav a span { display: none; }
 .rail { position: absolute; right: 1.4rem; top: 50%; transform: translateY(-50%); display: grid; justify-items: end; }
-.rail button { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; height: 3.2rem; padding: 0 0.8rem; }
+.rail button { display: flex; align-items: center; justify-content: flex-end; height: 3.2rem; width: 4rem; padding: 0 0.8rem; }
 .rail button::after { content: ""; width: 1.6rem; height: 0.4rem; border-radius: 0.2rem; background: currentColor; opacity: 0.35; transform-origin: 100% 50%; transition: transform 0.25s, opacity 0.2s, background-color 0.2s; }
 .rail button[aria-current="true"]::after { opacity: 1; transform: scaleX(1.7); background: var(--hue); }
-.rail span { font-size: 1.6rem; background: #111; color: #fff; padding: 0.4rem 1.2rem; border-radius: 1.6rem; opacity: 0; transform: translate3d(0.8rem, 0, 0); transition: opacity 0.18s, transform 0.18s; pointer-events: none; }
+.rail button { position: relative; }
+.rail span { position: absolute; right: calc(100% + 0.6rem); white-space: nowrap; font-size: 1.6rem; background: #111; color: #fff; padding: 0.4rem 1.2rem; border-radius: 1.6rem; opacity: 0; transform: translate3d(0.8rem, 0, 0); transition: opacity 0.18s, transform 0.18s; pointer-events: none; }
 .rail button:focus-visible span { opacity: 1; transform: none; }
 @media (hover: hover) {
   .frame nav a:hover { background: var(--chip-over); }
@@ -171,13 +172,13 @@ html[data-fluid] .start span { opacity: 0; }
 
 /* 7. Quizlike, live */
 .live { color: #0f2219; --accent: #0f2219; }
-.strips i { position: absolute; left: 0; top: 0; width: 1rem; height: 1rem; background: #0f2219; transform-origin: 0 0; will-change: transform; }
+.grow { position: absolute; left: 0; top: 0; will-change: transform, width, height; }
 .live .copy { position: absolute; left: 7.2rem; top: 8.6rem; width: 50rem; display: grid; gap: 2.8rem; }
 .live h2 { font-size: 9rem; }
 .live .card { width: 49rem; padding: 2.4rem 2.8rem 2.6rem; border-radius: 1.8rem; background: #fdfdfc; display: grid; gap: 1.7rem; }
 .live ul { display: grid; gap: 0.9rem; font-size: 1.8rem; line-height: 1.32; font-weight: 600; }
 .host, .phones > div { overflow: clip; background: #fdfdfc; will-change: transform; }
-.host { position: absolute; border-radius: 1.6rem; box-shadow: 0 0 0 0.9rem #0f2219; }
+.host { position: absolute; transform-origin: 0 0; border-radius: 1.6rem; box-shadow: 0 0 0 0.9rem #0f2219; }
 .host video, .phones video { width: 100%; height: 100%; display: block; object-fit: cover; }
 .phones { position: absolute; display: flex; }
 .phones > div { height: 32.8rem; border-radius: 2.4rem; box-shadow: 0 0 0 0.6rem #0f2219; }
@@ -246,27 +247,68 @@ html[data-fluid] .start span { opacity: 0; }
 .last h2 { left: 6.6rem; top: 13.4rem; font-size: 11rem; line-height: 10.6rem; font-stretch: 125%; letter-spacing: -0.36rem; }
 .last h2 span { display: block; white-space: nowrap; }
 .last .line { left: 7.2rem; top: 37.2rem; font-size: 2.3rem; font-weight: 600; white-space: nowrap; }
-.last .fields { top: 44.6rem; }
-.last nav { left: 7.2rem; top: 73rem; display: flex; gap: 1.2rem; }
+.last .facts { top: 45.4rem; display: grid; grid-template-columns: repeat(2, auto); gap: 2.4rem 4.4rem; }
+.last nav { left: 7.2rem; top: 68rem; display: flex; gap: 1.2rem; }
 .chip.big { height: 6.4rem; border-radius: 3.2rem; padding: 0 2.8rem 0 2.2rem; font-size: 2.1rem; }
-.last .address { left: 81rem; width: 54.4rem; top: 67rem; text-align: center; font-size: 2.2rem; font-weight: 700; }
+.last .address { left: 81rem; width: 54.4rem; top: 63.6rem; text-align: center; font-size: 2.2rem; font-weight: 700; }
 .last .over { pointer-events: none; }
-.last .mail { position: absolute; left: 81rem; top: 35rem; width: 54.4rem; height: 28.4rem; border-radius: 14.2rem; pointer-events: auto; }
+.last .mail { position: absolute; left: 81rem; top: 31.6rem; width: 54.4rem; height: 28.4rem; border-radius: 14.2rem; pointer-events: auto; }
 
 /* 5 and 6. The two bars, and wallsong */
 .desk { color: #fff; --accent: #fff; --on-accent: #1b1440; }
 .desk .bars { position: absolute; inset: 0; }
 .say { position: absolute; left: 7rem; top: 62rem; width: 70rem; pointer-events: none; }
 .say h2 { font-size: 7.2rem; white-space: nowrap; }
-.say p { margin-top: 1.4rem; font-size: 2.3rem; font-weight: 600; width: 46rem; }
-.song { position: absolute; left: 7rem; top: 9.2rem; width: 50rem; --on-accent: #8d0b38; }
-.song p { font-size: 4.6rem; line-height: 1.04; font-weight: 800; font-stretch: 112%; letter-spacing: -0.025em; }
-.song ul { margin: 1.2rem 0 1.8rem; font-size: 2rem; font-weight: 600; }
+.say p { margin-top: 1.4rem; font-size: 2.3rem; font-weight: 600; width: 50rem; }
+.told { position: relative; }
+.told p { position: absolute; left: 0; top: 0; opacity: 0; transform: translate3d(0, 1.4rem, 0); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.told p[data-now] { opacity: 1; transform: none; }
+.credit { position: absolute; right: 5.4rem; bottom: 3.4rem; height: 3.6rem; padding: 0 1.5rem; border-radius: 1.8rem; background: #1b1440; display: flex; align-items: center; font-size: 1.6rem; font-weight: 650; text-decoration: none; }
+@media (hover: hover) { .credit:hover { text-decoration: underline; text-underline-offset: 0.3rem; } }
+/* wallsong wears the colours of the wallpaper that is up */
+.walls > div { position: absolute; inset: 0; overflow: clip; }
+.walls img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+.song { position: absolute; inset: 0; pointer-events: none; }
+.song > * { pointer-events: auto; }
+.song .card { position: absolute; left: 7.2rem; top: 9.4rem; width: 61rem; padding: 3.6rem 3.8rem 3.8rem; border-radius: 2.6rem; background: var(--panel); transition: background-color 0.5s, color 0.5s; }
+.song h2 { font-size: 6.2rem; margin-bottom: 2.4rem; }
+.song .proof { max-width: none; }
+.song pre { margin: 2.2rem 0 1.8rem; padding: 1.7rem 2rem; border-radius: 1.4rem; background: var(--in); font: 600 1.55rem/1.7 ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace; transition: background-color 0.5s; }
+.song pre span { opacity: 0.55; }
+.song pre em { font-style: normal; color: var(--accent); }
+.song .ships { font-size: 1.9rem; font-weight: 600; color: var(--soft); margin-bottom: 2.4rem; }
+.paper { position: absolute; border-radius: 1.8rem; background: var(--panel); padding: 0; text-align: left; box-shadow: 0 0 0 0.5rem var(--panel); transition: background-color 0.5s, box-shadow 0.3s; }
+.paper[aria-pressed="true"] { box-shadow: 0 0 0 0.5rem var(--accent); }
+.paper img { display: block; width: 100%; object-fit: cover; border-radius: 1.5rem 1.5rem 0 0; }
+.paper span { display: block; padding: 0.7rem 1.2rem 0.8rem; font-size: 1.5rem; line-height: 1.3; font-weight: 550; }
+.paper b { display: block; font-size: 1.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) { .paper:not([aria-pressed="true"]):hover { box-shadow: 0 0 0 0.5rem var(--soft); } }
+.frame[data-over] :is(.name, nav:first-of-type a) { background: #1c110ed9; color: #fff; border-radius: 1.8rem; }
+.frame[data-over] .name { padding: 0 1.6rem; left: 2.4rem; }
+
+/* Engine Care's own numbers */
+.engine .screen { background: #0a1430; }
+.engines { position: absolute; inset: 0; padding: 2.8rem 3.4rem 0 3.4rem; --model: #ffa50a; --real: #5b8def; }
+.engines i { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 50%; margin-right: 0.9rem; }
+.engines i.guess { background: #d98a00; } .engines i.truth { background: #5b8def; }
+.pick { display: flex; gap: 0.6rem; }
+.pick button { height: 4rem; padding: 0 1.6rem; border-radius: 1rem; font-size: 1.7rem; font-weight: 700; color: #a9b6d8; transition: background-color 0.2s, color 0.2s; }
+.pick button[aria-pressed="true"] { background: #fff; color: #0a1430; }
+@media (hover: hover) { .pick button:not([aria-pressed="true"]):hover { background: #1c2a52; color: #fff; } }
+.says-left { display: grid; grid-template-columns: 27rem 30rem 1fr; margin-top: 2rem; font-size: 1.8rem; font-weight: 600; color: #c4cee8; }
+.says-left b { display: block; font-size: 9.6rem; line-height: 0.98; font-weight: 800; font-stretch: 112%; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: #fff; }
+.says-left p:last-child b { color: #a9b6d8; }
+.chart { position: relative; margin-top: 2.2rem; height: 20.4rem; cursor: ew-resize; touch-action: none; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart path { fill: none; vector-effect: non-scaling-stroke; stroke-width: 2px; stroke-linejoin: round; }
+.chart .rule { stroke: #ffffff1f; stroke-width: 1px; } .chart path.truth { stroke: #5b8def; } .chart path.guess { stroke: #d98a00; stroke-width: 3px; }
+.chart span { position: absolute; right: 0; transform: translateY(-110%); font-size: 1.5rem; color: #a9b6d8; pointer-events: none; }
+.chart u { position: absolute; top: 0; bottom: 0; width: 0.15rem; background: #ffffff66; pointer-events: none; }
+.chart u i { position: absolute; left: 50%; margin: -0.8rem 0 0 -0.8rem; width: 1.6rem; height: 1.6rem; box-shadow: 0 0 0 0.3rem #0a1430; }
+.engines .note { margin-top: 1.6rem; font-size: 1.6rem; font-weight: 500; color: #a9b6d8; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); }
 .desk .bars { --u: calc(min(100vw / 1440, 100vh / 900) * 0.9); }
 
 /* What I do is the headline. The project is the example under it. */
 .proof { font-size: 2.1rem; line-height: 1.42; font-weight: 500; max-width: 43rem; }
 .proof b { display: block; font-size: 3.2rem; line-height: 1.15; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
-.stage .song .proof { font-size: 2.1rem; line-height: 1.42; font-weight: 600; font-stretch: 100%; letter-spacing: 0; margin-top: 1.6rem; }
-.song > p { white-space: nowrap; font-size: 6.4rem; }

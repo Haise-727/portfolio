@@ -6,6 +6,7 @@ import { Links } from "@/ui/buttons";
 import { roll } from "../clips";
 import { T, along, inOut, mix, outQuart, part } from "../timeline";
 import { useScene } from "../world";
+import { Engines } from "./engines";
 
 const [PORT, ENGINE, ORBIT, GAMES] = MORE;
 /** The last card, and the blue button it folds into, in rem: left, top, width, height, corner. */
@@ -13,12 +14,12 @@ const CARD = [75.6, 24.6, 61.2, 54, 2], PILL = [42.2, 29.3, 59.6, 31.4, 15.7];
 
 /** More work, one big picture after another. The drawing behind each one passes at the same pace. */
 export function Work() {
-  const root = useRef<HTMLElement>(null), panels = useRef<(HTMLElement | null)[]>([]), clips = useRef<HTMLVideoElement[]>([]), fold = useRef<HTMLDivElement>(null), last = useRef<HTMLElement>(null);
+  const root = useRef<HTMLElement>(null), panels = useRef<(HTMLElement | null)[]>([]), clips = useRef<HTMLVideoElement[]>([]), fold = useRef<HTMLDivElement>(null), last = useRef<HTMLElement>(null), playing = useRef(false);
 
   useScene(root, T.spin, T.sink + 0.62, ({ p }) => {
-    const at = along(p) * 2, bye = part(p, T.sink - 0.06, T.sink + 0.12), come = outQuart(part(p, T.spin + 0.2, T.work + 0.05));
+    const at = along(p) * 2, bye = part(p, T.sink - 0.06, T.sink + 0.12), come = outQuart(part(p, T.spin + 0.3, T.work + 0.12));
     panels.current.forEach((e, i) => { if (!e) return; const x = i - at, on = Math.abs(x) < 1.02; e.style.visibility = on ? "" : "hidden"; e.inert = Math.abs(x) > 0.4; e.style.transform = `translate3d(${x * 100}vw, ${i ? 0 : (1 - come) * 70}rem, 0)`; if (i === 2) e.style.setProperty("--bye", `${1 - bye}`); });
-    clips.current.forEach((c, i) => roll([c], p > T.spin + 0.2 && Math.abs(i - at) < 0.9));
+    clips.current.forEach((c, i) => roll([c], p > T.spin + 0.2 && Math.abs(i - at) < 0.9)); playing.current = Math.abs(at - 1) < 0.3;
     // the last card folds into the blue button of the next page
     const f = inOut(part(p, T.sink + 0.02, T.sink + 0.42)), s = fold.current!.style, [x, y, w, h, r] = CARD.map((v, i) => mix(v, PILL[i], f)), on = p > T.sink - 0.02 && p < T.sink + 0.44;
     s.visibility = on ? "" : "hidden"; last.current!.style.visibility = p > T.sink - 0.02 ? "hidden" : "";
@@ -50,9 +51,9 @@ export function Work() {
       </article>
       <article ref={(e) => { panels.current[1] = e; }} className="panel engine">
         <div className="box">
-          <h2>I Put Models Online.</h2>
-          <p className="sub">From the training data to a page anyone can open.</p>
-          <div className="screen">{clip("enginecare", 1)}</div>
+          <h2>I See Failures Coming.</h2>
+          <p className="sub">On 93 engines it had never seen, the model misses by 11 flights on average.</p>
+          <div className="screen"><Engines playing={playing} /></div>
           <div className="words">{words(ENGINE)}</div>
         </div>
       </article>

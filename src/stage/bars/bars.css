@@ -79,7 +79,7 @@
 .ab-tab { flex: 1; color: var(--text1); transition: color .2s; padding: calc(var(--u) * 3) !important; }
 .ab-tab span { height: 100%; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 5); border-radius: calc(var(--u) * 17); transition: background-color .2s; }
 .ab-tab[aria-selected="true"] { color: var(--accent); }
-@media (hover: hover) { .ab-tab[aria-selected="false"]:hover span { background: color-mix(in srgb, var(--text) 5%, transparent); } }
+@media (hover: hover) { .ab-tab[aria-selected="false"]:hover { color: var(--text); } .ab-tab[aria-selected="false"]:hover span { background: color-mix(in srgb, var(--text) 9%, transparent); } }
 .ab-tab:focus-visible { outline: none; } .ab-tab:focus-visible span { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ab-pages { position: absolute; left: calc(var(--u) * 14); right: calc(var(--u) * 14); top: calc(var(--u) * 66); bottom: calc(var(--u) * 14); }
 .ab-page { position: absolute; inset: 0; display: grid; gap: calc(var(--u) * 10); }
@@ -106,6 +106,7 @@
 .ab-sprite { justify-content: start; }
 .ab-you { display: flex; align-items: center; gap: calc(var(--u) * 16); padding-left: calc(var(--u) * 14); }
 .ab-av { width: calc(var(--u) * 104); height: calc(var(--u) * 104); border-radius: 50%; background: var(--sec); color: var(--on-sec); display: grid; place-items: center; }
+.ab-av { overflow: clip; position: relative; flex: none; } .ab-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ab-you h3 { font-size: calc(var(--u) * 22); } .ab-you p { font-size: calc(var(--u) * 12); color: var(--sub); display: flex; align-items: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 4); height: calc(var(--u) * 20); }
 .ab-cal { padding: calc(var(--u) * 12); }
 .ab-calh { height: calc(var(--u) * 34); margin: 0 calc(var(--u) * -2); display: flex; align-items: center; gap: calc(var(--u) * 4); } .ab-calh s { flex: 1; }
@@ -234,3 +235,16 @@
 .ab-sm .ab-tw { padding: 0 calc(var(--u) * 20); } .ab-sm .ab-tw b { font-size: calc(var(--u) * 20); } .ab-sm .ab-skips { display: flex; } .ab-sm .ab-src { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .ab *, .ab *::before { transition-duration: .01ms !important; animation: none !important; } }
+
+.ab-tab { cursor: pointer; }
+/* who made the song */
+a.ab-src { text-decoration: none; min-width: 0; } a.ab-src span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } @media (hover: hover) { a.ab-src:hover { color: var(--text); text-decoration: underline; text-underline-offset: .2em; } }
+/* the words of the song */
+.ab-words { position: absolute; left: calc(var(--u) * 28); right: calc(var(--u) * 28); top: calc(var(--u) * 60); bottom: 0; overflow: clip; pointer-events: auto; -webkit-mask: linear-gradient(transparent, #000 12%, #000 62%, transparent); mask: linear-gradient(transparent, #000 12%, #000 62%, transparent); }
+.ab-words > div { padding-top: calc(var(--u) * 116); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.ab-line { display: block; width: 100%; text-align: left; padding: calc(var(--u) * 9) 0 !important; font-size: calc(var(--u) * 33); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; color: var(--sub); opacity: .75; transition: opacity .3s, color .3s; cursor: pointer; }
+.ab-line.past { opacity: .4; }
+.ab-line.on { opacity: 1; color: transparent; background: linear-gradient(90deg, var(--accent) var(--sung, 0%), var(--text1) calc(var(--sung, 0%) + 3%)); -webkit-background-clip: text; background-clip: text; }
+@media (hover: hover) { .ab-line:not(.on):hover { opacity: 1; color: var(--text); } }
+.ab-words[hidden], .ab-rows[hidden], .ab-rail [hidden] { display: none; }
+.ab-line[inert] { visibility: hidden; }

@@ -40,7 +40,7 @@ export function Fluid() {
       for (const name of ["landing", "last"]) { const p = page(name); if (p) { p.style.visibility = "visible"; fluid.texture(name, paint(p, 1440, 900, k)); p.style.visibility = ""; } }
     };
     (async () => {
-      const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready]);
+      const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready, ...[...(page("landing")?.querySelectorAll("img") ?? [])].map((i) => i.decode().catch(() => {}))]);
       if (stop) return;
       fluid.texture("studio", studio); fluid.texture("irr", irr);
       fluid.texture("start", label(["Scroll ↓", "to Start"], "#111111")); fluid.texture("mine", label(["My", "Application"], "#111111")); fluid.texture("email", label(["Email Me"], "#ffffff"));
@@ -61,7 +61,7 @@ export function Fluid() {
     addEventListener("resize", size);
 
     const frame = (f: Frame) => {
-      const { p, dt, mouse } = f, needed = film ? p < T.desk || p > T.dust : p < T.safe + 0.03 || p > T.sink + 0.42;
+      const { p, dt, mouse } = f, needed = film ? p < T.desk || p > T.bars : p < T.safe + 0.03 || p > T.sink + 0.42;
       if (needed !== on || (on && !el.hasAttribute("data-on"))) { on = needed; el.toggleAttribute("data-on", on); last = ""; }
       if (!ready || !on) return;
       const ease = (r: number) => 1 - Math.exp(-dt * r);

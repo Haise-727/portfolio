@@ -27,7 +27,7 @@ const sub = (a: Vec, b: Vec) => a.map((x, i) => x - b[i]);
 const blend = (a: Vec, b: Vec, t: number) => a.map((x, i) => mix(x, b[i], t));
 
 /** The button on the page: where it sits and half its size, in units. */
-export const BUTTON = { pos: [3.62, -0.42], half: [2.72, 1.42] };
+export const BUTTON = { pos: [3.62, -0.08], half: [2.72, 1.42] };
 /** The staff screen: its size, and where my row is on it, in its own pixels. */
 export const SCREEN = { w: 1048, h: 1956, row: 988, rw: 976, rh: 192 };
 /** When each attempt hits the door. */

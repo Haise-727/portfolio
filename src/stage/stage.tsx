@@ -8,6 +8,7 @@ import { Fluid } from "./chapters/fluid";
 import { Landing } from "./chapters/landing";
 import { Club } from "./chapters/club";
 import { Devpit } from "./chapters/devpit";
+import { Walls } from "./chapters/walls";
 import { Ashura } from "./chapters/ashura";
 import { Desk } from "./chapters/desk";
 import { Live } from "./chapters/live";
@@ -46,6 +47,7 @@ export function Stage() {
           <Landing />
           <Club />
           <Devpit />
+          <Walls />
           <Ashura />
           <Desk />
           <Live />

@@ -17,10 +17,10 @@ export function Frame() {
     let was = "";
     return world.director.watch((p) => {
       const el = root.current!; let here = 0; CHAPTERS.forEach((c, i) => { if (p > c.at - 0.9) here = i; });
-      const shown = p > 1.5 && p < T.end - 0.5, light = LIGHT.some(([a, b]) => p >= a && p < b), tight = p > T.desk + 0.1 && p < T.dust + 0.3, now = `${here}${shown}${light}${tight}`;
+      const shown = p > 1.5 && p < T.end - 0.5, light = LIGHT.some(([a, b]) => p >= a && p < b), tight = p > T.desk + 0.1 && p < T.dust, over = p >= T.dust && p < T.bars + 0.3, now = `${here}${shown}${light}${tight}${over}`;
       el.style.setProperty("--far", `${part(p, 0, T.end)}`);
       if (now === was) return; was = now;
-      el.toggleAttribute("data-shown", shown); el.toggleAttribute("data-light", light); el.toggleAttribute("data-tight", tight); el.inert = !shown;
+      el.toggleAttribute("data-shown", shown); el.toggleAttribute("data-light", light); el.toggleAttribute("data-tight", tight); el.toggleAttribute("data-over", over); el.inert = !shown;
       el.querySelector(".here")!.textContent = here > 0 && here < CHAPTERS.length - 1 ? CHAPTERS[here].name : ""; el.style.setProperty("--hue", CHAPTERS[here].colour);
       el.querySelectorAll(".rail button").forEach((b, i) => b.setAttribute("aria-current", i === here ? "true" : "false"));
     });
