@@ -1,4 +1,4 @@
-import { ASKED } from "./board";
+import { ASKED } from "./locker";
 import { T } from "./timeline";
 
 const steps = (from: number, to: number, by: number) => Array.from({ length: Math.round((to - from) / by) + 1 }, (_, i) => +(from + i * by).toFixed(3));

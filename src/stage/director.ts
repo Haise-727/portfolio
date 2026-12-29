@@ -105,7 +105,12 @@ export function createDirector(room: HTMLElement) {
     mouse.x = (e.clientX - innerWidth / 2) / u; mouse.y = (e.clientY - innerHeight / 2) / u;
     nudged = true;
   };
-  const leave = () => { mouse.inside = false; nudged = true; };
+  // a browser also says "left" when it only hides a resting cursor: then nothing on the page may move
+  const leave = () => {
+    const edge = Math.min(mouse.cx, mouse.cy, innerWidth - mouse.cx, innerHeight - mouse.cy);
+    if (edge > 60) return;
+    mouse.inside = false; nudged = true;
+  };
   const stop = () => { glide = null; };
 
   fit();

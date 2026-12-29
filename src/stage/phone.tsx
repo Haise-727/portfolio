@@ -18,7 +18,7 @@ export const TALL = "(max-aspect-ratio: 4/5)";
 type Card = { at: number; title: string; of?: Project; text: string; more?: string[]; picture?: string; clip?: string; dark?: boolean };
 const CARDS: Card[] = [
   { at: 3.1, title: "I Keep Data in Order.", of: CLUB, dark: true, text: "The website and staff system of a student club at VIT Chennai. Every application lands in PostgreSQL as one row that people can sort, answer and never lose." },
-  { at: T.safe + 0.4, title: "Private Stays Private.", text: "People send personal details to The Fable Club. The database itself decides who gets to see them.", more: ["A stranger can send an application, and read none.", "A member can read, but not change a letter.", "An admin can answer. Only an owner can remove.", "Apply twice, or copy the list? Refused."] },
+  { at: T.safe + 1.1, title: "Private Stays Private.", text: "People send personal details to The Fable Club. The database itself decides who gets to see them.", more: ["A stranger can send an application, and read none.", "A member can read, but not change a letter.", "An admin can answer. Only an owner can remove.", "Apply twice, or copy the list? Refused."] },
   { at: 9.4, title: "I Ship on Every Push.", of: QUIZ, text: "Its AWS pipeline is written as code: lint, tests, a cost check, then deploy. If a gate says no, nothing goes out." },
   { at: 10.8, title: "I Can Always Roll Back.", text: "Every version of The Fable Club's site is kept. A bad day is one press away from yesterday.", clip: "club" },
   { at: 14.4, title: "I Keep Machines Under Control.", of: DEVPIT, dark: true, text: "My own app for everything that runs on my computer: repos, containers, AI models, coding agents and disks.", picture: "/stage/devpit-2.webp" },

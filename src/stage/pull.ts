@@ -1,6 +1,6 @@
 import type { Mat, Picture, Vec } from "./fluid";
 import { linear } from "./fluid";
-import { mine } from "./board";
+import { mine } from "./locker";
 import { T, clamp, inCubic, inOut, mix, outCubic, part, soft } from "./timeline";
 
 /** The mouse and clicks, on top of what scrolling does. */
@@ -80,7 +80,7 @@ function pulled(p: number, hand: Hand): Picture {
   };
 }
 
-/** From the landing page to the moment my row is a row of the board. */
+/** From the landing page to the moment my row is the name on my application. */
 export function application(p: number, hand: Hand): Picture {
   const s = pulled(Math.min(p, 2), hand), { row, w, h, rw, rh } = SCREEN;
   s.envRot = -0.45 + p * 0.05;
@@ -115,7 +115,7 @@ export function application(p: number, hand: Hand): Picture {
   s.envRot += flat * 0.06;
   if (p <= T.dive) return s;
 
-  // out of the screen, small and round, and flat again: it becomes the row with my name on the board
+  // out of the screen, small and round, and flat again: it becomes my name on the application in the locker
   const round = inOut(part(p, T.dive + 0.05, T.safe)), aspect = innerWidth / innerHeight, high = Math.max(9, 14.4 / aspect) / 2, row1 = mine(aspect), [x, y] = row1.at, near1 = 1 - 0.3 / 14;
   s.pillP = add(blend(s.pillP, [x * high * near1, y * high * near1, 0.3], round), [0, Math.sin(Math.PI * round) * 0.7, 0]);
   s.pillR = mul(rx(-Math.sin(Math.PI * round) * 0.6), s.pillR);

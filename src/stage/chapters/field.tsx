@@ -19,7 +19,7 @@ export function Field() {
     const field = createField(canvas.current!); if (!field) { world.able.say(false); return; }
     let stop = false, ready = false, shown = false;
     (async () => {
-      const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png")]); if (stop) return;
+      const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready]); if (stop) return;
       field.picture(2, studio); field.picture(3, irr);
       const ms = field.test({ p: 3, time: 0, quality: 0.4, mouse: { x: 0, y: 0, on: 0 }, levels: world.levels, seen: 1 });
       world.able.say(ms < SLOW); if (ms >= SLOW) return; // saved pictures are shown instead
