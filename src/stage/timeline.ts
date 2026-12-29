@@ -40,7 +40,7 @@ export const WALLS_REST = [T.song + 0.38, T.song + 1, T.song + 1.68];
 export const CHAPTERS = [
   { id: "start", name: "Application", at: 0, colour: "#ffb300" },
   { id: "club", name: "Databases", at: 3.7, colour: "#ffb300" },
-  { id: "safe", name: "Security", at: 7.2, colour: "#ff5a36" },
+  { id: "safe", name: "Security", at: 5.15, colour: "#ff5a36" },
   { id: "ship", name: "CI/CD", at: 9.2, colour: "#3a5bdc" },
   { id: "devpit", name: "Machines", at: 14.5, colour: "#22c97f" },
   { id: "ashura", name: "Linux", at: 19.6, colour: "#7d6bff" },
@@ -63,5 +63,6 @@ export const outCubic = (t: number) => 1 - (1 - t) ** 3;
 export const outQuart = (t: number) => 1 - (1 - t) ** 4;
 export const inCubic = (t: number) => t * t * t;
 
-/** The work passes sideways, and rests at each piece: 0 is the first, 1 the last. */
-export const along = (p: number) => (inOut(part(p, T.work + 0.6, T.work + 1.3)) + inOut(part(p, T.work + 1.9, T.work + 2.6))) / 2;
+/** The two changes between the three pieces of work: the blades, and the two halves. */
+export const blades = (p: number) => inOut(part(p, T.work + 0.6, T.work + 1.3));
+export const halves = (p: number) => inOut(part(p, T.work + 1.9, T.work + 2.6));

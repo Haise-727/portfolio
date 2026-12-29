@@ -37,10 +37,10 @@ export function Fluid() {
     const pages = () => {
       const size = `${innerWidth}x${innerHeight}`; if (painted === size) return; painted = size;
       const k = clamp(Math.min(innerWidth / 1440, innerHeight / 900) * Math.min(devicePixelRatio, 2) * 1.25, 1, 2.5);
-      for (const name of ["landing", "last"]) { const p = page(name); if (p) { p.style.visibility = "visible"; fluid.texture(name, paint(p, 1440, 900, k)); p.style.visibility = ""; } }
+      for (const name of ["landing", "last"]) { const p = page(name); if (p) { p.style.visibility = "visible"; fluid.texture(name, paint(p, 1440, 900, k)); fluid.texture(`${name}-rest`, paint(p, 1440, 900, k, "h1, h2")); p.style.visibility = ""; } }
     };
     (async () => {
-      const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready, ...[...(page("landing")?.querySelectorAll("img") ?? [])].map((i) => i.decode().catch(() => {}))]);
+      const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready]);
       if (stop) return;
       fluid.texture("studio", studio); fluid.texture("irr", irr);
       fluid.texture("start", label(["Scroll ↓", "to Start"], "#111111")); fluid.texture("mine", label(["My", "Application"], "#111111")); fluid.texture("email", label(["Email Me"], "#ffffff"));
@@ -70,7 +70,7 @@ export function Fluid() {
       const x = mouse.x / 100, y = -mouse.y / 100, tx = at ? (x - at.pos[0]) / at.half[0] : 0, ty = at ? (y - at.pos[1]) / at.half[1] : 0;
       const near = at && mouse.inside && Math.abs(tx) < 1.4 && Math.abs(ty) < 1.6 ? 1 : 0;
       hand.x += (clamp(tx, -1, 1) - hand.x) * ease(8); hand.y += (clamp(-ty, -1, 1) - hand.y) * ease(8); hand.near += (near - hand.near) * ease(6);
-      hand.px = x; hand.py = y; const over = mouse.inside && (p < 1 || p > T.end - 0.3) ? 1 : 0; hand.dent += (over * 0.1 - hand.dent) * ease(5); hand.hit += dt; if (hand.press > 0) hand.press = Math.max(0, hand.press - dt * 3.5);
+      hand.px = x; hand.py = y; const over = mouse.inside && (p < 1 || p > T.end - 0.3) ? 1 : 0; hand.dent += (over * 0.1 - hand.dent) * ease(5); if (hand.press > 0) hand.press = Math.max(0, hand.press - dt * 3.5);
       if (hand.near < 0.002) hand.near = 0;
       const folds = !film && (p < 1.5 || p > T.end - 1.3); if (folds) hand.time = f.time;
       const shaking = hand.press > 0;

@@ -6,6 +6,7 @@ import { Icon } from "@/ui/icon";
 import { Links } from "@/ui/buttons";
 import { Proof } from "@/ui/proof";
 import { roll } from "../clips";
+import { enter } from "../enter";
 import { T, inOut, mix, outQuart, part } from "../timeline";
 import { useScene } from "../world";
 
@@ -36,6 +37,7 @@ export function Publish() {
     const el = root.current!, r = Math.min(innerWidth / 144, innerHeight / 90), full = [72 - innerWidth / r / 2, 45 - innerHeight / r / 2, innerWidth / r, innerHeight / r, 0];
     const grow = inOut(part(p, T.grow, T.grow + 0.45)), back = inOut(part(p, T.releases - 0.3, T.releases + 0.15)), leave = part(p, T.grow - 0.12, T.grow + 0.08), night = inOut(part(p, T.lights, T.lights + 0.35));
     el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.publish - 0.05 + i * 0.05, T.publish + 0.25 + i * 0.05)); e.style.opacity = `${t * (1 - leave)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; e.inert = t * (1 - leave) < 0.5; });
+    enter(el.querySelector<HTMLElement>("h2")!, "pipe", p, T.publish - 0.1, 0.42, leave);
     [...gates.current!.children].forEach((e, i) => { (e as HTMLElement).style.setProperty("--done", `${part(p, passes(i), passes(i) + 0.1)}`); e.toggleAttribute("data-now", p > passes(i) - 0.55 && p < passes(i)); });
     const box = PUSH.map((b, i) => mix(mix(b, full[i], grow), SITE[i], back)), s = site.current!;
     // the site is drawn at its final size and only clipped and moved, so nothing is laid out again
@@ -50,7 +52,7 @@ export function Publish() {
   return (
     <section ref={root} className="publish chapter" aria-label="Out to the site">
       <div className="box">
-        <h2 data-a>
+        <h2>
           I Ship on
           <br />
           Every Push.

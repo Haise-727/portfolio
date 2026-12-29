@@ -20,37 +20,39 @@ html[data-fluid] .fluid[data-on] { visibility: visible; }
   .button.quiet:hover { background: var(--accent, #111); color: var(--on-accent, #fff); box-shadow: none; }
 }
 
-/* 0. The landing page */
+/* 0. The landing page: the name is printed on the cloth, so the browser only draws the small words */
 .landing { background: linear-gradient(#e6e7e8, #dcdddf); }
 html[data-fluid] .landing { background: none; }
-.landing .over { pointer-events: none; }
-.landing p, .landing dl, .landing h1, .landing nav { position: absolute; }
-.landing .top { left: 7.2rem; top: 5.6rem; font-size: 1.9rem; font-weight: 650; }
-.contacts { right: 4.8rem; top: 4.4rem; display: flex; gap: 1.2rem; }
+html[data-fluid] :is(.landing h1, .last h2) span { opacity: 0; }
+.landing .over, .last .over { pointer-events: none; }
+.landing :is(.top, .line, h1, nav, .does) { position: absolute; }
+.landing .top, .last .top { left: 7.2rem; top: 5.6rem; font-size: 1.9rem; font-weight: 650; }
+.landing .loud { left: 60.6rem; display: flex; align-items: center; gap: 0.8rem; }
+.contacts { right: 7.2rem; top: 4.4rem; display: flex; gap: 1.2rem; }
 .chip { display: flex; align-items: center; gap: 0.8rem; height: 4.8rem; padding: 0 2.1rem 0 1.7rem; border-radius: 2.4rem; border: 0.2rem solid #111; font-size: 1.8rem; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .chip.full { background: #111; color: #f7f7f5; }
-.landing h1 { left: 6.4rem; top: 9.4rem; font-size: 14.2rem; line-height: 12.9rem; font-weight: 800; font-stretch: 125%; letter-spacing: -0.5rem; }
-.word { display: block; white-space: nowrap; }
-.letter { display: inline-block; transition: color 0.7s, transform 0.7s cubic-bezier(0.2, 1.4, 0.3, 1); }
-.landing .line { left: 7.2rem; top: 38.4rem; font-size: 3.2rem; font-weight: 600; letter-spacing: -0.03rem; white-space: nowrap; }
-.facts { left: 7.2rem; top: 48.6rem; display: flex; gap: 3.2rem; }
-.facts dt { font-size: 1.9rem; line-height: 2.8rem; font-weight: 750; white-space: nowrap; }
-.facts dd { font-size: 1.7rem; line-height: 2.6rem; font-weight: 500; color: #5c5c60; white-space: nowrap; }
-.see { left: 7.2rem; top: 67rem; width: 129.6rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; }
-.see button { display: grid; text-align: left; }
-.see img { width: 100%; height: 13.6rem; object-fit: cover; border-radius: 1.4rem; display: block; margin-bottom: 1rem; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.see b { font-size: 2rem; line-height: 2.5rem; font-weight: 750; }
-.see span { font-size: 1.7rem; line-height: 2.3rem; font-weight: 500; color: #5c5c60; }
-.start { position: absolute; left: 81rem; top: 31.6rem; width: 54.4rem; height: 28.4rem; border-radius: 14.2rem; background: #ffb300; font-size: 8.4rem; line-height: 0.98; font-weight: 800; font-stretch: 125%; letter-spacing: -0.3rem; pointer-events: auto; }
+.landing h1 { left: 5.8rem; top: 10.4rem; font-size: 25.4rem; line-height: 22.4rem; font-weight: 800; font-stretch: 125%; letter-spacing: -0.055em; }
+.landing h1 span { display: block; white-space: nowrap; }
+.does { left: 7.2rem; top: 58.4rem; font-size: 5.2rem; line-height: 6.8rem; font-weight: 750; letter-spacing: -0.025em; white-space: nowrap; }
+.does p { display: flex; gap: 0.28em; }
+.does button { position: relative; font: inherit; letter-spacing: inherit; }
+.does i { position: absolute; left: -0.06em; right: -0.06em; bottom: 0.4rem; height: 0.9rem; border-radius: 0.45rem; background: var(--hue); transition: height 0.32s cubic-bezier(0.2, 1.3, 0.3, 1), border-radius 0.3s; }
+.does b { position: relative; font-weight: inherit; transition: color 0.15s; }
+.landing .line { left: 7.4rem; top: 82rem; font-size: 1.9rem; font-weight: 600; white-space: nowrap; }
+.start, .last .mail { position: absolute; left: 81rem; top: 58rem; width: 54.4rem; height: 25.6rem; border-radius: 12.8rem; pointer-events: auto; }
+.start { background: #ffb300; font-size: 8.4rem; line-height: 0.98; font-weight: 800; font-stretch: 125%; letter-spacing: -0.3rem; }
 html[data-fluid] .start { background: none; }
 html[data-fluid] .start span { opacity: 0; }
+.does button:focus-visible i { height: 6.4rem; border-radius: 1.4rem; }
 @media (hover: hover) {
-  .letter:hover { color: var(--hue); transform: translate3d(0, -0.8rem, 0) scale(1.04); transition-duration: 0.08s, 0.16s; }
   .chip:hover { background: #ffb300; border-color: #ffb300; color: #111; transform: translate3d(0, -0.2rem, 0); }
   .chip.full:hover { background: #2b50ff; border-color: #2b50ff; color: #fff; }
-  .see button:hover img { transform: translate3d(0, -0.6rem, 0); }
-  .see button:hover b { text-decoration: underline; text-decoration-thickness: 0.25rem; text-underline-offset: 0.3rem; }
+  .does button:hover i { height: 6.4rem; border-radius: 1.4rem; }
 }
+
+/* A jump to a chapter that is far away */
+.ride { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 20; visibility: hidden; }
+.ride[data-on] { visibility: visible; }
 
 /* 1. The Fable Club, in */
 .received { color: #f4f4f2; --accent: #ffb300; --on-accent: #111; pointer-events: none; }
@@ -64,21 +66,15 @@ html[data-fluid] .start span { opacity: 0; }
 /* 2. Kept safe */
 .safe { color: #fff; }
 .safe h2 { position: absolute; left: 7.2rem; top: 9.6rem; font-size: 9rem; }
-.safe .lead { position: absolute; left: 7.4rem; top: 29rem; width: 54rem; font-size: 2.2rem; font-weight: 600; }
-.tries { position: absolute; left: 7.2rem; top: 37.4rem; width: 59rem; display: grid; gap: 0.8rem; }
-.tries li { display: flex; align-items: center; height: 5rem; border-radius: 1.2rem; background: color-mix(in srgb, #fff calc(var(--jolt, 0) * 60%), #1a0604 ); }
-.tries button { height: 5rem; width: 23.6rem; padding: 0 0 0 1.6rem; border-radius: 1.2rem; text-align: left; font-size: 1.8rem; font-weight: 750; background: #ffb300; color: #1a0604; white-space: nowrap; flex: none; transform: translate3d(calc(var(--jolt, 0) * 1.4rem), 0, 0); transition: background-color 0.2s; }
-.tries li[data-told] button { background: #fff; }
-.tries code { font: 600 1.32rem/1.2 ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace; letter-spacing: -0.03em; padding: 0 1rem 0 1.4rem; color: #ffd9cf; white-space: nowrap; clip-path: inset(0 calc((1 - var(--told, 0)) * 100%) 0 0); }
-.tally { position: absolute; left: 7.2rem; top: 74.6rem; display: flex; gap: 3.6rem; font-size: 1.9rem; font-weight: 700; }
-.tally p + p { padding-left: 3.6rem; border-left: 0.2rem solid #fff8; }
-.tally p { display: grid; }
-.tally b { font-size: 6.8rem; line-height: 0.92; font-weight: 800; font-stretch: 125%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.levels { position: absolute; left: 32rem; top: 75.4rem; display: grid; gap: 1rem; font-size: 1.8rem; font-weight: 600; }
-.levels div { display: flex; background: #1a0604; border-radius: 2.3rem; padding: 0.4rem; }
-.levels button { height: 3.8rem; padding: 0 1.6rem; border-radius: 1.9rem; font-weight: 700; transition: background-color 0.2s; }
-.levels button[aria-pressed="true"] { background: #fff; color: #1a0604; }
-@media (hover: hover) { .tries button:hover { background: #ffd36b !important; } .levels button:hover:not([aria-pressed="true"]) { background: #4a1a10; } }
+.safe .lead { position: absolute; left: 7.4rem; top: 38.4rem; width: 41rem; font-size: 2.1rem; font-weight: 600; }
+.safe .from { position: absolute; left: 7.4rem; top: 80.4rem; font-size: 1.7rem; font-weight: 550; opacity: 0.75; }
+.asking { position: absolute; left: 7.2rem; top: 47.6rem; width: 44rem; }
+.asking li { border-top: 0.2rem solid #ffffff2e; }
+.asking button { width: 100%; height: 4.6rem; text-align: left; font-size: 2.2rem; font-weight: 750; opacity: 0.62; transition: opacity 0.2s, color 0.2s; }
+.asking li[data-now] button { opacity: 1; color: #ffb300; }
+.asking p { display: grid; max-height: 0; overflow: clip; font-size: 1.9rem; font-weight: 550; line-height: 2.6rem; transition: max-height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.asking li[data-now] p { max-height: 6.6rem; padding-bottom: 1.2rem; }
+@media (hover: hover) { .asking button:hover { opacity: 1; } }
 
 /* 3. The Fable Club, out */
 .publish { color: #0d1f4d; --accent: #0d1f4d; }
@@ -188,7 +184,7 @@ html[data-fluid] .start span { opacity: 0; }
 .rush { color: #fbf4ea; --accent: #ffb37a; --on-accent: #14231d; }
 .rush h2 { position: absolute; left: 7.2rem; top: 9.6rem; font-size: 9rem; }
 .rush .about { position: absolute; left: 55.5rem; top: 10.4rem; width: 44rem; display: grid; gap: 2rem; }
-.rush .facts { position: absolute; left: 7.4rem; top: 29rem; width: 50rem; display: grid; gap: 0.6rem; font-size: 1.8rem; font-weight: 600; }
+.rush .facts { grid-template-columns: 1fr; position: absolute; left: 7.4rem; top: 29rem; width: 50rem; display: grid; gap: 0.6rem; font-size: 1.8rem; font-weight: 600; }
 .machine { position: absolute; left: 7.2rem; top: 42rem; width: 114rem; height: 38rem; border-radius: 3.2rem; background: #b5442a; border-bottom: 1.6rem solid #82291a; will-change: transform; }
 .reel { position: absolute; top: 2.4rem; width: 35.6rem; height: 31.6rem; border-radius: 1.8rem; overflow: clip; background: #fffdfa; color: #1e2621; contain: strict; }
 .reel:nth-child(1) { left: 2.2rem; }
@@ -215,7 +211,11 @@ html[data-fluid] .start span { opacity: 0; }
 .panel .sub { position: absolute; left: 7.4rem; top: 17rem; font-size: 2.2rem; font-weight: 600; white-space: nowrap; }
 .engine, .pair { color: #fff; }
 .pair h2 { font-size: 6rem; top: 9rem; opacity: var(--bye, 1); }
+.port, .engine { transform-origin: 71% 56%; }
 .panel { position: absolute; inset: 0; will-change: transform; }
+.pair > .box { will-change: transform; }
+.pair .fall { transform: translate3d(0, calc(var(--off, 0vh) * -1), 0); }
+.pair .rise { transform: translate3d(0, var(--off, 0vh), 0); }
 .panel .screen { position: absolute; top: 24.6rem; width: 86.4rem; height: 54rem; border-radius: 1.6rem; overflow: clip; background: #0b0d10; }
 .panel video { width: 100%; height: 100%; display: block; object-fit: cover; }
 .panel .words { position: absolute; top: 24.6rem; width: 41.6rem; height: 54rem; border-radius: 1.6rem; padding: 3.2rem 3rem 0; font-size: 3.1rem; font-weight: 650; line-height: 1.22; letter-spacing: -0.01em; }
@@ -243,16 +243,14 @@ html[data-fluid] .start span { opacity: 0; }
 
 /* 9. The last page */
 .last p, .last dl, .last h2, .last nav { position: absolute; }
-.last .top { left: 7.2rem; top: 5.6rem; font-size: 1.9rem; font-weight: 650; }
-.last h2 { left: 6.6rem; top: 13.4rem; font-size: 11rem; line-height: 10.6rem; font-stretch: 125%; letter-spacing: -0.36rem; }
+.last h2 { left: 5.8rem; top: 10.4rem; font-size: 23.2rem; line-height: 21.6rem; font-stretch: 125%; letter-spacing: -0.055em; }
 .last h2 span { display: block; white-space: nowrap; }
-.last .line { left: 7.2rem; top: 37.2rem; font-size: 2.3rem; font-weight: 600; white-space: nowrap; }
-.last .facts { top: 45.4rem; display: grid; grid-template-columns: repeat(2, auto); gap: 2.4rem 4.4rem; }
-.last nav { left: 7.2rem; top: 68rem; display: flex; gap: 1.2rem; }
-.chip.big { height: 6.4rem; border-radius: 3.2rem; padding: 0 2.8rem 0 2.2rem; font-size: 2.1rem; }
-.last .address { left: 81rem; width: 54.4rem; top: 63.6rem; text-align: center; font-size: 2.2rem; font-weight: 700; }
-.last .over { pointer-events: none; }
-.last .mail { position: absolute; left: 81rem; top: 31.6rem; width: 54.4rem; height: 28.4rem; border-radius: 14.2rem; pointer-events: auto; }
+.last .line { left: 7.4rem; top: 56.4rem; font-size: 2.1rem; font-weight: 600; white-space: nowrap; }
+.facts { left: 7.4rem; top: 61.6rem; display: grid; grid-template-columns: repeat(2, auto); gap: 1.4rem 3.2rem; }
+.facts dt { font-size: 1.7rem; line-height: 2.4rem; font-weight: 750; white-space: nowrap; }
+.facts dd { font-size: 1.6rem; line-height: 2.3rem; font-weight: 500; color: #5c5c60; white-space: nowrap; }
+.last nav { left: 7.2rem; top: 80rem; display: flex; gap: 1rem; }
+.last .address { left: 81rem; width: 54.4rem; top: 86rem; text-align: center; font-size: 2rem; line-height: 2.6rem; font-weight: 700; }
 
 /* 5 and 6. The two bars, and wallsong */
 .desk { color: #fff; --accent: #fff; --on-accent: #1b1440; }
@@ -285,6 +283,15 @@ html[data-fluid] .start span { opacity: 0; }
 @media (hover: hover) { .paper:not([aria-pressed="true"]):hover { box-shadow: 0 0 0 0.5rem var(--soft); } }
 .frame[data-over] :is(.name, nav:first-of-type a) { background: #1c110ed9; color: #fff; border-radius: 1.8rem; }
 .frame[data-over] .name { padding: 0 1.6rem; left: 2.4rem; }
+
+/* Sound */
+.loudly { display: flex; align-items: flex-end; }
+.loudly span { display: inline-block; transform-origin: 50% 82%; white-space: pre; will-change: transform; }
+.desk .top { pointer-events: none; z-index: 5; }
+.sound { pointer-events: auto; left: 0; top: 0; position: absolute; z-index: 3; display: flex; align-items: center; gap: 1rem; height: 5.4rem; padding: 0 2.4rem 0 1.9rem; border-radius: 2.7rem; font-size: 1.9rem; font-weight: 750; background: #ffb300; color: #111; white-space: nowrap; transition: background-color 0.2s; }
+.sound > span { white-space: pre; }
+.sound[data-short] .any { display: none; }
+@media (hover: hover) { .sound:hover { background: #ffd36b; } }
 
 /* Engine Care's own numbers */
 .engine .screen { background: #0a1430; }

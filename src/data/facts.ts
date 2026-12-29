@@ -18,11 +18,7 @@ export const FIELDS: [string, string][] = [
 ];
 
 /** The same, short, for the first screen. */
-export const FACTS: [string, string][] = [
-  ["VIT Chennai", "Computer science, 2028"],
-  ["Geo Pacific Solutions", "Internship"],
-  ["Remote, or Happy to Move", "Databases, Linux, DevOps"],
-];
+export const INTERNED = "Computer science at VIT Chennai until 2028. Interned at Geo Pacific Solutions.";
 
 /** The artist of the wallpaper that Ashura draws. */
 export const ART = { by: "MoeHikaru", href: "https://twitter.com/MoeHikaru1/status/2011294860251451687" };

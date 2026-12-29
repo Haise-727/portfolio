@@ -6,6 +6,7 @@ import { WALLS } from "@/data/songs";
 import { Links } from "@/ui/buttons";
 import { Proof } from "@/ui/proof";
 import { roll, together } from "../clips";
+import { enter } from "../enter";
 import { T, inCubic, inOut, mix, outCubic, outQuart, part } from "../timeline";
 import { useScene } from "../world";
 
@@ -25,6 +26,7 @@ export function Live() {
     if (p < T.lead + 0.05) { g.opacity = `${part(p, T.bars - 0.06, T.bars + 0.04)}`; g.transform = `translate3d(${x}rem, ${y - Math.sin(Math.PI * t) * 5}rem, 0)`; g.width = `${w}rem`; g.height = `${h}rem`; g.borderRadius = `${mix(2, 1.6, t)}rem`; g.backgroundColor = `color-mix(in srgb, #0f2219 ${t * 100}%, ${WALLS[2].palette.surface_container})`; }
     const bow = Math.sin(Math.PI * t) * 5; host.current!.style.opacity = `${part(t, 0.3, 0.7)}`; host.current!.style.transform = `translate3d(${x - HOST[0]}rem, ${y - bow - HOST[1] - inCubic(away) * 64}rem, 0) scale(${w / HOST[2]}, ${h / HOST[3]})`;
     [...phones.current!.children].forEach((e, i) => { const t = outCubic(part(p, T.lead - 0.02 + i * 0.05, T.lead + 0.34 + i * 0.05)), out = inCubic(part(p, T.lever - 0.12 + i * 0.03, T.lever + 0.2 + i * 0.03)); (e as HTMLElement).style.transform = `translate3d(0, ${(1 - t + out) * 44}rem, 0) rotate(${(1 - t) * (i % 2 ? 7 : -7)}deg)`; });
+    enter(el.querySelector<HTMLElement>("h2")!, "pop", p, T.lead - 0.08, 0.42, part(p, T.lever - 0.14, T.lever + 0.04));
     el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.lead - 0.05 + i * 0.05, T.lead + 0.28 + i * 0.05)), out = part(p, T.lever - 0.14, T.lever + 0.04); e.style.opacity = `${t * (1 - out)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; e.inert = t * (1 - out) < 0.5; });
     roll(clips.current, up && p < T.lever + 0.3, 3.2); if (up) together(clips.current);
   });
@@ -35,7 +37,7 @@ export function Live() {
       <div className="box">
         <div ref={grow} className="grow" aria-hidden />
         <div className="copy">
-          <h2 data-a>
+          <h2>
             I Build for
             <br />
             Everyone

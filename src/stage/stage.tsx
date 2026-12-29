@@ -16,6 +16,7 @@ import { Rush } from "./chapters/rush";
 import { Work } from "./chapters/work";
 import { Last } from "./chapters/last";
 import { Frame } from "./chapters/frame";
+import { Ride } from "./chapters/ride";
 import { TALL } from "./phone";
 import "./stage.css";
 
@@ -28,9 +29,9 @@ export function Stage() {
     if (matchMedia(TALL).matches) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.createElement("canvas").getContext("webgl2")) return;
     const director = createDirector(room.current!);
-    const hand: World["hand"] = { x: 0, y: 0, near: 0, px: 0, py: 0, dent: 0, picked: false, press: 0, hit: 9, time: 0 };
+    const hand: World["hand"] = { x: 0, y: 0, near: 0, px: 0, py: 0, dent: 0, picked: false, press: 0, time: 0 };
     let say: (yes: boolean) => void = () => {}; const said = new Promise<boolean>((r) => { say = r; });
-    const w: World = { able: { said, say }, director, hand, levels: new Float32Array(48), pick: () => { hand.picked = !hand.picked; hand.press = 1; }, knock: () => { hand.hit = 0; } };
+    const w: World = { able: { said, say }, director, hand, levels: new Float32Array(48), pick: () => { hand.picked = !hand.picked; hand.press = 1; } };
     setWorld(w);
     document.documentElement.dataset.stage = "on";
     Object.assign(window, { stage: director });
@@ -56,6 +57,7 @@ export function Stage() {
           <Last />
         </div>
         <Frame />
+        <Ride />
       </WorldContext>
     </div>
   );

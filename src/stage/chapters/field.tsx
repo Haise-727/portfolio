@@ -21,7 +21,7 @@ export function Field() {
     (async () => {
       const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png")]); if (stop) return;
       field.picture(2, studio); field.picture(3, irr);
-      const ms = field.test({ p: 3, time: 0, quality: 0.4, mouse: { x: 0, y: 0, on: 0 }, hit: 9, levels: world.levels, seen: 1 });
+      const ms = field.test({ p: 3, time: 0, quality: 0.4, mouse: { x: 0, y: 0, on: 0 }, levels: world.levels, seen: 1 });
       world.able.say(ms < SLOW); if (ms >= SLOW) return; // saved pictures are shown instead
       ready = true; field.prepare();
     })();
@@ -29,7 +29,7 @@ export function Field() {
       const need = ready && !document.documentElement.dataset.slow && p > 0.11 && p < T.end - 0.12 && !COVERED.some(([a, b]) => p > a && p < b);
       if (need !== shown) { shown = need; canvas.current!.toggleAttribute("data-on", need); }
       if (!need) return;
-      field.draw({ p, time, quality: level < 0.5 ? level : 0.5 + level / 2, mouse: { x: (mouse.cx / innerWidth) * 2 - 1, y: (mouse.cy / innerHeight) * 2 - 1, on: mouse.inside ? 1 : 0 }, hit: world.hand.hit, levels: world.levels, seen: part(p, 0.1, 0.12) ? 1 : 0 });
+      field.draw({ p, time, quality: level < 0.5 ? level : 0.5 + level / 2, mouse: { x: (mouse.cx / innerWidth) * 2 - 1, y: (mouse.cy / innerHeight) * 2 - 1, on: mouse.inside ? 1 : 0 }, levels: world.levels, seen: part(p, 0.1, 0.12) ? 1 : 0 });
     } });
     return () => { stop = true; off(); };
   }, [world]);

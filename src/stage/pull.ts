@@ -1,6 +1,6 @@
 import type { Mat, Picture, Vec } from "./fluid";
 import { linear } from "./fluid";
-import { hub } from "./field";
+import { mine } from "./board";
 import { T, clamp, inCubic, inOut, mix, outCubic, part, soft } from "./timeline";
 
 /** The mouse and clicks, on top of what scrolling does. */
@@ -11,8 +11,6 @@ export type Hand = {
   px: number; py: number; dent: number;
   /** My row was moved to its next step. */
   picked: boolean; press: number;
-  /** Seconds since an attempt hit the door. */
-  hit: number;
   /** Seconds, for the folds of the page. */
   time: number;
 };
@@ -27,12 +25,9 @@ const sub = (a: Vec, b: Vec) => a.map((x, i) => x - b[i]);
 const blend = (a: Vec, b: Vec, t: number) => a.map((x, i) => mix(x, b[i], t));
 
 /** The button on the page: where it sits and half its size, in units. */
-export const BUTTON = { pos: [3.62, -0.08], half: [2.72, 1.42] };
+export const BUTTON = { pos: [3.62, -2.58], half: [2.72, 1.28] };
 /** The staff screen: its size, and where my row is on it, in its own pixels. */
 export const SCREEN = { w: 1048, h: 1956, row: 988, rw: 976, rh: 192 };
-/** When each attempt hits the door. */
-export const ATTEMPTS = 6;
-export const hitAt = (i: number) => T.safe + 0.62 + i * 0.34;
 
 const LIGHT = [linear("#E6E7E8"), linear("#C2C4C7")], NIGHT = [linear("#2A2A2C"), linear("#141415")], PAPER = "#FAF9F5";
 const YELLOW = "#FFB300", BLUE = "#2B50FF";
@@ -80,12 +75,12 @@ function pulled(p: number, hand: Hand): Picture {
     dent: [hand.px, hand.py, hand.dent * (1 - part(p, 0.1, 0.4)), 0.5], lab: [...size, ...size],
     k1: mix(0.1, 1.05, part(p, 0.15, 0.7)) * (1 - part(p, 1.42, 1.7) * 0.7), k2: mix(0.42, 0.78, part(p, 0.2, 0.7)) * (1 - part(p, 1.4, 1.7) * 0.8),
     roll: soft(part(p, 1.62, 1.94)), envRot: -0.45 + p * 0.05, shade: mix(0.55, 0.8, pull), pillFlat: 0, dome: mix(0.1, 0.26, lift), focus: 0, scrFade: 0, flatBack: 0,
-    pageInk: p > 0.1 ? 1 : 0, clear: p > 0.11 ? 1 : 0, scrClear: 0, wave: [0.78 * (1 - part(p, 0.5, 1.5)), hand.time], page: "#F7F7F5", pill: YELLOW, ink: "#111111", inkPill: "#111111", back: LIGHT[0], back2: LIGHT[1], paper: PAPER,
-    labels: ["start", "mine"], pageTex: "landing", scrTex: "list1",
+    pageInk: 1, clear: p > 0.11 ? 1 : 0, scrClear: 0, wave: [0.78 * (1 - part(p, 0.5, 1.5)), hand.time], page: "#F7F7F5", pill: YELLOW, ink: "#111111", inkPill: "#111111", back: LIGHT[0], back2: LIGHT[1], paper: PAPER,
+    labels: ["start", "mine"], pageTex: p > 0.1 ? "landing" : "landing-rest", scrTex: "list1",
   };
 }
 
-/** From the landing page to the moment the pill sits in the vault door. */
+/** From the landing page to the moment my row is a row of the board. */
 export function application(p: number, hand: Hand): Picture {
   const s = pulled(Math.min(p, 2), hand), { row, w, h, rw, rh } = SCREEN;
   s.envRot = -0.45 + p * 0.05;
@@ -120,11 +115,11 @@ export function application(p: number, hand: Hand): Picture {
   s.envRot += flat * 0.06;
   if (p <= T.dive) return s;
 
-  // out of the screen, small and round, into the middle of the vault door that then locks around it
-  const round = inOut(part(p, T.dive + 0.05, T.safe)), aspect = innerWidth / innerHeight, high = Math.max(9, 14.4 / aspect) / 2, [x, y] = hub(aspect), r = high * 0.1;
-  s.pillP = add(blend(s.pillP, [x * high, y * high, 0.3], round), [0, Math.sin(Math.PI * round) * 0.7, 0]);
+  // out of the screen, small and round, and flat again: it becomes the row with my name on the board
+  const round = inOut(part(p, T.dive + 0.05, T.safe)), aspect = innerWidth / innerHeight, high = Math.max(9, 14.4 / aspect) / 2, row1 = mine(aspect), [x, y] = row1.at, near1 = 1 - 0.3 / 14;
+  s.pillP = add(blend(s.pillP, [x * high * near1, y * high * near1, 0.3], round), [0, Math.sin(Math.PI * round) * 0.7, 0]);
   s.pillR = mul(rx(-Math.sin(Math.PI * round) * 0.6), s.pillR);
-  s.pillB = blend(s.pillB, [r, r, 0.3, 0.26], round); s.pillFlat = 0.9 * (1 - round); s.dome = mix(0.05, 0.2, round);
+  s.pillB = blend(s.pillB, [row1.half[0] * high, row1.half[1] * high, 0.06, 0.05], round); s.pillFlat = 0.9; s.dome = 0.05;
   s.labels = [s.labels[1], "none"]; s.roll = soft(part(p, T.dive + 0.12, T.safe - 0.2)); s.lab = [s.lab[2], s.lab[3], 1, 1];
   return s;
 }
@@ -132,7 +127,7 @@ export function application(p: number, hand: Hand): Picture {
 /** The last page: the same pull, played towards the page, with a blue pill. */
 export function ending(p: number, hand: Hand): Picture {
   const t = part(p, T.sink + 0.42, T.end - 0.05), s = pulled(mix(1.9, 0, t < 1 ? t : 1), hand);
-  s.pill = BLUE; s.inkPill = "#FFFFFF"; s.labels = ["email", "email"]; s.roll = 0; s.pageTex = "last"; s.pageInk = t < 0.94 ? 1 : 0; s.clear = t < 0.95 ? 1 : 0;
+  s.pill = BLUE; s.inkPill = "#FFFFFF"; s.labels = ["email", "email"]; s.roll = 0; s.pageTex = t < 0.94 ? "last" : "last-rest"; s.clear = t < 0.95 ? 1 : 0;
   s.envRot = -0.45 + t * 0.06; s.rip = [0, 0, 0, 0];
   return s;
 }

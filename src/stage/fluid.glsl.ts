@@ -48,8 +48,8 @@ float sdSlab(vec3 p){
   if(abs(dent.z)>.0005){vec2 e=p.xy-dent.xy;z+=dent.z*exp(-dot(e,e)/dent.w);}
   if(wave.x>.0005){                      // slow folds over the whole sheet: gentle under the words, none under the button, the links and the address
     vec2 e=p.xy; float t=wave.y*.22;
-    float words=smoothstep(2.6,-.8,e.x), pill=smoothstep(2.1,.2,length(max(abs(e-vec2(3.62,-.42))-vec2(1.3,.2),0.))-1.2);
-    vec2 b=inkPill.x>.5?abs(e-vec2(3.6,-2.42))-vec2(2.1,.1):abs(e-vec2(5.05,3.83))-vec2(1.75,.1); float flat1=smoothstep(1.,.1,length(max(b,0.)));
+    float words=max(smoothstep(2.6,-.8,e.x),.8*smoothstep(-1.4,.0,e.y)), pill=smoothstep(2.1,.2,length(max(abs(e-vec2(3.62,-2.58))-vec2(1.3,.2),0.))-1.2);
+    vec2 b=inkPill.x>.5?abs(e-vec2(3.6,-4.22))-vec2(2.1,.1):abs(e-vec2(5.05,3.83))-vec2(1.75,.1); float flat1=smoothstep(1.,.1,length(max(b,0.)));
     vec2 q=e*.62+.55*vec2(sin(e.y*.9+t*2.),cos(e.x*.7-t*1.6)); q+=.28*vec2(sin(q.y*2.3-t*2.2),cos(q.x*1.9+t));
     float f=sin(q.x*1.5+q.y*2.2)*.6+.3*sin(q.x*3.1-q.y*1.4+t*3.);
     z+=wave.x*(f-.2)*(1.-.62*words)*(1.-pill)*(1.-.9*flat1); }

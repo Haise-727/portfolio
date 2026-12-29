@@ -5,7 +5,7 @@ type Bars = { track(t: Record<string, unknown>): void; on(name: string, fn: (v: 
 /** Connects the songs to the bars. Nothing sounds, and nothing is loaded, before play is pressed. `route` may take over a change of song, by scrolling to its wallpaper, and `stay` says when a song that ends begins again. */
 export function playTunes(bars: Bars, changed: () => void, route: (n: number) => boolean, stay: () => boolean) {
   const bins = new Uint8Array(1024), sound = new Audio(); sound.preload = "none";
-  let at = 0, ctx: AudioContext | null = null, gain: GainNode, an: AnalyserNode, volume = 0.35, repeat = "none", pos = 0, on = false, loaded = -1, touched = false;
+  let at = 0, ctx: AudioContext | null = null, gain: GainNode, an: AnalyserNode, volume = 0.35, repeat = "none", pos = 0, on = false, loaded = -1, touched = false, off = false, refused = false;
   const where = () => (loaded === at && sound.readyState > 0 ? sound.currentTime : pos);
   /** Up and down in a quarter of a second, so no song starts or stops with a click. */
   const fade = (to: number, long = 0.25) => { if (!ctx) return; gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(to, ctx.currentTime, long / 3); };
@@ -14,7 +14,7 @@ export function playTunes(bars: Bars, changed: () => void, route: (n: number) =>
     ctx.resume(); touched = true;
     if (loaded !== at) { sound.src = SONGS[at].file; loaded = at; }
     if (Math.abs(sound.currentTime - from) > 0.3) sound.currentTime = from;
-    sound.play().catch(() => { if (on && sound.paused) { on = false; bars.track({ playing: false }); } }); fade(volume, 0.6); changed();
+    sound.play().catch((e: Error) => { if (e.name === "NotAllowedError") refused = true; if (on && sound.paused) { on = false; bars.track({ playing: false }); } }); fade(volume, 0.6); changed();
   };
   const halt = () => { pos = where(); fade(0); const n = at; setTimeout(() => { if (!on && n === at) sound.pause(); }, 260); };
   const pick = (n: number) => { const t = SONGS[(n + SONGS.length) % SONGS.length]; return { title: t.title, artist: t.artist, cover: t.cover }; };
@@ -25,8 +25,8 @@ export function playTunes(bars: Bars, changed: () => void, route: (n: number) =>
   };
   const go = (n: number) => { n = (n + SONGS.length) % SONGS.length; if (n !== at && route(n)) return; show(n); if (on) start(0); };
   const hear = (name: string, fn: (v: never) => void) => bars.on(name, fn);
-  hear("play", () => { on = true; start(pos); });
-  hear("pause", () => { on = false; halt(); });
+  hear("play", () => { on = true; off = false; start(pos); });
+  hear("pause", () => { on = false; off = true; halt(); });
   hear("next", () => go(at + 1));
   hear("prev", () => go(at - 1));
   hear("pick", (n: number) => { on = true; bars.track({ playing: true }); go(n); });
@@ -35,9 +35,21 @@ export function playTunes(bars: Bars, changed: () => void, route: (n: number) =>
   hear("volume", (v: number) => { volume = v; if (on) fade(v, 0.08); });
   hear("repeat", (r: string) => { repeat = r; });
   sound.onended = () => { if (!on) return; if (repeat === "one" || stay()) start(0); else go(at + 1); };
+  // paused from outside, with a media key or by the computer: say so, and leave it off
+  sound.onpause = () => { if (!on || sound.ended || loaded !== at) return; on = false; off = true; pos = sound.currentTime; bars.track({ playing: false, position: pos }); changed(); };
   show(0);
   return {
     playing: () => on,
+    /** The visitor turned it off, so it stays off. */
+    off: () => off,
+    /** Start without a press on play. The browser only lets that sound once the visitor has clicked or typed somewhere. */
+    auto() { if (on || off || refused) return; on = true; if (at === 0 && pos < 16) pos = 16; bars.track({ playing: true, position: pos }); start(pos); },
+    /** The browser said no. After a click it may say yes. */
+    refused: () => refused,
+    clicked() { refused = false; },
+    /** Fetch the song before it is needed. */
+    warm() { if (loaded === at) return; sound.preload = "auto"; sound.src = SONGS[at].file; loaded = at; },
+    toggle() { on = !on; off = !on; bars.track({ playing: on, position: pos }); if (on) start(pos); else halt(); changed(); },
     /** The song of the wallpaper on screen. It plays on if music was playing. */
     select(n: number) { if (n === at) return; show(n); if (on) start(0); },
     /** Before anyone has pressed play, scrolling reads through the words. */

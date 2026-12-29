@@ -8,7 +8,7 @@ import { Proof } from "@/ui/proof";
 import { createField } from "./field";
 import { loadImage } from "./fluid";
 import { roll } from "./clips";
-import { clamp, mix, soft } from "./timeline";
+import { T, clamp, mix, soft } from "./timeline";
 import "./phone.css";
 
 /** A window taller than wide gets its own page: the same world, with cards that scroll over it. */
@@ -18,7 +18,7 @@ export const TALL = "(max-aspect-ratio: 4/5)";
 type Card = { at: number; title: string; of?: Project; text: string; more?: string[]; picture?: string; clip?: string; dark?: boolean };
 const CARDS: Card[] = [
   { at: 3.1, title: "I Keep Data in Order.", of: CLUB, dark: true, text: "The website and staff system of a student club at VIT Chennai. Every application lands in PostgreSQL as one row that people can sort, answer and never lose." },
-  { at: 6.4, title: "I Close Every Door.", text: "The Fable Club's rules live inside the database, so no page can skip one.", more: ["Send it twice? The database turns the copy away.", "Read the whole list? The public key cannot.", "Make yourself an admin? Nobody can change their own level."] },
+  { at: T.safe + 0.4, title: "Private Stays Private.", text: "People send personal details to The Fable Club. The database itself decides who gets to see them.", more: ["A stranger can send an application, and read none.", "A member can read, but not change a letter.", "An admin can answer. Only an owner can remove.", "Apply twice, or copy the list? Refused."] },
   { at: 9.4, title: "I Ship on Every Push.", of: QUIZ, text: "Its AWS pipeline is written as code: lint, tests, a cost check, then deploy. If a gate says no, nothing goes out." },
   { at: 10.8, title: "I Can Always Roll Back.", text: "Every version of The Fable Club's site is kept. A bad day is one press away from yesterday.", clip: "club" },
   { at: 14.4, title: "I Keep Machines Under Control.", of: DEVPIT, dark: true, text: "My own app for everything that runs on my computer: repos, containers, AI models, coding agents and disks.", picture: "/stage/devpit-2.webp" },
@@ -45,12 +45,12 @@ export function Phone() {
       const y = scrollY + innerHeight / 2; let i = places.findIndex((s) => s[0] > y); if (i < 0) i = places.length - 1; i = Math.max(1, i);
       const [a, b] = [places[i - 1], places[i]], goal = mix(a[1], b[1], soft(clamp((y - a[0]) / (b[0] - a[0])))); p += (goal - p) * (1 - Math.exp(-ms * 0.009));
       slow = ms > 24 ? slow + 1 : Math.max(0, slow - 0.2); if (slow > 12 && quality > 0.35) { quality -= 0.1; slow = 0; }
-      field.draw({ p, time: now / 1000, quality, mouse: finger, hit: 9, levels, seen: 1, tall: true });
+      field.draw({ p, time: now / 1000, quality, mouse: finger, levels, seen: 1, tall: true });
     };
     (async () => {
       if (!field) return; const [studio, irr] = await Promise.all([loadImage("/stage/studio.png"), loadImage("/stage/irr.png"), document.fonts.ready]); if (stop) return;
       field.picture(2, studio); field.picture(3, irr); field.prepare(); measure();
-      if (field.test({ p: 3, time: 0, quality: 0.4, mouse: finger, hit: 9, levels, seen: 1, tall: true }) > 60) return;
+      if (field.test({ p: 3, time: 0, quality: 0.4, mouse: finger, levels, seen: 1, tall: true }) > 60) return;
       canvas.current!.dataset.on = ""; raf = requestAnimationFrame(tick);
     })();
     const touch = (e: PointerEvent) => { finger.x = (e.clientX / innerWidth) * 2 - 1; finger.y = (e.clientY / innerHeight) * 2 - 1; finger.on = 1; }, up = () => { finger.on = 0; };

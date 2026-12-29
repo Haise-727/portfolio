@@ -2,7 +2,7 @@
 const HEAD = /* glsl */ `#version 300 es
 precision highp float;
 out vec4 o;
-uniform vec2 res, mouse; uniform float time, u, v, hit, seen, calmer; uniform vec4 reveal; uniform float levels[48]; uniform sampler2D env, irr;
+uniform vec2 res, mouse; uniform float time, u, v, seen, calmer; uniform vec4 reveal; uniform float levels[48]; uniform sampler2D env, irr;
 #define A (res.x/res.y)
 float h1(vec2 q){vec3 a=fract(vec3(q.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 float n2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -15,59 +15,56 @@ float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)
 void show(vec2 uv,vec3 c){
   c=c/(1.+max(c-.85,0.)*.7); c=sqrt(clamp(c,0.,1.)); c+=(h1(gl_FragCoord.xy+fract(time)*61.)-.5)*.014;
   float a=1.;
-  if(reveal.x>.5&&reveal.x<1.5){float d=length(uv-reveal.zw),R=reveal.y*reveal.y*(A+1.6);a=smoothstep(R,R-.012,d);}
-  else if(reveal.x>1.5&&reveal.x<2.5){float e=mix(-1.25,1.3,reveal.y)+.10*sin(uv.x*3.+time*.8)*sin(3.14*reveal.y)+.05*sin(uv.x*7.-time)*sin(3.14*reveal.y);a=smoothstep(e+.006,e,uv.y);}
-  else if(reveal.x>2.5){a=reveal.y;}
+  int how=int(reveal.x+.5); float R=reveal.y;
+  if(how==1){float d=length(uv-reveal.zw),r=R*R*(A+1.6);a=smoothstep(r,r-.012,d);}
+  else if(how==2){float e=mix(-1.25,1.3,R)+.10*sin(uv.x*3.+time*.8)*sin(3.14*R)+.05*sin(uv.x*7.-time)*sin(3.14*R);a=smoothstep(e+.006,e,uv.y);}
+  else if(how==3){                                     // flaps: every cell of the board turns over, and the next scene is on its back
+    float hh=max(45.,72./A); vec2 g=(uv*vec2(1.,-1.)*hh+vec2(72.,45.))/vec2(3.,5.),id=floor(g); float y=1.-fract(g.y);
+    float q=clamp((R*1.75-(id.x+20.)/90.-h1(id)*.22)/.45,0.,1.),k=abs(cos(q*3.14159));
+    a=q<.5?step(.5+.5*k,y):max(step(.5,y),step(.5-.5*k,y)); if(q>.02&&q<.98) c*=mix(.35,1.,q);}
+  else if(how==4){                                     // drawers: tall racks slide in, one from above, the next from below
+    float w=.21,k=floor(uv.x/w),q=clamp(R*1.9-abs(uv.x)/A*.55-h1(vec2(k,3.))*.35,0.,1.); q=q*q*(3.-2.*q); float up=mod(k,2.)*2.-1.,e=mix(1.03,-1.03,q);
+    a=step(e,uv.y*up); float x=fract(uv.x/w); if(q<1.){c*=mix(.25,1.,smoothstep(0.,.05,min(x,1.-x))); c+=vec3(.05,.9,.45)*smoothstep(.022,.0,abs(uv.y*up-e))*a;}}
+  else if(how==5){                                     // dots: they swell until they touch
+    vec2 g=uv*mat2(.866,.5,-.5,.866)*6.5,id=floor(g),f=fract(g)-.5; float q=clamp(R*2.-length(uv-reveal.zw)*.42,0.,1.); a=smoothstep(q*.80,q*.80-.03,length(f)); if(q<=0.) a=0.; if(q>=1.) a=1.;}
+  else if(how==6){                                     // reels: three drums roll the next scene in
+    float k=clamp(floor((uv.x/A+1.)*1.5),0.,2.),q=clamp(R*1.7-k*.35,0.,1.); q=1.-(1.-q)*(1.-q); float y=fract(uv.y*1.5+q*4.+k*.33); a=q>=1.?1.:step(1.-q*q,y); float x=fract((uv.x/A+1.)*1.5); if(q<1.) c*=mix(.4,1.,smoothstep(0.,.10,1.-abs(y-(1.-q*q*.5))*2.))*mix(.2,1.,smoothstep(0.,.02,min(x,1.-x)));}
+  else if(how==7){                                     // ink: it runs out in every direction, at its own pace
+    vec2 d=uv-reveal.zw; float n=0.,m=.5; vec2 z=uv*1.7+3.; for(int i=0;i<4;i++){n+=m*n2(z+n*.9);z=rot(.6)*z*2.05;m*=.5;} float e=length(d)*.62+n*1.15-R*(A*.62+1.35)+.12; a=smoothstep(.012,0.,e); c*=mix(1.,.45,smoothstep(-.10,0.,e));}
   o=vec4(c*a,a)*seen;
 }
 `;
 
-/** A vault door. u: how far it is locked, v: how far the way through it has opened. */
-export const VAULT = HEAD + /* glsl */ `
-const vec2 C=vec2(.90,-.02);                                  // middle of the door on the screen
-float wheel; float bolt;
-vec2 add(vec2 a,vec2 b){return a.x<b.x?a:b;}
-float cyl(vec3 p,float r,float h){vec2 d=abs(vec2(length(p.xy),p.z))-vec2(r-.05,h-.05);return min(max(d.x,d.y),0.)+length(max(d,0.))-.05;}
-float ring(vec3 p,float r,float w,float h){vec2 d=abs(vec2(length(p.xy)-r,p.z))-vec2(w-.04,h-.04);return min(max(d.x,d.y),0.)+length(max(d,0.))-.04;}
-float bar(vec3 p,vec3 b,float r){vec3 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,max(d.y,d.z)),0.)-r;}
-// distance, and what: 0 wall, 1 lacquer, 2 steel, 3 yellow
-vec2 map(vec3 p){
-  float r=length(p.xy); vec2 d=vec2(max(p.z,2.62-r)*.9,0.);
-  d=add(d,vec2(ring(p,2.86,.24,.20),2.));                       // the frame
-  d=add(d,vec2(cyl(p-vec3(0,0,-.12),2.50,.22),1.));
-  d=add(d,vec2(ring(p-vec3(0,0,.12),1.92,.10,.10),1.)); d=add(d,vec2(ring(p-vec3(0,0,.12),1.02,.34,.08),1.));
-  float a=atan(p.y,p.x);
-  {float s=6.28318/16.,k=(floor(a/s)+.5)*s; vec3 q=p; q.xy=rot(k)*q.xy; // bolts around the edge
-   d=add(d,vec2(length(vec2(length(q.xy-vec2(2.86,0.)),max(q.z-.23,0.)))-.075,2.));
-   if(r<3.) {float s2=6.28318/8.,k2=(floor(a/s2)+.5)*s2; vec3 b=p; b.xy=rot(k2)*b.xy; d=add(d,vec2(bar(b-vec3(1.86+bolt*.50,0.,.26),vec3(.44,.13,.13),.10),2.)); d=add(d,vec2(bar(b-vec3(2.18,0.,.22),vec3(.13,.24,.22),.05),1.));}}
-  vec3 w=p-vec3(0,0,.62); w.xy=rot(wheel)*w.xy;                   // the wheel
-  if(r<1.5){ d=add(d,vec2(length(vec2(length(w.xy)-1.12,w.z))-.105,2.));
-    float s=6.28318/5.,k=(floor(atan(w.y,w.x)/s)+.5)*s; vec3 q=w; q.xy=rot(k)*q.xy; d=add(d,vec2(length(vec3(q.x-clamp(q.x,.1,1.12),q.y,q.z))-.07,2.)); d=add(d,vec2(length(q-vec3(1.12,0.,0.))-.17,2.));
-    d=add(d,vec2(cyl(w-vec3(0,0,-.2),.20,.30),2.)); vec3 y=w-vec3(0,0,.12); y.z*=1.5; if(v>.02) d=add(d,vec2((length(y)-.36*v)*.7,3.)); }
-  return d;
-}
-vec3 nrm(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
+/** A wall of flaps, like the board of an old airport. flip: from which state, to which, and how far. */
+export const BOARD = HEAD + /* glsl */ `
+uniform sampler2D glyphs, cells; uniform vec3 flip, view;
+const vec2 CELL=vec2(3.,5.); const float COLS=48.,ROWS=18.,N=6.;
+vec2 cellAt(vec2 id,float s){if(id.x<0.||id.y<0.||id.x>=COLS||id.y>=ROWS) return vec2(0.);vec2 v=texelFetch(cells,ivec2(id.x,id.y+s*ROWS),0).rg;return floor(v*255.+.5);}
+vec3 back(float k,vec2 id){vec3 red=lin(vec3(.86,.20,.10))*(.86+.20*h1(id+5.));return k<.5?red:k<1.5?vec3(.006,.004,.004):k<2.5?vec3(1.,.44,.0):k<3.5?red*.62:k<4.5?lin(vec3(.10,.62,.36)):k<5.5?vec3(.030,.008,.006):vec3(.030,.008,.006);}
+vec3 inkOf(float k){return k<2.5&&k>1.5?vec3(.02,.008,.004):k>2.5&&k<3.5?lin(vec3(1.,.86,.80)):k>5.5?lin(vec3(1.,.70,.58))*1.25:vec3(1.,.97,.93);}
+// one side of a flap, y from 0 to 1 over the whole cell
+vec3 face(vec2 cell,vec2 at,vec2 id){vec3 c=back(cell.y,id); if(cell.x<.5||(cell.y>.5&&cell.y<1.5)) return c;
+  vec2 g=vec2(mod(cell.x,16.),floor(cell.x/16.)); vec2 e=clamp(at,.02,.98); float l=texture(glyphs,(g+vec2(e.x,1.-e.y))/vec2(16.,4.)).r; return mix(c,inkOf(cell.y),smoothstep(.35,.62,l));}
 void main(){
-  vec2 uv=(gl_FragCoord.xy/res*2.-1.)*vec2(A,1.);
-  float kick=exp(-hit*7.)*sin(hit*34.)*step(0.,hit); bolt=clamp(u-.12*exp(-hit*9.)*cos(hit*20.),0.,1.); wheel=u*3.2+time*.03+kick*.16;
-  vec2 q=uv-C*vec2(min(A/1.6,1.25),1.)-vec2(0.,kick*.012); vec3 ro=vec3(mouse.x*.5,-mouse.y*.35,8.4),rd=normalize(vec3(q*3.55-ro.xy*.92,-8.4));
-  float t=6.8; vec2 m; for(int i=0;i<70;i++){m=map(ro+rd*t); if(m.x<.0012)break; t+=m.x; if(t>20.)break;}
-  vec3 p=ro+rd*t,n=nrm(p),l=normalize(vec3(-.55,.75,.62)),v3=-rd; float r=length(p.xy);
-  vec3 lac=lin(vec3(.80,.225,.10)); vec3 alb=lac; float gl1=.6,met=0.;
-  if(m.y<.5){ // wall plates with rivets
-    vec2 g=p.xy/vec2(3.1,2.3)+vec2(.5,.13),f=abs(fract(g)-.5); float e=min((.5-f.x)*3.1,(.5-f.y)*2.3); alb=lac*.80; alb*=mix(.35,1.,smoothstep(.0,.035,e)); 
-    vec2 k=vec2(.5-.22/3.1,.5-.22/2.3); float rv=length((f-k)*vec2(3.1,2.3)); float dome=smoothstep(.09,.07,rv)*(1.-calmer*smoothstep(.12*A,.02*A,uv.x)); n=normalize(n+vec3(((fract(g)-.5)-sign(fract(g)-.5)*k)*vec2(3.1,2.3)*9.*dome,0.)); alb=mix(alb,lac*1.05,dome);
-    alb*=1.-.55*exp(-max(r-3.08,0.)*2.4);
-  } else if(m.y>1.5&&m.y<2.5){alb=vec3(.60,.585,.56);met=1.;gl1=1.;}
-  else if(m.y>2.5){alb=vec3(1.,.42,.0);gl1=1.;}
-  else alb*=.92+.08*sin(r*46.);
-  float ao=1.; for(int i=1;i<5;i++){float h=.11*float(i);ao-=(h-map(p+n*h).x)*.42/float(i);} ao=clamp(ao,.12,1.);
-  float sh=1.,s=.04; for(int i=0;i<22;i++){float h=map(p+n*.01+l*s).x; sh=min(sh,9.*h/s); s+=clamp(h,.03,.22); if(sh<.01||s>3.2)break;} sh=clamp(sh,0.,1.);
-  float nl=max(dot(n,l),0.); vec3 rf=reflect(rd,n); float F=.05+.95*pow(1.-max(dot(n,v3),0.),5.);
-  vec3 c=alb*(1.-met*.85)*(soft(n)*.62*ao+vec3(1.25,1.12,.96)*nl*sh);
-  c+=min(sky(rf,met>.5?2.4:m.y<.5?5.5:1.8),vec3(3.))*ao*(met>.5?alb*.72:vec3(F*gl1*.8)); 
-  c+=lac*exp(-hit*4.)*smoothstep(2.4,3.,r)*smoothstep(4.4,3.,r)*1.1*step(0.,hit);
-  c*=mix(1.,.80,smoothstep(.1,-A,uv.x));
+  vec2 uv=(gl_FragCoord.xy/res*2.-1.)*vec2(A,1.); vec2 st=uv*vec2(1.,-1.)*view.x+view.yz; vec2 g=st/CELL,id=floor(g),f=fract(g); f.y=1.-f.y;
+  vec2 old=cellAt(id,flip.x),new=cellAt(id,flip.y); float r=h1(id+11.);
+  // the change runs over the board from the left, and every flap has its own pace
+  float ph=clamp((flip.z*1.7-clamp(id.x/COLS,0.,1.)*.45-clamp(id.y/ROWS,0.,1.)*.12-r*.12)/.9,0.,1.)*N; if(all(equal(old,new))) ph=N;
+  // bare flaps never quite rest: a breath of wind goes over them, and the hand stirs those near it
+  float wind=0.; if(new.y<.5&&old.y<.5){vec2 m=vec2(mouse.x*A,-mouse.y); float d=length((id+.5)*CELL*vec2(1.,-1.)/view.x-vec2(view.y,-view.z)/view.x-m); wind=pow(max(0.,sin(id.x*.33+id.y*.21-time*.9+r*.9)),14.)*.55+exp(-d*d*9.)*.8*seen;}
+  float k=floor(ph),t=fract(ph); if(ph>=N){k=N;t=0.;} if(wind>0.){t=wind*.42;}
+  vec2 one=k<.5?old:k>N-.5?new:vec2(1.+floor(h1(id+k*7.3)*26.),new.y>.5?new.y:old.y), two=k+1.>N-.5?new:vec2(1.+floor(h1(id+(k+1.)*7.3)*26.),new.y>.5?new.y:old.y);
+  float ang=t*3.14159,s=cos(ang); vec3 c; float up=step(.5,f.y),y=f.y-.5; float shade=1.;
+  if(up>.5){ if(s>0.&&y<.5*s){c=face(one,vec2(f.x,.5+y/s),id);shade=mix(1.,.45,1.-s);} else {c=face(two,f,id);shade=mix(.45,1.,smoothstep(0.,.6,t));} }
+  else { if(s<0.&&-y<-.5*s){c=face(two,vec2(f.x,.5+y/(-s)),id);shade=1.15+.35*s;} else {c=face(one,f,id);shade=1.-.55*smoothstep(.1,.5,t)*(1.-smoothstep(.95,1.,t));} }
+  // the shape of one flap: rounded at the corners, a slit in the middle, light from above
+  vec2 q=abs(f-.5)*CELL; vec2 b=q-(CELL*.5-vec2(.13,.16))+.22; float d=length(max(b,0.))+min(max(b.x,b.y),0.)-.22, px=view.x*2./res.y;
+  float slit=smoothstep(.06+px,.06,abs(y)*CELL.y); float half1=up>.5?y*2.:y*2.+1.; c*=shade*mix(.80,1.14,half1); c*=1.-.75*slit;
+  float side=smoothstep(.30,.0,q.x-(CELL.x*.5-.62))*.0; c+=side;
+  c=mix(c,vec3(.040,.006,.003),smoothstep(-px,px,d));
+  // a lamp passes over the whole wall and follows the hand
+  vec2 L=vec2(A*.35+mouse.x*.8,.55-mouse.y*.5); float lamp=exp(-dot(uv-L,uv-L)*.55); c*=.62+.72*lamp; c+=vec3(1.,.55,.35)*.035*pow(lamp,3.)*step(d,0.)*half1;
+  c*=mix(1.,.90,calmer*smoothstep(-.05*A,-.6*A,uv.x));
   show(uv,c);
 }`;
 
@@ -206,7 +203,7 @@ void main(){
   show(uv,c);
 }`;
 
-/** Behind each piece of work stands a drawing of it. u: 0 to 2, which one. */
+/** Behind each piece of work stands a drawing of it. u: the blades of the engine open over the port. v: two halves close over the engine, one from above and one from below. */
 export const WORK = HEAD + /* glsl */ `
 float ln(float d,float w){float p=1.5/res.y;return smoothstep(w+p,w-p,abs(d));}
 vec3 port(vec2 q){ // containers on their way through a yard
@@ -215,15 +212,18 @@ vec3 port(vec2 q){ // containers on their way through a yard
   float sh=max(abs(fx-.33-.03)-.285,abs((fy-.52)*.30+.035)-.095); if(r<.82){c=mix(c,c*.74,smoothstep(.02,-.02,sh)); float rib=.92+.08*step(.5,fract(fx*34.)); c=mix(c,col*rib,smoothstep(e,-e,box)); c=mix(c,col*.7,ln(box+.006,.002)*.7);} c=mix(c,lin(vec3(.62,.82,.84)),ln(fy-.02,.006)); return mix(c,lin(vec3(.80,.925,.93)),smoothstep(.40,.56,q.y)*.94*calmer);}
 vec3 engine(vec2 q){ // a fan that turns, drawn like a blueprint
   vec3 c=lin(vec3(.055,.15,.40)); vec2 g=abs(fract(q*8.)-.5); c+=lin(vec3(.20,.34,.66))*.28*step(.488,max(g.x,g.y)); vec2 p=q-vec2(A*.42,-.12); float r=length(p),a=atan(p.y,p.x); vec3 w=lin(vec3(.62,.80,1.));
-  float on=0.; on+=ln(r-1.30,.006)+ln(r-1.24,.002)+ln(r-.30,.005)+ln(r-.17,.003); float n=18.,tw=a+r*r*.55-time*.22-u*2.; float s=abs(fract(tw/6.28318*n)-.5)/n*6.28318*r; if(r>.30&&r<1.24){on+=ln(s-.012-.03*r,.0028); c+=w*.05*step(s,.012+.03*r);} 
+  float on=0.; on+=ln(r-1.30,.006)+ln(r-1.24,.002)+ln(r-.30,.005)+ln(r-.17,.003); float n=18.,tw=a+r*r*.55-time*.22-u*2.-v*3.; float s=abs(fract(tw/6.28318*n)-.5)/n*6.28318*r; if(r>.30&&r<1.24){on+=ln(s-.012-.03*r,.0028); c+=w*.05*step(s,.012+.03*r);} 
   float s2=abs(fract((a+time*.12)/6.28318*36.)-.5); if(r>1.24&&r<1.30) on+=step(.3,s2)*.4; on+=ln(p.x,.0012)*step(r,1.5)*.6+ln(p.y,.0012)*step(r,1.5)*.6; return c+w*clamp(on,0.,1.)*.62;}
 vec3 rest(vec2 q){ // two halves: quiet orbits, and a wall of game buttons
   vec3 k=lin(vec3(.055,.055,.065)); vec2 p=q-vec2(-A*.5,-.2); float on=0.; for(int i=0;i<7;i++){float f=float(i),R=.35+f*.22;vec2 z=rot(.35+f*.12)*p;z.y*=2.1;float r=length(z);on+=ln((r-R)*.6,.0014)*(.55-.05*f);float a=time*(.35-.03*f)+f*2.;vec2 e=rot(-(.35+f*.12))*(vec2(cos(a),sin(a)/2.1)*R);on+=smoothstep(.022,.016,length(p-e));} vec3 L=k+vec3(.8)*on*.55;
   vec3 G=lin(vec3(1.,.48,.10)); vec2 g=(rot(.35)*q)*3.2+vec2(time*.12,0.); g.x+=mod(floor(g.y),2.)*.5; vec2 id=floor(g),f=fract(g)-.5; float r=h1(id),e=5./res.y,d; if(r<.25) d=abs(length(f)-.20)-.035; else if(r<.5) d=min(max(abs(f.x)-.24,abs(f.y)-.07),max(abs(f.y)-.24,abs(f.x)-.07)); else if(r<.75) {vec2 z=rot(.7854)*f; d=min(max(abs(z.x)-.26,abs(z.y)-.035),max(abs(z.y)-.26,abs(z.x)-.035));} else d=abs(max(abs(f.x),abs(f.y))-.18)-.033; G=mix(G,G*.80,smoothstep(e,-e,d)); 
   return mix(L,G,smoothstep(-.004,.004,q.x));}
 void main(){
-  vec2 uv=(gl_FragCoord.xy/res*2.-1.)*vec2(A,1.),q=uv+mouse*vec2(-.02,.02); float s=u*2.*A; // the drawings stand side by side, and pass at the same pace as the work
-  float x=uv.x+A+s, k=clamp(floor(x/(2.*A)),0.,2.); vec2 z=vec2(q.x+s-k*2.*A,q.y); vec3 c=k<.5?port(z):k<1.5?engine(z):rest(z); show(uv,c);
+  vec2 uv=(gl_FragCoord.xy/res*2.-1.)*vec2(A,1.),q=uv+mouse*vec2(-.02,.02); vec3 c=vec3(0.);
+  float w1=uv.x<0.?step(mix(1.01,-1.01,v),uv.y):step(uv.y,mix(-1.01,1.01,v)); if(v<=0.) w1=0.;
+  vec2 p=q-vec2(A*.42,-.12); float r=length(p),n=16.,a=fract((atan(p.y,p.x)+r*1.1-u*2.6)/6.28318*n),open=clamp(u*1.5-r*.16,0.,1.); float w2=step(a,open)*step(.001,u); if(open>=1.) w2=1.;
+  if(w1>.5) c=rest(q); else if(w2>.5) c=engine(q)+lin(vec3(.62,.80,1.))*.8*smoothstep(.05,.0,abs(a-open))*step(open,.999); else {c=port(q); if(u>0.) c*=mix(1.,.55,smoothstep(.35,.0,fract(a-open)));}
+  show(uv,c);
 }`;
 
 /** Folds of heavy cloth, in blue: what the last page lies on. */
@@ -231,5 +231,5 @@ export const SILK = HEAD + /* glsl */ `
 float f(vec2 p){float t=time*.10;p*=.85;vec2 q=p+.55*vec2(sin(p.y*1.7+t*2.),cos(p.x*1.3-t*1.6));q+=.30*vec2(sin(q.y*3.1-t*2.2),cos(q.x*2.6+t));return sin(q.x*2.2+q.y*3.1)*.5+.28*sin(q.x*5.2-q.y*2.3+t*3.);}
 void main(){vec2 uv=(gl_FragCoord.xy/res*2.-1.)*vec2(A,1.);vec2 e=vec2(.004,0.);float h=f(uv);vec3 n=normalize(vec3(h-f(uv+e.xy),h-f(uv+e.yx),.0075));vec3 l=normalize(vec3(-.5,.7,.6));float d=max(dot(n,l),0.);vec3 b=lin(vec3(.10,.24,.93));vec3 c=b*(.42+.90*d)+min(sky(reflect(vec3(0,0,-1),n),5.),vec3(2.))*.035+lin(vec3(.45,.60,1.))*pow(d,9.)*.35;show(uv,c);}`;
 
-export const SCENES = { vault: VAULT, pipe: PIPE, aisle: AISLE, ridges: RIDGES, crowd: CROWD, night: NIGHT, work: WORK, silk: SILK };
+export const SCENES = { board: BOARD, pipe: PIPE, aisle: AISLE, ridges: RIDGES, crowd: CROWD, night: NIGHT, work: WORK, silk: SILK };
 export type SceneName = keyof typeof SCENES;

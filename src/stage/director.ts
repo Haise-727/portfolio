@@ -47,6 +47,7 @@ export function createDirector(room: HTMLElement) {
   const scenes = new Set<Scene & { on?: boolean }>();
   const mouse: Mouse = { x: 0, y: 0, cx: 0, cy: 0, inside: false };
   const listeners = new Set<(p: number) => void>();
+  let ride: ((to: number) => void) | null = null;
   let p = 0, last = 0, raf = 0, nudged = true, start = 0;
   let glide: { from: number; to: number; t: number; time: number } | null = null;
   let level = LEVELS.length - 1, slow = 0, fast = 0, best = 1000, settle = 0, ceiling = LEVELS.length - 1;
@@ -79,7 +80,8 @@ export function createDirector(room: HTMLElement) {
       scrollTo(0, mix(glide.from, glide.to, soft(clamp(glide.t))));
       if (glide.t >= 1) glide = null;
     }
-    const target = fixed ?? scrollY / per(), before = p;
+    // the browser rounds the height of the page, so its end may lie a hair behind the last scene
+    const target = fixed ?? Math.min(T.end, scrollY / per()), before = p;
     p = fixed ?? p + (target - p) * (1 - Math.exp(-dt * 9));
     if (Math.abs(target - p) < 0.0004) p = target;
     const moving = nudged || p !== before;
@@ -107,7 +109,7 @@ export function createDirector(room: HTMLElement) {
   const stop = () => { glide = null; };
 
   fit();
-  p = scrollY / per();
+  p = Math.min(T.end, scrollY / per());
   addEventListener("resize", fit);
   addEventListener("pointermove", move, { passive: true });
   document.documentElement.addEventListener("pointerleave", leave);
@@ -122,9 +124,14 @@ export function createDirector(room: HTMLElement) {
     /** A button that moves the page: the same as scrolling there. */
     go(to: number, time?: number) {
       const from = scrollY, dist = Math.abs(to - p);
-      if (dist > 4) { p = to > p ? to - 0.7 : to + 0.7; scrollTo(0, p * per()); glide = { from: p * per(), to: to * per(), t: 0, time: 1.2 }; return; }
+      if (dist > 4 && ride) { glide = null; ride(to); return; }
       glide = { from, to: to * per(), t: 0, time: time ?? clamp(dist * 1.3, 0.5, 3.4) };
     },
+    /** Who carries the visitor to a place that is far away. */
+    carry(fn: typeof ride) { ride = fn; },
+    /** Be there at once: only while the ride covers the page. */
+    land(to: number) { glide = null; p = to; scrollTo(0, to * per()); nudged = true; },
+    mouse,
     /** Draw one more frame although nothing scrolled. */
     nudge() { nudged = true; },
     /** For filming: hold p at a value, and the time too. */

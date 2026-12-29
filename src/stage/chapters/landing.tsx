@@ -1,26 +1,19 @@
 "use client";
 
 import { useRef } from "react";
-import { FACTS, GITHUB, LINE, MAILTO } from "@/data/facts";
+import { GITHUB, INTERNED, MAILTO } from "@/data/facts";
 import { Icon } from "@/ui/icon";
 import { CHAPTERS } from "../timeline";
 import { useScene, useWorld } from "../world";
 
-/** Five of the chapters, each with a piece of its own scene. */
-const SEE = [["club", "I keep data in order"], ["safe", "I close every door"], ["ship", "I ship on every push"], ["ashura", "I live in Linux"], ["live", "I build for everyone at once"]];
-const HUES = ["#ffb300", "#d97757", "#ff3d81", "#7d6bff", "#2b50ff", "#18a874"];
+/** What I do, in one sentence. Every coloured word carries the visitor to the chapter that shows it. */
+const SAYS: (string | [id: string, word: string, after: string])[][] = [
+  ["I look after", ["club", "databases", ","]],
+  [["safe", "security", ","], ["ship", "CI/CD", ","], ["ashura", "Linux", ""]],
+  ["and", ["live", "realtime apps", "."]],
+];
 
-const Letters = ({ word, from }: { word: string; from: number }) => (
-  <span className="word" aria-hidden>
-    {[...word].map((l, i) => (
-      <span key={i} className="letter" style={{ "--hue": HUES[(i + from) % HUES.length] } as React.CSSProperties}>
-        {l}
-      </span>
-    ))}
-  </span>
-);
-
-/** The first screen: a whole short application, printed on the fluid. */
+/** The first screen: my name on a moving cloth, one sentence, and one button. */
 export function Landing() {
   const root = useRef<HTMLElement>(null), world = useWorld();
   useScene(root, 0, 0.1, () => {});
@@ -29,6 +22,10 @@ export function Landing() {
     <section ref={root} className="landing chapter" data-on="" aria-label="My Application">
       <div className="box" data-page="landing">
         <p className="top">My Application</p>
+        <p className="top loud">
+          <Icon name="volumeUp" />
+          <span>Turn Up the Volume</span>
+        </p>
         <nav className="contacts" aria-label="Contact">
           <a className="chip" href={MAILTO}>
             <Icon name="mail" />
@@ -36,35 +33,33 @@ export function Landing() {
           </a>
           <a className="chip full" href={GITHUB} target="_blank" rel="noreferrer">
             <Icon name="github" />
-            Haise-727
+            GitHub
           </a>
         </nav>
         <h1 aria-label="Harsha Sakamuri">
-          <Letters word="Harsha" from={0} />
-          <Letters word="Sakamuri" from={2} />
+          <span aria-hidden>Harsha</span>
+          <span aria-hidden>Sakamuri</span>
         </h1>
-        <p className="line">{LINE}</p>
-        <dl className="facts">
-          {FACTS.map(([a, b]) => (
-            <div key={a}>
-              <dt>{a}</dt>
-              <dd>{b}</dd>
-            </div>
+        <div className="does">
+          {SAYS.map((line, i) => (
+            <p key={i}>
+              {line.map((x) => {
+                if (typeof x === "string") return <span key={x}>{x}</span>;
+                const c = CHAPTERS.find((k) => k.id === x[0])!;
+                return (
+                  <span key={x[0]}>
+                    <button type="button" style={{ "--hue": c.colour } as React.CSSProperties} onClick={() => world?.director.go(c.at)}>
+                      <i aria-hidden />
+                      <b>{x[1]}</b>
+                    </button>
+                    <span>{x[2]}</span>
+                  </span>
+                );
+              })}
+            </p>
           ))}
-        </dl>
-        <nav className="see" aria-label="What I do">
-          {SEE.map(([id, does]) => {
-            const c = CHAPTERS.find((x) => x.id === id)!;
-            return (
-              <button key={id} type="button" onClick={() => world?.director.go(c.at)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/stage/see-${id}.webp`} alt="" />
-                <b>{c.name}</b>
-                <span>{does}</span>
-              </button>
-            );
-          })}
-        </nav>
+        </div>
+        <p className="line">{INTERNED}</p>
       </div>
       <div className="box over">
         <button type="button" className="start" onClick={() => world?.director.go(1.98, 3.2)}>

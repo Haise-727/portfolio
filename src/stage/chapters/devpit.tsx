@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { DEVPIT } from "@/data/facts";
 import { Links } from "@/ui/buttons";
 import { Proof } from "@/ui/proof";
+import { enter } from "../enter";
 import { T, clamp, inOut, mix, outQuart, part } from "../timeline";
 import { useScene, useWorld } from "../world";
 import { dotOnStage } from "./publish";
@@ -33,6 +34,7 @@ export function Devpit() {
       const t = inOut(part(p, T.lights + 0.28 + i * 0.05, T.devpit - 0.02 + i * 0.02)), [x0, y0, size] = dotOnStage(i);
       d.style.transform = `translate3d(${mix(x0, LIST.left + 2, t)}rem, ${mix(y0, LIST.top + (i + 0.5) * LIST.h, t) - Math.sin(Math.PI * t) * 9}rem, 0) scale(${mix(size, 1.3, t)})`; d.style.setProperty("--turned", `${part(t, 0.6, 1)}`);
     });
+    enter(el.querySelector<HTMLElement>("h2")!, "typed", p, T.devpit - 0.15, 0.42, 0);
     el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.devpit - 0.15 + i * 0.05, T.devpit + 0.2 + i * 0.05)); e.style.opacity = `${t}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; });
     // the window comes up the aisle
     const t = outQuart(part(p, T.devpit - 0.28, T.devpit + 0.34)); win.current!.style.opacity = `${Math.min(1, t * 2)}`; win.current!.style.transform = `perspective(200rem) translate3d(${(1 - t) * 14}rem, ${(1 - t) * 10}rem, ${(t - 1) * 120}rem) rotateY(${(1 - t) * -24 - 3}deg)`;
@@ -43,7 +45,7 @@ export function Devpit() {
   return (
     <section ref={root} className="devpit chapter" aria-label="devpit">
       <div className="box">
-        <h2 data-a>
+        <h2>
           I Keep Machines
           <br />
           Under Control.

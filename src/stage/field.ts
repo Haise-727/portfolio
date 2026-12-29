@@ -1,20 +1,18 @@
 import { CELLS, LENS, LIGHT, SPAN } from "./field.glsl";
 import { linear, type Vec } from "./fluid";
-import { ATTEMPTS, hitAt } from "./pull";
+import { boardCells, boardLetters, boardView, createFlip } from "./board";
 import { SCENES, type SceneName } from "./scenes.glsl";
-import { T, along, clamp, inOut, mix, part, soft } from "./timeline";
+import { T, blades, clamp, halves, inOut, mix, part, soft } from "./timeline";
 
 /** How the table is lit and seen. Colours are what the eye sees, as #rrggbb. */
 const TABLE = { size: [3.6, 1], fog: linear("#17151a"), sky: linear("#0e0e12"), sun: [0.55, 0.5, -0.65], sunCol: [2.3, 1.9, 1.4], amb: 0.7, shine: 0.9, top: 6.4, reach: 70, calm: [0.22, 0.56, 0.9, 1], lens: 0.8, expo: 1, hand: 1.3, edge: 0.4 };
-/** Every other chapter has a world of its own: when it comes, how (0 at once, 1 a circle that opens, 2 a wave from the foot of the screen), for how long, and from where. */
-type Entry = { name: SceneName; at: number; how: 0 | 1 | 2; long: number; from?: "hub" | [number, number] };
+/** Every other chapter has a world of its own: when it comes, how (0 at once, 1 circle, 2 wave, 3 flaps, 4 drawers, 5 dots, 6 reels, 7 ink; each is used once), for how long, and from where. */
+type Entry = { name: SceneName; at: number; how: number; long: number; from?: [number, number] };
 const ORDER: Entry[] = [
-  { name: "vault", at: T.dive + 0.3, how: 0, long: 0.001 }, { name: "pipe", at: T.gather + 0.04, how: 1, long: 0.5, from: "hub" }, { name: "aisle", at: T.lights + 0.02, how: 2, long: 0.6 },
-  { name: "ridges", at: T.dust - 0.4, how: 0, long: 0.001 }, { name: "crowd", at: T.bars - 0.62, how: 2, long: 0.6 }, { name: "night", at: T.lever - 0.05, how: 1, long: 0.55, from: [0.35, 0.05] },
-  { name: "work", at: T.spin, how: 2, long: 0.55 }, { name: "silk", at: T.sink + 0.02, how: 1, long: 0.5, from: [0, 0] },
+  { name: "board", at: T.dive + 0.3, how: 0, long: 0.001 }, { name: "pipe", at: T.gather + 0.04, how: 3, long: 0.6 }, { name: "aisle", at: T.lights + 0.02, how: 4, long: 0.6 },
+  { name: "ridges", at: T.dust - 0.4, how: 0, long: 0.001 }, { name: "crowd", at: T.bars - 0.62, how: 2, long: 0.6 }, { name: "night", at: T.lever - 0.05, how: 5, long: 0.6, from: [0.35, 0.05] },
+  { name: "work", at: T.spin, how: 6, long: 0.6 }, { name: "silk", at: T.sink + 0.02, how: 7, long: 0.5, from: [0.3, -0.1] },
 ];
-/** The middle of the vault door, 1 is half the height of the window. */
-export const hub = (aspect: number) => [0.9 * Math.min(aspect / 1.6, 1.25), -0.02];
 
 /** The camera: place, what it looks at, how near, where on the screen that point sits, and what is sharp. The way between is smooth, so scrolling always travels. */
 type Key = [p: number, eye: Vec, look: Vec, zoom: number, shift: Vec, focus: number];
@@ -37,7 +35,7 @@ function camera(p: number) {
   return { eye: v.slice(0, 3), look: v.slice(3, 6), zoom: v[6], shift: v.slice(7, 9), focus: v[9] };
 }
 
-export type Air = { p: number; time: number; quality: number; mouse: { x: number; y: number; on: number }; hit: number; levels: Float32Array; seen: number; tall?: boolean };
+export type Air = { p: number; time: number; quality: number; mouse: { x: number; y: number; on: number }; levels: Float32Array; seen: number; tall?: boolean };
 
 export function createField(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
@@ -68,6 +66,7 @@ export function createField(canvas: HTMLCanvasElement) {
     if (pic) gl.deleteTexture(pic); pic = tex(4, gl.LINEAR_MIPMAP_LINEAR, gl.CLAMP_TO_EDGE); gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(w, h))), gl.RGBA16F, w, h);
     gl.bindFramebuffer(gl.FRAMEBUFFER, big); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, pic, 0);
   };
+  const flip = createFlip();
   const hand = { x: 0, y: 0, tx: 0, ty: 0, on: 0, lx: 0, ly: 0 };
 
   /** The table, in three passes. */
@@ -102,28 +101,32 @@ export function createField(canvas: HTMLCanvasElement) {
 
   /** What scrolling moves in each world: how far along it is, and a second thing if it has one. */
   const progress: Record<SceneName, (p: number) => [number, number]> = {
-    vault: (p) => [inOut(part(p, T.safe - 0.02, T.safe + 0.5)) * (1 - inOut(part(p, T.gather - 0.25, T.gather + 0.2)) * 0.5), part(p, T.safe - 0.04, T.safe)],
+    board: () => [0, 0],
     pipe: (p) => [mix(0.3, 4.2, part(p, T.publish, T.grow - 0.1)), soft(part(p, T.grow + 0.2, T.releases))],
     aisle: (p) => [1.7 * part(p, T.lights, T.draw + 0.6), 0], ridges: () => [0, 0], crowd: (p) => [inOut(part(p, T.bars + 0.2, T.lead + 0.6)), 0],
-    night: () => [0, 0], work: (p) => [2 * along(p), 0], silk: () => [0, 0],
+    night: () => [0, 0], work: (p) => [blades(p), halves(p)], silk: () => [0, 0],
   };
-  const scene = (e: Entry, reveal: number, { p, time, hit, levels, seen, tall }: Air, crash: number) => {
-    const s = (scenes[e.name] ??= begin(SCENES[e.name])), [u, v] = progress[e.name](p), from = e.from === "hub" ? hub(W / H) : (e.from ?? [0, 0]);
-    s.use(); s.i("env", 2); s.i("irr", 3); s.f("res", W, H); s.f("mouse", hand.lx, hand.ly); s.f("time", time); s.f("u", u); s.f("v", v); s.f("hit", Math.min(hit, crash)); s.f("seen", seen); s.f("calmer", tall ? 0 : 1); s.f("reveal", reveal < 1 ? e.how : 0, reveal, from[0], from[1]); s.list("levels", levels);
+  const scene = (e: Entry, reveal: number, { p, time, levels, seen, tall }: Air) => {
+    const s = (scenes[e.name] ??= begin(SCENES[e.name])), [u, v] = progress[e.name](p), from = e.from ?? [0, 0];
+    s.use(); s.i("env", 2); s.i("irr", 3); s.f("res", W, H); s.f("mouse", hand.lx, hand.ly); s.f("time", time); s.f("u", u); s.f("v", v); s.f("seen", seen); s.f("calmer", tall ? 0 : 1); s.f("reveal", reveal < 1 ? e.how : 0, reveal, from[0], from[1]); s.list("levels", levels);
+    if (e.name === "board") { const [a, b, q] = flip(p, time), [hh, x, y] = boardView(W / H, tall); s.i("glyphs", 5); s.i("cells", 6); s.f("flip", a, b, q); s.f("view", hh, x, y); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); if (reveal < 1) gl.enable(gl.BLEND); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND);
   };
 
   const draw = (air: Air) => {
     const { p, quality, mouse, tall } = air; fit(quality);
     hand.lx += (mouse.x * mouse.on - hand.lx) * 0.05; hand.ly += (mouse.y * mouse.on - hand.ly) * 0.05;
-    let crash = 9; for (let k = 0; k < ATTEMPTS; k++) { const d = (p - hitAt(k)) * 3.2; if (d > 0) crash = Math.min(crash, d); }
     const i = ORDER.findLastIndex((o) => p >= o.at), now = ORDER[i], t = now ? soft(clamp((p - now.at) / (now.how ? Math.max(now.long, tall ? 0.6 : 0) : 0.001))) : 1;
-    if (i < 1 && t < 1 || !now) table(air); else if (t < 1) scene(ORDER[i - 1], 1, air, crash);
-    if (now) scene(now, t, air, crash);
+    if (i < 1 && t < 1 || !now) table(air); else if (t < 1) scene(ORDER[i - 1], 1, air);
+    if (now) scene(now, t, air);
     ready = true;
   };
   /** Let the graphics card read the other worlds before anyone gets there. */
-  const prepare = () => { for (const { name } of ORDER) scenes[name] ??= begin(SCENES[name]); };
+  const prepare = () => {
+    const { px, w, h } = boardCells(); tex(6, gl.NEAREST, gl.CLAMP_TO_EDGE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, w, h, 0, gl.RG, gl.UNSIGNED_BYTE, px); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    tex(5, gl.LINEAR_MIPMAP_LINEAR, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, boardLetters()); gl.generateMipmap(gl.TEXTURE_2D);
+    for (const { name } of ORDER) scenes[name] ??= begin(SCENES[name]);
+  };
   const picture = (unit: 2 | 3, src: TexImageSource) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D); };
   /** Milliseconds of one finished frame. */
   const test = (air: Air) => { const px = new Uint8Array(4), once = () => { const t = performance.now(); draw(air); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t; }; const first = once(); return first > 250 ? first : Math.min(once(), once()); };

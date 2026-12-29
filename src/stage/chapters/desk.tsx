@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { ART, WALLSONG } from "@/data/facts";
 import { SONGS, WALLS } from "@/data/songs";
 import { Links } from "@/ui/buttons";
+import { Icon } from "@/ui/icon";
 import { Proof } from "@/ui/proof";
 import "../bars/bars.css";
+import { enter } from "../enter";
 import { CHAPTERS, T, TABS, WALLS_AT, WALLS_REST, inOut, mix, outQuart, part } from "../timeline";
 import { playTunes } from "../tunes";
 import { useScene, useWorld } from "../world";
@@ -25,6 +27,7 @@ const VERSE = [19.6, 37.4];
 export function Desk() {
   const root = useRef<HTMLElement>(null), place = useRef<HTMLDivElement>(null), world = useWorld();
   const bars = useRef<Bars>(null), tunes = useRef<ReturnType<typeof playTunes>>(null), last = useRef(""), opened = useRef(0), words = useRef<(HTMLDivElement | null)[]>([]);
+  const letters = useRef<HTMLHeadingElement>(null), [heard, setHeard] = useState<"on" | "off" | "ask">("off");
   const [tab, setTab] = useState(0), [wall, setWall] = useState(0), was = useRef({ tab: 0, wall: 0, dark: null as Record<string, string> | null });
 
   useEffect(() => {
@@ -45,15 +48,33 @@ export function Desk() {
     return () => { stop = true; clearTimeout(wait); tunes.current?.end(); bars.current?.destroy(); bars.current = null; };
   }, [world]);
 
-  // the music stops when the visitor leaves the two chapters that show it
-  useEffect(() => world?.director.watch((p) => { if (p < T.desk - 0.1 || p > T.bars + 0.3) tunes.current?.pause(); }), [world]);
+  // the music starts by itself where it is shown, and stops when the visitor leaves. A browser only allows that after a first click or key, so until then the page asks for one
+  useEffect(() => {
+    if (!world) return;
+    let was = "";
+    const off = world.director.watch((p) => {
+      const t = tunes.current; if (!t) return;
+      if (p < T.desk - 0.1 || p > T.bars + 0.3) t.pause(); else if (p > T.desk) t.warm();
+      const here = p > T.music - 0.3 && p < T.bars + 0.1, free = navigator.userActivation?.hasBeenActive ?? false;
+      if (here && free) t.auto();
+      const now = t.playing() ? "on" : t.off() || (free && !t.refused()) ? "off" : "ask"; if (now !== was) { was = now; setHeard(now); }
+    });
+    const click = () => { tunes.current?.clicked(); world.director.nudge(); };
+    addEventListener("click", click); addEventListener("keydown", click);
+    return () => { off(); removeEventListener("click", click); removeEventListener("keydown", click); };
+  }, [world]);
 
-  useScene(root, T.desk, T.bars + 0.3, ({ p, dt }) => {
+  useScene(root, T.desk, T.bars + 0.3, ({ p, dt, time }) => {
     const el = root.current!, b = bars.current;
     const show = (name: string, a: number, z: number) => el.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach((e, i) => {
       const t = outQuart(part(p, a + i * 0.05, a + 0.3 + i * 0.05)) * (1 - part(p, z, z + 0.14)); e.style.opacity = `${t}`; e.style.transform = `translate3d(0, ${(1 - t) * 3}rem, 0)`; e.inert = t < 0.5;
     });
     show("a", T.desk + 0.35, T.music - 0.3); show("b", T.music, T.player + 0.1); show("c", T.song + 0.02, T.bars - 0.06); show("d", T.song + 0.12, T.bars - 0.1); show("credit", T.desk + 0.3, T.player);
+    enter(el.querySelector<HTMLElement>(".say h2")!, "lift", p, T.desk + 0.32, 0.36, part(p, T.music - 0.34, T.music - 0.2));
+    // every letter of the headline is as high as its part of the music is loud
+    const aside = inOut(part(p, T.player, T.player + 0.3)), s = el.querySelector<HTMLElement>(".sound")!, there = part(p, T.music - 0.1, T.music + 0.04) * (1 - part(p, T.bars - 0.06, T.bars + 0.08)); s.style.opacity = `${there}`; s.inert = there < 0.5; s.toggleAttribute("data-short", p > T.dust - 0.1); s.style.visibility = there ? "" : "hidden"; const on = inOut(part(p, T.dust - 0.05, T.dust + 0.3)); s.style.transform = `translate3d(${mix(mix(7, 122, aside), 137.4, on)}rem, ${mix(mix(53.4, 22.6, aside), 80.4, on)}rem, 0) translateX(${-100 * aside}%)`;
+    const rise = part(p, T.music - 0.12, T.music + 0.2), sink = part(p, T.player + 0.02, T.player + 0.16), playing = tunes.current?.playing();
+    [...letters.current!.children].forEach((e, i) => { const up = outQuart(part(rise, i * 0.03, i * 0.03 + 0.45)) * (1 - sink), beat = playing ? world.levels[3 + i * 2] * 0.75 : 0.05 + 0.05 * Math.sin(time * 4 + i * 0.9); (e as HTMLElement).style.transform = `scaleY(${up * (0.9 + beat)})`; }); letters.current!.style.visibility = rise * (1 - sink) > 0 ? "" : "hidden";
     if (!b) return;
     // the tab, the wallpaper, its song and its colours all follow the scroll
     const w = was.current, t = p >= TABS[2] ? 2 : p >= TABS[1] ? 1 : 0, n = WALLS_AT.filter((x) => p >= x).length;
@@ -78,7 +99,7 @@ export function Desk() {
     <section ref={root} className="desk chapter" aria-label="Ashura's two bars, and wallsong">
       <div className="box">
         <div ref={(e) => { words.current[0] = e; }} className="say">
-          <h2 data-a>I Build My Own Tools.</h2>
+          <h2>I Build My Own Tools.</h2>
           <div data-a className="told">
             {TOLD.map((x, i) => (
               <p key={x} data-now={i === tab || undefined}>{x}</p>
@@ -86,8 +107,12 @@ export function Desk() {
           </div>
         </div>
         <div ref={(e) => { words.current[1] = e; }} className="say">
-          <h2 data-b>Down to the Last Button.</h2>
-          <p data-b>Ashura&apos;s music bar. The title is also the seek bar, and the whole bar opens into a player.</p>
+          <h2 ref={letters} className="loudly" aria-label="Turn Up the Volume.">
+            {[..."Turn Up the Volume."].map((x, i) => (
+              <span key={i} aria-hidden>{x}</span>
+            ))}
+          </h2>
+          <p data-b>This is Ashura&apos;s music bar, and it really plays. The title is also the seek bar.</p>
         </div>
         <a className="credit" data-credit href={ART.href} target="_blank" rel="noreferrer">Artwork by {ART.by}</a>
         <div ref={(e) => { words.current[2] = e; }} className="song" style={{ "--panel": colours.background, "--in": colours.surface_container, "--soft": colours.on_surface_variant, "--accent": colours.primary, "--on-accent": colours.on_primary, color: colours.on_background } as React.CSSProperties}>
@@ -111,6 +136,12 @@ export function Desk() {
         </div>
       </div>
       <div ref={place} className="bars" />
+      <div className="box top">
+        <button type="button" className="sound" onClick={() => tunes.current?.toggle()}>
+          <Icon name={heard === "on" ? "volumeUp" : "volumeOff"} />
+          {heard === "on" ? "Sound On" : heard === "ask" ? <span>Click <span className="any">Anywhere </span>for Sound</span> : "Sound Off"}
+        </button>
+      </div>
     </section>
   );
 }

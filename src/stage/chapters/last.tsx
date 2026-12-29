@@ -28,15 +28,15 @@ export function Last() {
           ))}
         </dl>
         <nav aria-label="More">
-          <a className="chip full big" href={GITHUB} target="_blank" rel="noreferrer">
+          <a className="chip full" href={GITHUB} target="_blank" rel="noreferrer">
             <Icon name="github" />
             {GITHUB.replace("https://", "")}
           </a>
-          <button type="button" className="chip big" onClick={() => print()}>
+          <button type="button" className="chip" onClick={() => print()}>
             <Icon name="print" />
             Print One Page
           </button>
-          <button type="button" className="chip big" onClick={() => world.director.go(0)}>
+          <button type="button" className="chip" onClick={() => world.director.go(0)}>
             <Icon name="arrowUpward" />
             Back to the Top
           </button>

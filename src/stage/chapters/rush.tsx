@@ -5,6 +5,7 @@ import { BRIEFS } from "@/data/briefs";
 import { BLINDBUILD } from "@/data/facts";
 import { Links } from "@/ui/buttons";
 import { Proof } from "@/ui/proof";
+import { enter } from "../enter";
 import { T, clamp, inCubic, inOut, outCubic, outQuart, part } from "../timeline";
 import { useScene, useWorld } from "../world";
 
@@ -30,6 +31,7 @@ export function Rush() {
 
   useScene(root, T.lever - 0.05, T.spin + 0.5, ({ p, dt }) => {
     const el = root.current!, s = (clock.current += dt), out = part(p, T.spin - 0.08, T.spin + 0.12);
+    enter(el.querySelector<HTMLElement>("h2")!, "drop", p, T.lever + 0.26, 0.42, out);
     el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.lever + 0.3 + i * 0.05, T.lever + 0.6 + i * 0.05)); e.style.opacity = `${t * (1 - out)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; e.inert = t * (1 - out) < 0.5; });
     const up = outCubic(part(p, T.lever + 0.2, T.lever + 0.6)); machine.current!.style.transform = `translate3d(0, ${(1 - up + inCubic(part(p, T.spin - 0.1, T.spin + 0.2))) * 60}rem, 0)`;
     // the lever follows the hand, or springs back
@@ -54,7 +56,7 @@ export function Rush() {
   return (
     <section ref={root} className="rush chapter" aria-label="Blind Build">
       <div className="box">
-        <h2 data-a>
+        <h2>
           I Handle
           <br />
           the Rush.
