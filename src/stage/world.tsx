@@ -8,6 +8,10 @@ import type { Hand } from "./pull";
 export type World = {
   director: Director;
   hand: Hand;
+  /** The music, 48 bands from low to high. */
+  levels: Float32Array;
+  /** Can this computer draw the world behind the page? Said once, soon after the start. */
+  able: { said: Promise<boolean>; say(yes: boolean): void };
   /** Move my row to its next step. */
   pick(): void;
 };

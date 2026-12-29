@@ -9,6 +9,10 @@ export type Picture = {
   pageR: Mat; pageP: Vec; pillR: Mat; pillP: Vec; pillB: Vec; scrR: Mat; scrP: Vec; scrB: Vec; scrUV: Vec;
   A: Vec; B: Vec; C: Vec; rip: Vec; dent: Vec; lab: Vec;
   k1: number; k2: number; roll: number; envRot: number; shade: number; pillFlat: number; dome: number; focus: number; scrFade: number; flatBack: number; pageInk: number;
+  /** 0 to 1: how much of the world behind shows where there is nothing, and through the paper of the screen. */
+  clear: number; scrClear: number;
+  /** Folds of the page: height, and time. */
+  wave: Vec;
   /** Colours as #rrggbb. */
   page: string; pill: string; ink: string; inkPill: string; back: Vec; back2: Vec; paper: string;
   labels: [string, string]; pageTex: string; scrTex: string;
@@ -29,7 +33,7 @@ export const W = 14.4, H = 9;
 const DISTANCE = 14, FLAT = /studio|irr/;
 
 export function createFluid(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
   if (!gl) return null;
   const compile = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const program = gl.createProgram()!;
@@ -78,8 +82,8 @@ export function createFluid(canvas: HTMLCanvasElement) {
     m3("pageR", s.pageR); m3("pillR", s.pillR); m3("scrR", s.scrR); f3("pageP", s.pageP); f3("pillP", s.pillP); f3("scrP", s.scrP);
     f4("pageB", [vw / 2 + 0.7, Math.max(H, vh) / 2 + 0.7, 0.3, 0.28]);
     for (const k of ["pillB", "A", "B", "C", "rip", "dent", "scrB", "scrUV", "lab"] as const) f4(k, s[k]);
-    for (const k of ["k1", "k2", "on", "scrOn", "roll", "envRot", "shade", "pillFlat", "dome", "focus", "scrFade", "flatBack", "pageInk"] as const) f1(k, s[k]);
-    f4("bound", ball(s));
+    for (const k of ["k1", "k2", "on", "scrOn", "roll", "envRot", "shade", "pillFlat", "dome", "focus", "scrFade", "flatBack", "pageInk", "clear", "scrClear"] as const) f1(k, s[k]);
+    f4("bound", ball(s)); f2("wave", s.wave);
     f2("pageUV", [W, H]); f1("gloss", 0.2); f1("envRotX", 0);
     f3("colPage", linear(s.page)); f3("colPill", linear(s.pill)); f3("ink", linear(s.ink)); f3("inkPill", linear(s.inkPill)); f3("back", s.back); f3("back2", s.back2); f3("scrPaper", linear(s.paper));
     f1("lodP", Math.max(0, Math.log2(300 / ((w / vw) * 1.1))));

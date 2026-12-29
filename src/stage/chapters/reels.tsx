@@ -46,8 +46,6 @@ export function Reels() {
       (s as HTMLElement).style.transform = `translate3d(${x}rem, ${foot - h}rem, 0) scale(${w}, ${h})`;
     });
     el.toggleAttribute("data-live", up);
-    const day = inOut(part(p, T.spin + 0.05, T.work));
-    el.style.background = p < T.bars + 0.5 || p > T.sink + 0.42 ? "none" : `linear-gradient(color-mix(in srgb, #e6e7e8 ${day * 100}%, #2c3a31), color-mix(in srgb, #c9cbce ${day * 100}%, #2c3a31))`;
 
     const said = part(p, T.lead - 0.12, T.lead + 0.2), left = part(p, T.spin - 0.05, T.spin + 0.16);
     const bye = part(p, T.sink - 0.05, T.sink + 0.12);
@@ -109,12 +107,12 @@ export function Reels() {
           What gets built, who gets access, when it ships, and the written plan for a bad day.
         </p>
         <h2 className="lead-title" data-two>
-          Six hours.
+          I get it ready
           <br />
-          Every team online.
+          for the big day.
         </h2>
         <p className="lead-text" data-two>
-          Blind Build is the club&apos;s build event. Each team pulls a lever for a surprise brief: what data, for whom, as what.
+          Blind Build is the club&apos;s six hour event. Its portal was load tested first, with a written plan for when things go wrong.
         </p>
         <div ref={body} className="machine" aria-hidden />
         {[0, 1, 2, 3].map((i) => (
@@ -166,11 +164,11 @@ export function Reels() {
         </div>
         <div className="under" data-two>
           <Links of={BLINDBUILD} />
-          <p>Pull the lever. No two teams could get the same brief.</p>
+          <p>Pull the lever. No two teams could get the same surprise brief.</p>
         </div>
 
         <h2 className="work-title" data-b>
-          And when it is quiet, I build.
+          I build whole products.
         </h2>
         <p className="work-text" data-b>
           {INTERNSHIP}

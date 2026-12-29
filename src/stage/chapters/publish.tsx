@@ -29,6 +29,7 @@ export function Publish() {
     const el = root.current!, r = Math.min(innerWidth / 144, innerHeight / 90), full = [72 - innerWidth / r / 2, 45 - innerHeight / r / 2, innerWidth / r, innerHeight / r, 0];
     const grow = inOut(part(p, T.grow, T.grow + 0.4)), back = inOut(part(p, T.releases - 0.3, T.releases + 0.15)), leave = part(p, T.grow - 0.05, T.grow + 0.12), night = inOut(part(p, T.lights, T.lights + 0.35));
     el.querySelectorAll<HTMLElement>("[data-a]").forEach((e, i) => { const t = outQuart(part(p, T.publish - 0.16 + i * 0.05, T.publish + 0.1 + i * 0.05)); e.style.opacity = `${t * (1 - leave)}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; });
+    { const t = outQuart(part(p, T.publish - 0.02, T.publish + 0.2)); steps.current!.style.opacity = `${t * (1 - leave)}`; steps.current!.style.transform = `translate3d(0, ${(1 - t) * 6}rem, 0)`; }
     [...steps.current!.children].forEach((e, i) => { const t = part(p, T.publish + 0.1 + i * 0.08, T.publish + 0.16 + i * 0.08); (e as HTMLElement).style.setProperty("--done", `${t}`); (e as HTMLElement).style.opacity = `${mix(0.42, 1, t) * part(p, T.publish, T.publish + 0.1) * (1 - leave)}`; });
     const start = outQuart(part(p, T.publish - 0.05, T.publish + 0.03)), box = BUTTON.map((b, i) => mix(mix(b, full[i], grow), SITE[i], back)), s = site.current!;
     // the button is drawn at its final size and only clipped and moved, so nothing is laid out again
@@ -36,8 +37,6 @@ export function Publish() {
     s.style.scale = `${mix(0.62, 1, start)}`; s.style.setProperty("--word", `${1 - part(p, T.grow, T.grow + 0.12)}`); s.style.setProperty("--night", `${night}`);
     const cover = Math.max(box[2] / 144, box[3] / 90);
     pic.current!.style.opacity = `${part(p, T.grow + 0.26, T.grow + 0.42)}`; pic.current!.style.transform = `translate(-50%, -50%) scale(${cover})`;
-    el.style.backgroundColor = p < T.grow + 0.4 ? "transparent" : `color-mix(in srgb, #ead9b6 ${(1 - night) * 100}%, #121214)`;
-    el.style.setProperty("--paper", p < T.grow + 0.4 ? "1" : "0");
     el.querySelectorAll<HTMLElement>("[data-b]").forEach((e, i) => { const t = outQuart(part(p, T.releases + i * 0.05, T.releases + 0.3 + i * 0.05)) * (1 - part(p, T.lights - 0.05, T.lights + 0.15)); e.style.opacity = `${t}`; e.style.transform = `translate3d(0, ${(1 - t) * 4}rem, 0)`; });
   });
 
@@ -46,9 +45,9 @@ export function Publish() {
   return (
     <section ref={root} className="publish chapter" aria-label="Out to the site">
       <div className="box">
-        <h2 data-a>The other half goes out.</h2>
+        <h2 data-a>I run CI/CD.</h2>
         <p className="lead" data-a>
-          One press puts the club&apos;s news on its website.
+          At The Fable Club one press checks, saves, builds and ships the site.
         </p>
         <ol ref={steps} className="steps">
           {STEPS.map(([a, b]) => (
@@ -60,12 +59,12 @@ export function Publish() {
         </ol>
         <div className="releases">
           <h2 data-b>
-            Every version
+            I can always
             <br />
-            is kept.
+            roll back.
           </h2>
           <p className="lead" data-b>
-            A bad day is one press away from yesterday.
+            Every version of the club&apos;s site is kept. A bad day is one press away from yesterday.
           </p>
           <ul data-b>
             {list.map((r, i) => (

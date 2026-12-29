@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createDirector } from "./director";
 import { WorldContext, type World } from "./world";
+import { Field } from "./chapters/field";
 import { Fluid } from "./chapters/fluid";
 import { Landing } from "./chapters/landing";
 import { Club } from "./chapters/club";
@@ -12,6 +13,7 @@ import { Desk } from "./chapters/desk";
 import { Reels } from "./chapters/reels";
 import { Last } from "./chapters/last";
 import { Frame } from "./chapters/frame";
+import { TALL } from "./phone";
 import "./stage.css";
 
 /** The page as one scene that scrolling moves through. */
@@ -20,10 +22,12 @@ export function Stage() {
   const [world, setWorld] = useState<World | null>(null);
 
   useEffect(() => {
+    if (matchMedia(TALL).matches) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.createElement("canvas").getContext("webgl2")) return;
     const director = createDirector(room.current!);
-    const hand: World["hand"] = { x: 0, y: 0, near: 0, px: 0, py: 0, dent: 0, picked: false, press: 0, hit: 9 };
-    const w: World = { director, hand, pick: () => { hand.picked = !hand.picked; hand.press = 1; } };
+    const hand: World["hand"] = { x: 0, y: 0, near: 0, px: 0, py: 0, dent: 0, picked: false, press: 0, hit: 9, time: 0 };
+    let say: (yes: boolean) => void = () => {}; const said = new Promise<boolean>((r) => { say = r; });
+    const w: World = { able: { said, say }, director, hand, levels: new Float32Array(48), pick: () => { hand.picked = !hand.picked; hand.press = 1; } };
     setWorld(w);
     document.documentElement.dataset.stage = "on";
     Object.assign(window, { stage: director });
@@ -35,6 +39,7 @@ export function Stage() {
       <div ref={room} className="room" />
       <WorldContext value={world}>
         <div className="stage">
+          <Field />
           <Fluid />
           <Landing />
           <Club />

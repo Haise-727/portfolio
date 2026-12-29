@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { CLUB } from "@/data/facts";
 import { Links } from "@/ui/buttons";
+import { Proof } from "@/ui/proof";
 import { T, outQuart, part } from "../timeline";
 import { useScene, useWorld } from "../world";
 import { Safe } from "./safe";
@@ -33,13 +34,13 @@ function Received() {
       <div className="box">
         <div className="copy">
           <h2 data-in>
-            It lands
+            I manage
             <br />
-            at The
-            <br />
-            Fable Club.
+            databases.
           </h2>
-          <p data-in>The staff system of a student club at VIT Chennai. Every application becomes a row that people can sort, answer and never lose.</p>
+          <div data-in>
+            <Proof of={CLUB}>The website and staff system of a student club at VIT Chennai. Every application lands in PostgreSQL as one row that people can sort, answer and never lose.</Proof>
+          </div>
           <div data-in>
             <Links of={CLUB} />
           </div>

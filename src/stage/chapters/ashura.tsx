@@ -23,7 +23,7 @@ function word(text: string) {
 }
 
 const LINES = [
-  "The Linux desktop I built and use every day.",
+  "Ashura is the desktop I built on Arch Linux and use every day.",
   "It takes its colours from the wallpaper.",
   "This is how it changes one: outline, lines, wash, picture.",
 ];
@@ -74,7 +74,11 @@ export function Ashura() {
       {[0, 1, 2, 3].map((k) => (
         <div key={k} ref={(e) => { sheets.current[k] = e; }} className={`sheet s${k + 1}`} aria-hidden={k < 3 || undefined}>
           <div className="box">
-            <h2>Ashura</h2>
+            <h2>
+              I live
+              <br />
+              in Linux.
+            </h2>
             {LINES.slice(0, k).map((l) => (
               <p key={l}>{l}</p>
             ))}

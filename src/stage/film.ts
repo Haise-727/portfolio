@@ -2,8 +2,8 @@ import { T } from "./timeline";
 
 const steps = (from: number, to: number, by: number) => Array.from({ length: Math.round((to - from) / by) + 1 }, (_, i) => +(from + i * by).toFixed(3));
 
-/** The moments of the fluid that are saved as pictures, for computers too slow to draw it. */
-export const FILMED = [0, ...steps(0.12, 3.4, 0.04), ...steps(T.dive, T.safe + 0.06, 0.04), ...steps(T.gather - 0.05, T.publish - 0.04, 0.05), ...steps(T.sink + 0.44, T.end - 0.02, 0.04), T.end];
+/** The moments of the world and the fluid that are saved as pictures, for computers too slow to draw them. */
+export const FILMED = [0, ...steps(0.12, 3.4, 0.04), ...steps(T.dive, T.safe + 0.06, 0.04), ...steps(3.5, 4, 0.1), ...steps(T.safe + 0.2, T.gather - 0.15, 0.2), ...steps(T.gather - 0.05, T.publish - 0.04, 0.05), ...steps(T.publish, T.grow + 0.4, 0.1), ...steps(T.grow + 0.5, T.lights, 0.2), ...steps(T.lights + 0.08, T.draw + 1, 0.08), ...steps(T.dust, T.bars, 0.1), ...steps(T.bars + 0.05, T.bars + 0.65, 0.05), ...steps(T.lead, T.spin, 0.12), ...steps(T.spin + 0.05, T.spin + 0.65, 0.05), ...steps(T.work + 0.12, T.sink + 0.4, 0.1), ...steps(T.sink + 0.44, T.end - 0.02, 0.04), T.end];
 /** Two wide, one high. The stage is as high as the picture, so any window up to that shape fits. */
 export const FILM = { w: 1600, h: 800, src: (i: number) => `/film/${String(i).padStart(3, "0")}.webp` };
 

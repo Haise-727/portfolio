@@ -67,9 +67,9 @@ export function Safe() {
   return (
     <section ref={root} className="safe chapter" aria-label="Kept safe">
       <div className="box">
-        <h2 data-in>Now try to break in.</h2>
+        <h2 data-in>I keep them locked.</h2>
         <p className="lead" data-in>
-          Every rule lives in the database, so no page can skip one.
+          At The Fable Club every rule lives in the database, so no page can skip one. Go on, try to break in.
         </p>
         {TRIES.map(([a, b], i) => (
           <div key={a}>

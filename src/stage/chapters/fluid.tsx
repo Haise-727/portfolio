@@ -46,7 +46,8 @@ export function Fluid() {
       fluid.texture("start", label(["Scroll ↓", "to start"], "#111111")); fluid.texture("mine", label(["My", "application"], "#111111")); fluid.texture("email", label(["Email me"], "#ffffff"));
       pages();
       // too slow even at its smallest: play saved pictures of it instead
-      if (director.pace((q) => fluid.test(application(0.7, hand), q)) > SLOW || location.hash === "#film") {
+      const able = await world.able.said; if (stop) return;
+      if (director.pace((q) => fluid.test(application(0.7, hand), q)) > SLOW || !able || location.hash === "#film") {
         film = createFilm(screen.current!, () => { last = ""; director.nudge(); });
         canvas.current!.removeAttribute("data-on"); director.weak();
         el = screen.current!; document.documentElement.dataset.slow = "on";
@@ -60,7 +61,7 @@ export function Fluid() {
     addEventListener("resize", size);
 
     const frame = (f: Frame) => {
-      const { p, dt, mouse } = f, needed = p < T.publish - 0.02 || p > T.sink + 0.42;
+      const { p, dt, mouse } = f, needed = film ? p < T.desk || p > T.dust : p < T.publish - 0.02 || p > T.sink + 0.42;
       if (needed !== on || (on && !el.hasAttribute("data-on"))) { on = needed; el.toggleAttribute("data-on", on); last = ""; }
       if (!ready || !on) return;
       const ease = (r: number) => 1 - Math.exp(-dt * r);
@@ -69,15 +70,16 @@ export function Fluid() {
       const x = mouse.x / 100, y = -mouse.y / 100, tx = at ? (x - at.pos[0]) / at.half[0] : 0, ty = at ? (y - at.pos[1]) / at.half[1] : 0;
       const near = at && mouse.inside && Math.abs(tx) < 1.4 && Math.abs(ty) < 1.6 ? 1 : 0;
       hand.x += (clamp(tx, -1, 1) - hand.x) * ease(8); hand.y += (clamp(-ty, -1, 1) - hand.y) * ease(8); hand.near += (near - hand.near) * ease(6);
-      hand.px = x; hand.py = y; hand.dent = hand.near * 0.1; hand.hit += dt; if (hand.press > 0) hand.press = Math.max(0, hand.press - dt * 3.5);
+      hand.px = x; hand.py = y; const over = mouse.inside && (p < 1 || p > T.end - 0.3) ? 1 : 0; hand.dent += (over * 0.1 - hand.dent) * ease(5); hand.hit += dt; if (hand.press > 0) hand.press = Math.max(0, hand.press - dt * 3.5);
       if (hand.near < 0.002) hand.near = 0;
+      const folds = !film && (p < 1.5 || p > T.end - 1.3); if (folds) hand.time = f.time;
       const shaking = hand.hit < 1.2 || hand.press > 0;
-      const now = [p.toFixed(4), f.quality, innerWidth, innerHeight, devicePixelRatio, hand.picked, (hand.x * hand.near).toFixed(3), (hand.y * hand.near).toFixed(3), hand.near.toFixed(3), hand.near ? `${x.toFixed(2)},${y.toFixed(2)}` : 0, shaking ? f.time : 0].join();
+      const now = [p.toFixed(4), f.quality, innerWidth, innerHeight, devicePixelRatio, hand.picked, (hand.x * hand.near).toFixed(3), (hand.y * hand.near).toFixed(3), hand.near.toFixed(3), hand.near ? `${x.toFixed(2)},${y.toFixed(2)}` : 0, shaking || folds ? f.time : 0].join();
       if (now === last) return; // nothing changed, so nothing is drawn
       last = now;
       if (film) { film.draw(p); document.documentElement.dataset.fluid = "on"; return; }
-      pages(); fluid.resize(f.quality);
-      fluid.draw(p < T.publish ? application(p, hand) : ending(p, hand), f.quality);
+      const sharp = folds ? f.level : f.quality; pages(); fluid.resize(sharp);
+      fluid.draw(p < T.publish ? application(p, hand) : ending(p, hand), sharp);
       if (!document.documentElement.dataset.fluid) document.documentElement.dataset.fluid = "on";
     };
     const off = director.add({ from: 0, to: T.end, frame });

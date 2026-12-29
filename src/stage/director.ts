@@ -14,6 +14,8 @@ export type Frame = {
   mouse: Mouse;
   /** 0.4 to 1: how sharp the drawn scenes may be on this computer. */
   quality: number;
+  /** The same, but never raised for a page at rest: for what is always in motion. */
+  level: number;
   /** True when p, the mouse or a click changed something since the last frame. */
   moving: boolean;
 };
@@ -48,7 +50,7 @@ export function createDirector(room: HTMLElement) {
   let p = 0, last = 0, raf = 0, nudged = true, start = 0;
   let glide: { from: number; to: number; t: number; time: number } | null = null;
   let level = LEVELS.length - 1, slow = 0, fast = 0, best = 1000, settle = 0, ceiling = LEVELS.length - 1;
-  let fixed: number | null = null, idle = 0, skip = 0, weak = false;
+  let fixed: number | null = null, clock: number | null = null, idle = 0, skip = 0, weak = false;
 
   const per = () => innerHeight * STEP;
   const fit = () => { room.style.height = `${T.end * per() + innerHeight}px`; nudged = true; };
@@ -82,11 +84,11 @@ export function createDirector(room: HTMLElement) {
     if (Math.abs(target - p) < 0.0004) p = target;
     const moving = nudged || p !== before;
     nudged = false;
-    judge(ms, moving);
+    judge(ms, true); // the world behind the page is always moving
     // a page at rest is drawn once at full sharpness, however slow the computer is
     idle = moving ? 0 : idle + dt;
-    const still = idle > 0.22; if (still) skip = 2;
-    const f: Frame = { p, dt, time: (now - start) / 1000, mouse, quality: still && !weak ? 1 : LEVELS[level], moving };
+    const still = idle > 0.22;
+    const f: Frame = { p, dt, time: clock ?? (now - start) / 1000, mouse, quality: still && !weak ? 1 : LEVELS[level], level: LEVELS[level], moving };
     for (const s of scenes) {
       const on = p >= s.from && p <= s.to;
       if (on !== s.on) { s.on = on; s.show?.(on); }
@@ -125,8 +127,8 @@ export function createDirector(room: HTMLElement) {
     },
     /** Draw one more frame although nothing scrolled. */
     nudge() { nudged = true; },
-    /** For filming: hold p at a value. */
-    hold(at: number | null) { fixed = at; nudged = true; },
+    /** For filming: hold p at a value, and the time too. */
+    hold(at: number | null, time: number | null = null) { fixed = at; clock = time; nudged = true; },
     now: () => ({ p, level, best }),
     /** Start at the sharpness this computer can keep up with. `time` draws one frame and says how many ms it took. Gives back the time at the lowest. */
     pace(time: (quality: number) => number) {

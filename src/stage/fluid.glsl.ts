@@ -24,6 +24,8 @@ uniform vec3 colPage, colPill, ink, inkPill, back, back2;
 uniform float dome, focus, lodP, gloss, scrFade, pillFlat, pageInk;
 uniform vec3 scrPaper;
 uniform float flatBack;               // 1: the backdrop is a plain colour and must stay exact
+uniform float clear, scrClear;
+uniform vec2 wave;                     // folds of the page: height, time
 uniform vec4 bound;                    // a ball around the pill and its threads: nothing of them is outside
 uniform int steps, shSteps, aoSteps;  // fewer on weak computers
 
@@ -44,9 +46,17 @@ float sdSlab(vec3 p){
   float z=0.;
   if(rip.w>.0005){float r=length(p.xy-rip.xy);z+=rip.w*sin(r*2.6-rip.z*7.)*exp(-abs(r-rip.z*2.6)*.8);}
   if(abs(dent.z)>.0005){vec2 e=p.xy-dent.xy;z+=dent.z*exp(-dot(e,e)/dent.w);}
+  if(wave.x>.0005){                      // the blocks of the world press up from under the sheet, but not under the words or the button
+    vec2 e=p.xy,g=e/.74,c=floor(g),f=abs(fract(g)-.5); float t=wave.y;
+    float words=smoothstep(1.7,.0,e.x)*smoothstep(4.9,3.9,abs(e.y+.1)), pill=smoothstep(1.9,.35,length(max(abs(e-vec2(3.62,-.42))-vec2(1.3,.2),0.))-1.2);
+    vec2 b=inkPill.x>.5?abs(e-vec2(3.6,-2.42))-vec2(2.1,.1):abs(e-vec2(5.05,3.83))-vec2(1.75,.1), v=abs(e-vec2(.6,-2.9))-vec2(1.6,.1);   // links and the address stay flat too
+    float flat1=smoothstep(.75,.3,length(max(b,0.))); if(inkPill.x>.5) flat1=max(flat1,smoothstep(.75,.3,length(max(v,0.))));
+    float free=(1.-words)*(1.-pill)*(1.-flat1), s=.5+.5*sin(c.x*.55+t*.5+1.6*sin(c.y*.37-t*.23)), k=.5+.5*sin(c.y*.6-t*.37+c.x*.21);
+    vec2 h=c*.74+.37-dent.xy; float near=exp(-dot(h,h)/1.6)*abs(dent.z)*8.;
+    z+=wave.x*(s*k*1.5+.15+near)*free*smoothstep(.5,.12,pow(dot(f*f,f*f),.25)); }
   p.z+=pageB.z-z;
   vec3 q=abs(p)-pageB.xyz+pageB.w;
-  return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-pageB.w;
+  return (length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-pageB.w)*mix(1.,.72,step(.0005,wave.x));
 }
 vec2 threads(vec3 p){
   vec2 d=vec2(1e3,0.);
@@ -110,7 +120,7 @@ vec3 backdrop(vec2 uv){float v=smoothstep(-.75,.8,uv.y+.12*uv.x*uv.x);return mix
 void main(){
   vec2 uv=(gl_FragCoord.xy/res-.5);
   vec3 ro=vec3(0,0,D), rd=normalize(vec3(uv*view,-D));
-  float t=max(0.,D-6.5), hit=0.; vec3 m;
+  float t=max(0.,D-6.5), hit=0., near=1e3; vec3 m;
   if(scrOn<.5){                          // jump over the empty space in front
     vec3 oc=ro-bound.xyz; float b=dot(oc,rd), R=bound.w+.2, q=b*b-dot(oc,oc)+R*R, first=q>0.?-b-sqrt(q):1e3;
     if(on>.5){vec3 lo=pageR*(ro-pageP), ld=pageR*rd; float s=(.2-lo.z)/ld.z; first=min(first,ld.z<-.001&&s>0.?s:0.);}
@@ -118,7 +128,7 @@ void main(){
   }
   for(int i=0;i<steps;i++){
     m=map(ro+rd*t); if(m.x<.0012*t*.12){hit=1.;break;}
-    t+=m.x*.86; if(t>46.)break;
+    near=min(near,m.x/t); t+=m.x*.86; if(t>46.)break;
   }
   vec3 c=backdrop(uv);
   if(hit>.5){
@@ -143,7 +153,7 @@ void main(){
       {vec2 e=abs(g.xy)-vec2(0.,pillB.y); float far=max(e.y,0.); alb*=mix(1.,mix(.50,.10,smoothstep(0.,3.6,far)),focus);}
       if((scrR*n).z<.6) alb=vec3(.012);
     }
-    float ao=1.,s=1.; if(scrOn>.5||length(p-bound.xyz)<bound.w+3.) for(int i=1;i<=aoSteps;i++){float h=.09*float(i*i);ao-=s*max(0.,h-whole(p+n*h).x)*.9;s*=.55;} ao=clamp(ao,0.,1.);
+    float ao=1.,s=1.; if(scrOn>.5||length(p-bound.xyz)<bound.w+3.) for(int i=1;i<=aoSteps;i++){float h=.09*float(i*i);ao-=s*max(0.,h-whole(p+n*h).x)*.9;s*=.55;} ao=mix(clamp(ao,0.,1.),1.,scrOn>.5?0.:smoothstep(1.,3.,length(p-bound.xyz)-bound.w));
     float sh=mix(1.,shadow(p+n*.05,l),shade);
     float nl=clamp(dot(n,l),0.,1.), wrap=clamp((dot(n,l)+.45)/1.45,0.,1.);
     vec3 r=reflect(rd,n); float nv=clamp(dot(n,v),0.,1.);
@@ -165,5 +175,6 @@ void main(){
   c=c/(1.+max(c-.75,0.)*.55*(1.-flatBack*step(hit,.5)-scrFade*step(.5,hit)*step(.5,m.z)));            // roll off only the highlights, so the colours stay true
   c=sqrt(clamp(c,0.,1.));
   c+=(hash(gl_FragCoord.xy)+hash(gl_FragCoord.yx+7.)-1.)/255.;
-  o=vec4(c,1.);
+  float seen=hit>.5?1.-scrClear*step(.5,m.z):1.-clear*smoothstep(.0,1.,near*res.x/view.x*D);
+  o=vec4(c*seen,seen);
 }`;

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { DEVPIT } from "@/data/facts";
 import { AGENTS, FIRST, REPOS } from "@/data/repos";
 import { Links } from "@/ui/buttons";
+import { Proof } from "@/ui/proof";
 import { Icon } from "@/ui/icon";
 import { T, inOut, mix, outQuart, part } from "../timeline";
 import { useScene, useWorld } from "../world";
@@ -65,13 +66,13 @@ export function Devpit() {
       <div className="box">
         <div className="intro">
           <h2 data-a>
-            Every repo
+            I run the
             <br />
-            has a switch.
+            machines.
           </h2>
-          <p className="lead" data-a>
-            devpit opens a project with its own editor, terminal and browser. Then it puts the whole lot away again.
-          </p>
+          <div data-a>
+            <Proof of={DEVPIT}>My own tool for running every repo on one machine. It opens a project with its own editor, terminal and browser, then puts the whole lot away again.</Proof>
+          </div>
           <div data-a>
             <Links of={DEVPIT} />
           </div>
@@ -117,14 +118,12 @@ export function Devpit() {
 
         <div className="agents">
           <h2 data-b>
-            And it knows
+            I run AI
             <br />
-            which agent
-            <br />
-            is stuck.
+            agents too.
           </h2>
           <p className="lead" data-b>
-            Coding agents work in several repos at once. devpit shows who is busy, who is done and who is waiting for me.
+            They work in several repos at once. devpit shows who is busy, who is done and who is waiting for me.
           </p>
           <ul>
             {agents.map((a, i) => (

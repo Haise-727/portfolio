@@ -31,12 +31,13 @@ export const T = {
 /** The chapters a visitor can jump to. `at` is a moment where the chapter is at rest. */
 export const CHAPTERS = [
   { id: "start", name: "Application", at: 0, colour: "#ffb300" },
-  { id: "club", name: "The Fable Club", at: 3.7, colour: "#d97757" },
-  { id: "devpit", name: "devpit", at: 12.1, colour: "#3ecf8e" },
-  { id: "ashura", name: "Ashura", at: 16.0, colour: "#7d6bff" },
-  { id: "wallsong", name: "wallsong", at: 19.7, colour: "#ff3d81" },
+  { id: "club", name: "Databases", at: 3.7, colour: "#ffb300" },
+  { id: "ship", name: "CI/CD", at: 8.25, colour: "#d97757" },
+  { id: "devpit", name: "Servers", at: 12.1, colour: "#3ecf8e" },
+  { id: "ashura", name: "Linux", at: 16.0, colour: "#7d6bff" },
+  { id: "wallsong", name: "Packages", at: 19.7, colour: "#ff3d81" },
   { id: "leading", name: "Leading", at: 21.4, colour: "#e2b46b" },
-  { id: "work", name: "More work", at: 24, colour: "#39a9b8" },
+  { id: "work", name: "Building", at: 24, colour: "#39a9b8" },
   { id: "end", name: "Email me", at: T.end, colour: "#2b50ff" },
 ] as const;
 

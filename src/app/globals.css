@@ -11,7 +11,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ul, ol { list-style: none; }
 
 /* The stage is a 144 by 90 rem picture that fits any window. */
-@media screen and (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 4/5) {
   html { font-size: min(calc(100vw / 144), calc(100vh / 90)); }
 }
 
@@ -24,6 +24,9 @@ ul, ol { list-style: none; }
 .plain h3 { font-size: 18px; }
 .plain dl { margin-top: 28px; display: grid; gap: 6px; }
 .plain dl div { display: grid; grid-template-columns: 130px 1fr; }
+.plain .does { margin-top: 0; }
+.plain .does div { grid-template-columns: 1fr 1fr; }
+.plain .does dt { order: 2; }
 .plain dt { font-weight: 450; }
 .plain dd { font-weight: 700; }
 .plain ul { display: grid; gap: 16px; margin-bottom: 20px; }
@@ -32,7 +35,10 @@ ul, ol { list-style: none; }
 @media screen and (prefers-reduced-motion: no-preference) {
   html:not([data-plain]) .plain { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .stage-root { display: none; } }
+@media (prefers-reduced-motion: reduce) { .stage-root, .phone { display: none; } }
+@media (max-aspect-ratio: 4/5) { .stage-root { display: none; } }
+@media (min-aspect-ratio: 4/5) { .phone { display: none; } }
+html[data-plain] .phone { display: none; }
 html[data-plain] .stage-root { display: none; }
 
 /* Seen only when the keyboard reaches it. */
@@ -52,7 +58,7 @@ html[data-plain] .unskip { display: block; transform: translate(-50%, 0); }
   .skip, .unskip { display: none !important; }
   @page { size: A4; margin: 12mm; }
   html { font-size: 10px; background: #fff; }
-  .stage-root { display: none; }
+  .stage-root, .phone { display: none; }
   .plain { display: block; padding: 0; font-size: 9.6pt; line-height: 1.35; background: none; }
   .plain h1 { font-size: 30pt; }
   .plain h2 { font-size: 13pt; margin: 4mm 0 2mm; }

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { WALLSONG } from "@/data/facts";
 import { Links } from "@/ui/buttons";
+import { Proof } from "@/ui/proof";
 import "../bars/bars.css";
 import { T, inOut, outQuart, part } from "../timeline";
 import { playTunes } from "../tunes";
@@ -17,7 +18,7 @@ const OPEN = T.desk + 0.55, MUSIC = T.desk + 1.35;
 /** The two bars of Ashura, over the picture it has just drawn. The lower one stays for wallsong. */
 export function Desk() {
   const root = useRef<HTMLElement>(null), place = useRef<HTMLDivElement>(null), world = useWorld();
-  const bars = useRef<Bars>(null), tunes = useRef<ReturnType<typeof playTunes>>(null), levels = useRef(new Float32Array(48)), last = useRef(""), opened = useRef(0), words = useRef<(HTMLDivElement | null)[]>([]);
+  const bars = useRef<Bars>(null), tunes = useRef<ReturnType<typeof playTunes>>(null), last = useRef(""), opened = useRef(0), words = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     if (!world) return;
@@ -49,7 +50,7 @@ export function Desk() {
       player: 0,
     };
     const now = JSON.stringify(v); if (now !== last.current) { last.current = now; b.set(v); }
-    tunes.current?.levels(levels.current); b.tick(dt, levels.current);
+    tunes.current?.levels(world.levels); b.tick(dt, world.levels);
     // the words step aside while the big player is open
     const big = b.values().player; if (big < 0.5) opened.current = p; else if (Math.abs(p - opened.current) > 0.3) { b.set({ player: 1 }); b.set({ player: 0 }); }
     words.current.forEach((w) => { if (w) { w.style.opacity = `${1 - Math.min(1, big * 1.6)}`; w.inert = big > 0.5; } });
@@ -59,20 +60,21 @@ export function Desk() {
     <section ref={root} className="desk chapter" aria-label="Ashura's two bars, and wallsong">
       <div className="box">
         <div ref={(e) => { words.current[0] = e; }} className="say">
-          <h2 data-a>The top bar opens up.</h2>
-          <p data-a>Clock, calendar, music and system in one place. Its tabs work here too.</p>
+          <h2 data-a>I build my own tools.</h2>
+          <p data-a>Ashura&apos;s top bar holds the clock, calendar, music and system. Its tabs work here too.</p>
         </div>
         <div ref={(e) => { words.current[1] = e; }} className="say">
-          <h2 data-b>The bottom bar plays.</h2>
-          <p data-b>Its title is also the seek bar. Press play and this page makes the music.</p>
+          <h2 data-b>Down to the last button.</h2>
+          <p data-b>Ashura&apos;s music bar: the title is also the seek bar. Press play and this page makes the music.</p>
         </div>
         <div ref={(e) => { words.current[2] = e; }} className="song">
           <h2 className="hidden">wallsong</h2>
           <p data-c>
-            Every wallpaper
-            <br />
-            gets its own song.
+            I ship packages.
           </p>
+          <div data-c>
+            <Proof of={WALLSONG} />
+          </div>
           <ul data-c>
             {WALLSONG.parts.map((x) => (
               <li key={x}>{x}</li>

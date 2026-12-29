@@ -12,6 +12,8 @@ export type Hand = {
   picked: boolean; press: number;
   /** Seconds since an attempt hit the wall. */
   hit: number;
+  /** Seconds, for the folds of the page. */
+  time: number;
 };
 
 const rx = (a: number): Mat => { const c = Math.cos(a), s = Math.sin(a); return [[1, 0, 0], [0, c, -s], [0, s, c]]; };
@@ -79,7 +81,7 @@ function pulled(p: number, hand: Hand): Picture {
     dent: [hand.px, hand.py, hand.dent * (1 - part(p, 0.1, 0.4)), 0.5], lab: [...size, ...size],
     k1: mix(0.1, 1.05, part(p, 0.15, 0.7)) * (1 - part(p, 1.42, 1.7) * 0.7), k2: mix(0.42, 0.78, part(p, 0.2, 0.7)) * (1 - part(p, 1.4, 1.7) * 0.8),
     roll: soft(part(p, 1.62, 1.94)), envRot: -0.45 + p * 0.05, shade: mix(0.55, 0.8, pull), pillFlat: 0, dome: mix(0.1, 0.26, lift), focus: 0, scrFade: 0, flatBack: 0,
-    pageInk: p > 0.1 ? 1 : 0, page: "#F7F7F5", pill: YELLOW, ink: "#111111", inkPill: "#111111", back: LIGHT[0], back2: LIGHT[1], paper: PAPER,
+    pageInk: p > 0.1 ? 1 : 0, clear: p > 0.11 ? 1 : 0, scrClear: 0, wave: [0.5 * (1 - part(p, 0.5, 1.5)), hand.time], page: "#F7F7F5", pill: YELLOW, ink: "#111111", inkPill: "#111111", back: LIGHT[0], back2: LIGHT[1], paper: PAPER,
     labels: ["start", "mine"], pageTex: "landing", scrTex: "list1",
   };
 }
@@ -105,6 +107,7 @@ export function application(p: number, hand: Hand): Picture {
   s.scrUV = [0.5, (h - row) / h, 100 / (S * w), 100 / (S * h)];
   s.focus = soft(part(p, 2.9, 3.4)) * (1 - soft(part(p, T.dive - 0.1, T.dive + 0.25)));
   s.scrFade = soft(part(p, T.dive + 0.2, T.dive + 0.5));
+  s.scrClear = soft(part(p, T.dive + 0.3, T.dive + 0.56));
   if (dive >= 1) { s.back = s.back2 = linear(PAPER); s.flatBack = 1; }
 
   const RW = (rw / 200 + 0.16) * G, RH = (rh / 200 + 0.13) * G;
@@ -134,7 +137,7 @@ export function application(p: number, hand: Hand): Picture {
 /** The last page: the same pull, played towards the page, with a blue pill. */
 export function ending(p: number, hand: Hand): Picture {
   const t = part(p, T.sink + 0.42, T.end - 0.05), s = pulled(mix(1.9, 0, t < 1 ? t : 1), hand);
-  s.pill = BLUE; s.inkPill = "#FFFFFF"; s.labels = ["email", "email"]; s.roll = 0; s.pageTex = "last"; s.pageInk = t < 0.94 ? 1 : 0;
+  s.pill = BLUE; s.inkPill = "#FFFFFF"; s.labels = ["email", "email"]; s.roll = 0; s.pageTex = "last"; s.pageInk = t < 0.94 ? 1 : 0; s.clear = t < 0.95 ? 1 : 0;
   s.envRot = -0.45 + t * 0.06; s.rip = [0, 0, 0, 0];
   return s;
 }

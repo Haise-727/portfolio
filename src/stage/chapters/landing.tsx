@@ -6,7 +6,7 @@ import { Icon } from "@/ui/icon";
 import { CHAPTERS } from "../timeline";
 import { useScene, useWorld } from "../world";
 
-const BUILT = CHAPTERS.filter((c) => ["club", "devpit", "ashura", "wallsong"].includes(c.id));
+const DO = CHAPTERS.filter((c) => ["club", "ship", "devpit", "ashura"].includes(c.id));
 const HUES = ["#ffb300", "#d97757", "#ff3d81", "#7d6bff", "#2b50ff", "#18a874"];
 
 const Letters = ({ word, from }: { word: string; from: number }) => (
@@ -51,9 +51,9 @@ export function Landing() {
             </div>
           ))}
           <div className="built">
-            <dt>Built</dt>
+            <dt>See me do</dt>
             <dd>
-              {BUILT.map((c) => (
+              {DO.map((c) => (
                 <button key={c.id} type="button" style={{ "--hue": c.colour } as React.CSSProperties} onClick={() => world?.director.go(c.at)}>
                   <i style={{ backgroundColor: c.colour }} />
                   {c.name}

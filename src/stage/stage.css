@@ -1,5 +1,7 @@
 .stage { position: fixed; inset: 0; overflow: clip; font-size: 1.8rem; line-height: 1.4; font-weight: 450; }
 .box { position: absolute; left: 50%; top: 50%; width: 144rem; height: 90rem; margin: -45rem 0 0 -72rem; }
+.field { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.field[data-on] { visibility: visible; }
 .fluid { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
 html[data-fluid] .fluid[data-on] { visibility: visible; }
 .chapter { position: absolute; inset: 0; visibility: hidden; }
@@ -53,7 +55,7 @@ html[data-fluid] .start span { opacity: 0; }
 /* 1. The Fable Club, in */
 .received { color: #f4f4f2; --accent: #ffb300; --on-accent: #111; pointer-events: none; }
 .received .copy { position: absolute; left: 6rem; top: 21rem; width: 46rem; display: grid; gap: 2.6rem; }
-.received h2 { font-size: 8rem; }
+.received h2 { font-size: 8.2rem; }
 .received p { max-width: 41rem; font-size: 2rem; }
 .received .small { font-size: 1.7rem; color: #b9b9b6; }
 .received a, .step { pointer-events: auto; }
@@ -62,7 +64,7 @@ html[data-fluid] .start span { opacity: 0; }
 /* 2. Kept safe */
 .safe { --coral: #d2512b; }
 .safe h2 { position: absolute; left: 7.2rem; top: 9.4rem; font-size: 7.6rem; }
-.safe .lead { position: absolute; left: 7.4rem; top: 20.4rem; font-size: 2.2rem; font-weight: 500; }
+.safe .lead { position: absolute; left: 7.4rem; top: 19.4rem; width: 68rem; font-size: 2.2rem; font-weight: 500; }
 .try { position: absolute; left: 7.2rem; top: 0; height: 5.2rem; padding: 0 2.4rem; border-radius: 2.6rem; background: #faf9f5; color: #111; box-shadow: inset 0 0 0 0.25rem #111; font-size: 2.2rem; font-weight: 700; white-space: nowrap; will-change: transform; transition: background-color 0.2s, color 0.2s; }
 .try[data-done] { background: #111; color: #fff; }
 .try span { opacity: var(--ink, 1); }
@@ -80,10 +82,9 @@ html[data-fluid] .start span { opacity: 0; }
 @media (hover: hover) { .try:hover { background: var(--coral); color: #fff; } .levels button:hover:not([aria-pressed="true"]) { background: #dbd6c8; } }
 
 /* 3. The Fable Club, out */
-.publish::before { content: ""; position: absolute; inset: 0; background: #faf9f5; opacity: var(--paper, 1); z-index: -1; }
 .publish h2 { position: absolute; left: 7.2rem; top: 9.4rem; font-size: 8.4rem; white-space: nowrap; }
 .publish .lead { position: absolute; left: 7.4rem; top: 20.4rem; font-size: 2.2rem; font-weight: 500; }
-.steps { position: absolute; left: 65rem; top: 33rem; display: grid; gap: 1.2rem; }
+.steps { position: absolute; left: 65rem; top: 27rem; display: grid; gap: 1.6rem; width: 58rem; padding: 3.6rem 4rem; border-radius: 3.2rem; background: #faf9f5; }
 .steps li { display: grid; gap: 0.4rem; font-size: 2.1rem; font-weight: 500; }
 .steps b { font-size: 6.2rem; line-height: 1; font-weight: 800; font-stretch: 116%; letter-spacing: -0.02em; }
 .site { position: absolute; left: 0; top: 0; overflow: clip; background: #111; color: #fff; text-decoration: none; will-change: transform; }
@@ -91,8 +92,8 @@ html[data-fluid] .start span { opacity: 0; }
 .press { position: absolute; inset: 0; margin: auto; display: flex; align-items: center; justify-content: center; gap: 2rem; font-size: 7.4rem; font-weight: 800; font-stretch: 120%; letter-spacing: -0.02em; opacity: var(--word, 1); }
 .pic { position: absolute; left: 50%; top: 50%; width: 144rem; height: 90rem; opacity: 0; }
 .pic img { width: 100%; height: 100%; display: block; }
-.releases h2 { top: 17rem; font-size: 6.4rem; }
-.releases .lead { top: 31rem; width: 40rem; }
+.releases h2 { top: 12.6rem; font-size: 6.4rem; }
+.releases .lead { top: 27.4rem; width: 42rem; }
 .releases ul { position: absolute; left: 7.2rem; top: 40rem; width: 44rem; }
 .releases li { display: grid; grid-template-columns: 4.4rem 1fr auto; align-items: center; height: 5.6rem; border-top: 0.2rem solid #1112; font-size: 1.9rem; font-weight: 500; }
 .releases li b { font-weight: 800; font-size: 2.2rem; }
@@ -132,7 +133,6 @@ html[data-fluid] .start span { opacity: 0; }
 
 /* 4. devpit */
 .devpit { color: #e4e2e8; --accent: #b9c3ff; --on-accent: #202c61; }
-.devpit[data-live] { background: #131316; }
 .devpit:not([data-live]) .box > :not(.dot) { visibility: hidden; }
 .dot { position: absolute; left: -0.5rem; top: -0.5rem; width: 1rem; height: 1rem; border-radius: 50%; will-change: transform; --own: #46464f; background: color-mix(in srgb, var(--own) calc(var(--turned, 0) * 100%), #d97757); transition: background-color 0.25s; pointer-events: none; }
 .dot[data-state="open"] { --own: #6fe3a5; }
@@ -174,8 +174,8 @@ html[data-fluid] .start span { opacity: 0; }
 .ashura { pointer-events: none; }
 .ashura canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sheet { position: absolute; inset: 0; --accent: #fff; --on-accent: #1b1440; }
-.sheet .box { padding: 24rem 0 0 7rem; }
-.sheet h2 { font-size: 14rem; line-height: 0.9; font-stretch: 125%; margin-bottom: 3.4rem; }
+.sheet .box { padding: 17rem 0 0 7rem; }
+.sheet h2 { font-size: 11.4rem; line-height: 0.92; font-stretch: 125%; margin-bottom: 3.4rem; }
 .sheet p { width: 50rem; font-size: 3.2rem; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; margin-bottom: 1.8rem; }
 .sheet .links { margin-top: 3.4rem; pointer-events: auto; }
 .s1 { color: #3e56ed; }
@@ -250,3 +250,10 @@ html[data-fluid] .start span { opacity: 0; }
 .song ul { margin: 2rem 0 2.6rem; font-size: 2rem; font-weight: 600; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); }
 .desk .bars { --u: calc(min(100vw / 1440, 100vh / 900) * 0.9); }
+
+/* What I do is the headline. The project is the example under it. */
+.proof { font-size: 2.1rem; line-height: 1.42; font-weight: 500; max-width: 43rem; }
+.proof em { display: block; font-style: normal; font-size: 1.7rem; font-weight: 600; opacity: 0.72; }
+.proof b { display: block; font-size: 3.2rem; line-height: 1.15; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+.stage .song .proof { font-size: 2.1rem; line-height: 1.42; font-weight: 600; font-stretch: 100%; letter-spacing: 0; margin-top: 1.6rem; }
+.song > p { white-space: nowrap; font-size: 6.4rem; }

@@ -106,9 +106,8 @@ vec4 put(vec4 c,vec4 l){return l+c*(1.-l.a);}
 vec4 dust(vec2 uv){
   vec2 P=uv*size, d=vec2(1.,0.); float L=.1*size.x;
   G=max(1.5,5.*min(size.x,1920.)/1920.);
-  float gone=smoothstep(.9,1.,t);
   vec3 her=mix(B(uv),ground*.35,.95*smoothstep(.5,.93,uv.y)*smoothstep(.08,.4,t));
-  vec4 c=vec4(ground,1.)*(1.-gone);                                       // the plain colour behind it all
+  vec4 c=vec4(0.);                                       // the plain colour behind it all
   if(t<.45) c=put(c,gather(P,true,2,d,L,0.,.24,.14));                       // the background blows away
   c=put(c,t<.6?vec4(her,1.)*mix(1.,cut(uv),smoothstep(0.,.3,t))*inside(uv):gather(P,true,1,-d,L*1.4,.62,.2,.14));  // she stays, then goes
   c=put(c,t<.6?gather(P,false,3,-d,L,.14,.2,.14):gather(P,true,3,-d,L*1.4,.62,.2,.14));  // the word builds, then goes
